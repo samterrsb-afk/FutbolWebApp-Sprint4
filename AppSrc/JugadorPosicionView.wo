@@ -1,0 +1,122 @@
+﻿// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorPosicionView.wo
+// Posicion de Jugador
+//
+
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebForm.pkg
+Use cWebButton.pkg
+
+Use cligaDataDictionary.dd
+Use cequipoDataDictionary.dd
+Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
+
+Object oJugadorPosicionView is a cWebView
+    Set piColumnCount to 12
+    Set psCaption to "Posicion de Jugador"
+    Set piWidth to 700
+
+    Object oliga_DD is a cligaDataDictionary
+    End_Object 
+
+    Object oequipo_DD is a cequipoDataDictionary
+        Set DDO_Server to oliga_DD
+    End_Object 
+
+    Object ojugador_DD is a cjugadorDataDictionary
+        Set DDO_Server to oequipo_DD
+    End_Object 
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object 
+
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+    End_Object 
+
+    Set Main_DD to ojugadorposicion_DD
+    Set Server  to ojugadorposicion_DD
+
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 12
+
+        Object ojugadorposicionID is a cWebForm
+            Entry_Item jugadorposicion.ID
+            Set piColumnSpan to 3
+            Set piColumnIndex to 0
+            Set peLabelPosition to lpTop
+            Set psLabel to "ID"
+        End_Object 
+
+        Object oBuscarBtn is a cWebButton
+            Set piColumnSpan to 2
+            Set piColumnIndex to 3
+            Set psCaption to "Buscar"
+
+            Procedure OnClick
+                String sId
+                Integer iId
+
+                WebGet psValue of ojugadorposicionID to sId
+                Move (Trim(sId)) to sId
+
+                If (sId <> "") Begin
+                    Move sId to iId
+                    Send Request_Clear_All of ojugadorposicion_DD
+                    Move iId to jugadorposicion.ID
+                    Send Request_Find of ojugadorposicion_DD EQ jugadorposicion.File_Number 1
+                End
+            End_Procedure
+        End_Object
+
+        Object oLimpiarBtn is a cWebButton
+            Set piColumnSpan to 2
+            Set piColumnIndex to 5
+            Set psCaption to "Limpiar"
+
+            Procedure OnClick
+                Send Request_Clear_All of ojugadorposicion_DD
+            End_Procedure
+        End_Object
+
+        Object oGuardarBtn is a cWebButton
+            Set piColumnSpan to 2
+            Set piColumnIndex to 7
+            Set psCaption to "Guardar"
+
+            Procedure OnClick
+                Send Request_Save of ojugadorposicion_DD
+            End_Procedure
+        End_Object
+
+        Object oEliminarBtn is a cWebButton
+            Set piColumnSpan to 3
+            Set piColumnIndex to 9
+            Set psCaption to "Eliminar"
+
+            Procedure OnClick
+                Send Request_Delete of ojugadorposicion_DD
+            End_Procedure
+        End_Object
+
+        Object ojugadorID is a cWebForm
+            Entry_Item jugador.ID
+            Set piColumnSpan to 3
+            Set piColumnIndex to 0
+            Set peLabelPosition to lpTop
+            Set psLabel to "JugadorID"
+        End_Object 
+
+        Object oposicionID is a cWebForm
+            Entry_Item posicion.ID
+            Set piColumnSpan to 3
+            Set piColumnIndex to 0
+            Set peLabelPosition to lpTop
+            Set psLabel to "PosicionID"
+        End_Object 
+    End_Object 
+
+End_Object

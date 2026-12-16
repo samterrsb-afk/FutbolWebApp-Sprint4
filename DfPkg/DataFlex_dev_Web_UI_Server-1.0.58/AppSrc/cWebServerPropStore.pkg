@@ -1,0 +1,558 @@
+﻿// Stores serialized web property values in the database and retrieves them based on their key. Has
+// logic for locking the records and spreading the data over multiple records for databases that 
+// don't have the field size large enough for the data field. Works on the WebAppServerProps table 
+// and uses its data dictionary.
+//
+
+Use cli.pkg
+
+// cWebObject_Mixin functions
+Use cWebObject_API.pkg
+
+//  What ClaimLoginAttempt changed, so RefundLoginAttempt can undo it exactly.
+{ Visibility=Private }
+Struct tWebLoginClaim
+    Boolean bNewRow             // There was no row for the key before the claim
+    Integer iPrevScore          // Stored score before the claim
+    DateTime dtPrevLast         // Last failure before the claim
+    DateTime dtPrevExpires      // Expiry before the claim
+    Integer iClaimScore         // Score stored by the claim
+    DateTime dtClaim            // Last failure stored by the claim
+End_Struct
+
+{ ClassLibrary=WebApp }
+{ Visibility=Private }
+Class cWebServerPropStore is a cObject
+    
+    Procedure Construct_Object
+        Integer iMaxSize
+        
+        Forward Send Construct_Object
+        
+        // Global handle is deprecated
+        Move Self to ghoWebServerPropStore
+        // Set it on the cWebApp
+        Delegate Set phoServerPropStore to Self
+        
+        Property Boolean pbLocking False
+        
+        Open WebAppServerProps
+        
+        //  Determine the length of the data field, on Embedded and DB2 the usable size is two bytes 
+        //  less the DF_FIELD_LENGHT, so we substract that for every driver to be sure.
+        Get_Attribute DF_FIELD_LENGTH of (RefTable(WebAppServerProps)) (RefTable(WebAppServerProps.Data)) to iMaxSize
+        Move (iMaxSize - 2) to iMaxSize
+        
+        { Visibility=Private }
+        Property Integer piMaxSize iMaxSize
+        
+    End_Procedure
+    
+    
+    //
+    //  Loads the serialized property data for the specified scope. If no data is stored yet
+    //  nothing is returned. If the data is locked (and waiting did not help) false is returned.
+    //
+    //  Params:
+    //      sKey        Key for the scope.
+    //      ucPropData  Serialized property data.
+    //
+    { Visibility=Private }
+    Function LoadPropValues String sKey UChar[] ByRef ucPropData Boolean bExistingOnly Returns Boolean
+        DateTime dtExpires dtLocked dtCreated
+        Boolean bLocking
+        Integer iAttempts iPage iMaxSize
+        UChar[] ucPage
+        
+        Get pbLocking to bLocking
+        Get piMaxSize to iMaxSize
+        Move 0 to iPage
+        
+        Clear WebAppServerProps
+        Move sKey to WebAppServerProps.Key
+        Move 0 to WebAppServerProps.Page
+        Find EQ WebAppServerProps by 1
+        
+        If (Found) Begin
+            //  Locking...            
+            If (bLocking) Begin
+                //  Check if locked
+                If (WebAppServerProps.Locked = 1) Begin    
+                    
+                    //  Ignore locks older than a minute
+                    Get StringToTime WebAppServerProps.LockedDate WebAppServerProps.LockedTime to dtLocked
+                    If (DateAddSecond(dtLocked, 60) > CurrentDateTime()) Begin
+                        //  Wait 3 seconds to see if unlocked
+                        While (WebAppServerProps.Locked = 1 and iAttempts < 3)
+                            Sleep 1
+                            Find EQ WebAppServerProps.Key
+                            Increment iAttempts
+                        Loop
+                        
+                        //  Failure
+                        If (WebAppServerProps.Locked = 1) Begin
+                            Error DFERR_PROGRAM "Session data locked!"
+                            Function_Return False 
+                        End
+                    End
+                    
+                End
+                
+                //  Place lock
+                Reread WebAppServerProps
+                    Move 1 to WebAppServerProps.Locked
+                    
+                    Move (CurrentDateTime()) to dtLocked
+                    Move dtLocked to WebAppServerProps.LockedDate
+                    Get TimeToString dtLocked to WebAppServerProps.LockedTime
+                    
+                    SaveRecord WebAppServerProps
+                Unlock
+            End
+            
+            //  Actually read data
+            While ((iPage = 0 or Found) and WebAppServerProps.Key = sKey and WebAppServerProps.Page = iPage)    
+            
+                //  Actually read data
+                If (iPage = 0) Begin
+                    Get_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucPropData    
+                End
+                Else Begin
+                    Get_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucPage
+                    If (SizeOfArray(ucPage) > iMaxSize) Begin
+                        Move (ResizeArray(ucPage, iMaxSize)) to ucPage
+                    End
+                    Move (AppendArray(ucPropData, ucPage)) to ucPropData
+                End
+                
+                Increment iPage
+                Find GT WebAppServerProps by 1
+            Loop
+            
+            Function_Return True
+        End
+        Else If (bLocking and not(bExistingOnly)) Begin
+            //  If we are locking we need to create an empty record to place the lock
+            Get CalculateExpires to dtExpires
+            
+            Clear WebAppServerProps
+            Move sKey to WebAppServerProps.Key
+            Move 0 to WebAppServerProps.Page
+            
+            Move (CurrentDateTime()) to dtCreated
+            Move dtCreated to WebAppServerProps.CreateDate
+            Get TimeToString dtCreated to WebAppServerProps.CreateTime
+            
+            
+            Move dtExpires to WebAppServerProps.ExpiresDate
+            Get TimeToString dtExpires to WebAppServerProps.ExpiresTime
+            
+            Move 1 to WebAppServerProps.Locked
+            
+            Move (CurrentDateTime()) to dtLocked
+            Move dtLocked to WebAppServerProps.LockedDate
+            Get TimeToString dtLocked to WebAppServerProps.LockedTime
+            
+            SaveRecord WebAppServerProps
+        End
+        
+        
+        Function_Return False
+    End_Function
+    
+  
+    
+
+    
+    //
+    //  Stores the serialized property values for the specified scope. Creates a new record if it
+    //  doesn't exist. Immediately unlocks and updates expiration date.
+    //
+    //  Params:
+    //      sKey        Key for the scope.
+    //      ucPropData  The serialized property data.
+    //
+    { Visibility=Private }
+    Procedure StorePropValues String sKey UChar[] ByRef ucPropData
+        DateTime dtExpires dtCreated
+        Integer iMaxSize iPages iPage iChar
+        UChar[] ucPage
+        Boolean bLocking
+        String sExpiresTime sCreatedTime
+        
+        Move (CurrentDateTime()) to dtCreated
+        Get TimeToString dtCreated to sCreatedTime
+        
+        Get CalculateExpires to dtExpires
+        Get TimeToString dtExpires to sExpiresTime
+        Get pbLocking to bLocking
+        Get piMaxSize to iMaxSize
+
+        
+        Move (Round((Number(SizeOfArray(ucPropData)) / Number(iMaxSize)) + 0.5)) to iPages
+        Move 0 to iPage
+        Move 0 to iChar
+        
+        Move sKey to WebAppServerProps.Key
+        Move 0 to WebAppServerProps.Page
+        Find EQ WebAppServerProps by 1
+        
+        While (Found and (Trim(WebAppServerProps.Key) = sKey))
+            If (iPage < iPages) Begin
+                Reread WebAppServerProps
+                
+                    If (iPage = 0) Begin
+                        If (bLocking) Begin
+                            Move 0 to WebAppServerProps.Locked
+                        End
+                    End
+                    Move dtExpires to WebAppServerProps.ExpiresDate
+                    Move sExpiresTime to WebAppServerProps.ExpiresTime
+                    
+                    //  Update record with new data
+                    Move iPages to WebAppServerProps.Pages
+                    Move iPage to WebAppServerProps.Page
+                    
+                    If (iPages = 1) Begin
+                        Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucPropData 
+                    End
+                    Else Begin
+                        Move (CopyArray(ucPropData, iChar, (iChar + iMaxSize) - 1)) to ucPage
+                        Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucPage
+                    End
+                    
+                    SaveRecord WebAppServerProps
+                Unlock
+            End
+            Else Begin
+                //  Remove record
+                Delete WebAppServerProps
+                
+                Move sKey to WebAppServerProps.Key
+                Move iPage to WebAppServerProps.Page
+            End
+            
+            Increment iPage
+            Move ((iChar + iMaxSize)) to iChar
+            Find GT WebAppServerProps by 1
+        Loop
+        
+        //  Create new records
+        While (iPage < iPages)
+            Clear WebAppServerProps
+            
+            If (iPage = 0) Begin
+                If (bLocking) Begin
+                    Move 0 to WebAppServerProps.Locked
+                End
+            End
+            Move dtExpires to WebAppServerProps.ExpiresDate
+            Move sExpiresTime to WebAppServerProps.ExpiresTime
+            
+            Move dtCreated to WebAppServerProps.CreateDate
+            Move sCreatedTime to WebAppServerProps.CreateTime
+            
+            Move sKey to WebAppServerProps.Key
+            Move iPages to WebAppServerProps.Pages
+            Move iPage to WebAppServerProps.Page
+            
+            If (iPages = 1) Begin
+                Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucPropData 
+            End
+            Else Begin
+                Move (CopyArray(ucPropData, iChar, (iChar + iMaxSize) - 1)) to ucPage
+                Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucPage
+            End
+            
+            SaveRecord WebAppServerProps
+            
+            Move ((iChar + iMaxSize)) to iChar
+            Increment iPage
+        Loop
+    End_Procedure
+    
+    //
+    //  Called when the request is done processing but no values where changed. Not called if when 
+    //  StorePropValues is called. Unlocks (if locking is enabled and updates expiration date).
+    //
+    //  Params:
+    //      sKey    Key for the scope.
+    //
+    { Visibility=Private }
+    Procedure ReleasePropValues String sKey
+        DateTime dtExpires
+        Boolean bLocking
+        
+        Get pbLocking to bLocking
+        
+        Move sKey to WebAppServerProps.Key
+        Move 0 to WebAppServerProps.Page
+        
+        Find EQ WebAppServerProps by 1
+        If (Found) Begin
+            Reread WebAppServerProps
+            
+                Get CalculateExpires to dtExpires
+                Move dtExpires to WebAppServerProps.ExpiresDate
+                Get TimeToString dtExpires to WebAppServerProps.ExpiresTime
+    
+                If (bLocking) Begin
+                    Move 0 to WebAppServerProps.Locked
+                End
+                
+                SaveRecord WebAppServerProps
+            Unlock
+        End
+    End_Procedure
+    
+    //
+    //  Failed login throttle of cWebSessionManagerStandard. The row under sKey holds a score in 
+    //  hundredths of a failure (Data) and the time of the last failure (CreateDate/CreateTime). The 
+    //  score drains one failure per iDecaySeconds since the last failure. From iFailuresBeforeDelay failures 
+    //  on, the next attempt must wait iBaseDelaySeconds after the last failure, doubling per further 
+    //  failure up to iMaxDelaySeconds.
+    //
+    //  Row layout (WebAppServerProps has no throttle columns, so the generic ones are reused):
+    //    Data                       Score as text, in hundredths of a failure ("500" = 5 failures). 
+    //                               Hundredths keep a partly drained failure in integer math: with 
+    //                               the default 900 s decay, 100 s drains 11 (0.11 failure).
+    //    CreateDate / CreateTime    Time of the last failure; the drain and the delay count from here.
+    //    ExpiresDate / ExpiresTime  When the score will have drained to 0.
+    //    Pages                      Always 1 (a single page row).
+    //
+    //  Returns False when that wait has not passed yet; the row is not changed. Otherwise the attempt 
+    //  is counted as a failure right away, so parallel requests cannot all pass the check, Claim gets 
+    //  what was changed and True is returned. Send RefundLoginAttempt with Claim when the login 
+    //  succeeds.
+    //
+    { Visibility=Private }
+    Function ClaimLoginAttempt String sKey Integer iFailuresBeforeDelay Integer iDecaySeconds Integer iBaseDelaySeconds Integer iMaxDelaySeconds tWebLoginClaim ByRef Claim Returns Boolean
+        DateTime dtNow dtLast dtExpires
+        TimeSpan tsElapsed
+        Integer iScore iExcess iDelay
+        Boolean bAllowed
+        UChar[] ucData
+        
+        Move (CurrentDateTime()) to dtNow
+        //  The decay divides below; 0 would be a division by zero, a negative value a growing score
+        If (iDecaySeconds < 1) Move 1 to iDecaySeconds
+        Move 0 to iScore
+        Move True to bAllowed
+        Move True to Claim.bNewRow
+        
+        Lock
+            Clear WebAppServerProps
+            Move sKey to WebAppServerProps.Key
+            Move 0 to WebAppServerProps.Page
+            Find EQ WebAppServerProps by 1
+            If (Found) Begin
+                //  Drain the score for the time since the last failure
+                Get_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucData
+                Get StringToTime WebAppServerProps.CreateDate WebAppServerProps.CreateTime to dtLast
+                Move False to Claim.bNewRow
+                Move (Integer(UCharArrayToString(ucData))) to Claim.iPrevScore
+                Move dtLast to Claim.dtPrevLast
+                Get StringToTime WebAppServerProps.ExpiresDate WebAppServerProps.ExpiresTime to Claim.dtPrevExpires
+                //  100 points per iDecaySeconds; integer division drops the fraction of a point
+                Move (dtNow - dtLast) to tsElapsed
+                Move (Claim.iPrevScore - Integer(SpanTotalSeconds(tsElapsed) * 100 / iDecaySeconds)) to iScore
+                If (iScore < 0) Move 0 to iScore
+                
+                //  Delay that applies to the current score; a partly drained failure still counts. 
+                //  "+ 99" rounds the score up to whole failures, so iExcess >= 0 means at least 
+                //  iFailuresBeforeDelay failures are still counted (defaults: score > 400). Each 
+                //  further 100 of excess is one more failure and doubles the delay, until the 
+                //  maximum is reached. With the defaults: score 401-500 = 30 s, 501-600 = 60 s, 
+                //  601-700 = 120 s, 701-800 = 240 s, 801-900 = 480 s, above 900 = 900 s.
+                Move 0 to iDelay
+                Move (iScore + 99 - (iFailuresBeforeDelay * 100)) to iExcess
+                If (iExcess >= 0) Begin
+                    Move iBaseDelaySeconds to iDelay
+                    While (iExcess >= 100 and iDelay < iMaxDelaySeconds)
+                        Move (iDelay * 2) to iDelay
+                        Move (iExcess - 100) to iExcess
+                    Loop
+                    If (iDelay > iMaxDelaySeconds) Move iMaxDelaySeconds to iDelay
+                End
+                //  The delay counts from the last failure; refused attempts do not touch the row
+                Move (DateAddSecond(dtLast, iDelay) <= dtNow) to bAllowed
+            End
+            Else Begin
+                Clear WebAppServerProps
+                Move sKey to WebAppServerProps.Key
+                Move 0 to WebAppServerProps.Page
+            End
+            
+            If (bAllowed) Begin
+                //  Count this attempt as a failure (one whole failure = 100) and restart the drain 
+                //  from now; the row expires when the score has drained (score / 100 * iDecaySeconds)
+                Move (iScore + 100) to iScore
+                Move dtNow to WebAppServerProps.CreateDate
+                Get TimeToString dtNow to WebAppServerProps.CreateTime
+                Move (DateAddSecond(dtNow, Integer(iScore * iDecaySeconds / 100))) to dtExpires
+                Move dtExpires to WebAppServerProps.ExpiresDate
+                Get TimeToString dtExpires to WebAppServerProps.ExpiresTime
+                Move 1 to WebAppServerProps.Pages
+                Move (StringToUCharArray(String(iScore))) to ucData
+                Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucData
+                SaveRecord WebAppServerProps
+                Move iScore to Claim.iClaimScore
+                Move dtNow to Claim.dtClaim
+            End
+        Unlock
+        
+        Function_Return bAllowed
+    End_Function
+    
+    //
+    //  Undoes the failure that ClaimLoginAttempt counted for an attempt that turned out to be a 
+    //  successful login. When no other attempt was claimed since, the row gets back the score, last 
+    //  failure and expiry from before the claim (or is deleted if the claim created it), so the 
+    //  login does not start a new delay. Otherwise one failure is taken off the score and the later 
+    //  attempt's time is kept.
+    //
+    { Visibility=Private }
+    Procedure RefundLoginAttempt String sKey tWebLoginClaim Claim
+        DateTime dtLast
+        Integer iScore
+        UChar[] ucData
+        
+        Lock
+            Clear WebAppServerProps
+            Move sKey to WebAppServerProps.Key
+            Move 0 to WebAppServerProps.Page
+            Find EQ WebAppServerProps by 1
+            If (Found) Begin
+                Get_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucData
+                Move (Integer(UCharArrayToString(ucData))) to iScore
+                Get StringToTime WebAppServerProps.CreateDate WebAppServerProps.CreateTime to dtLast
+                
+                //  No attempt claimed since (the score is compared too, as two claims can get the same time)
+                If (dtLast = Claim.dtClaim and iScore = Claim.iClaimScore) Begin
+                    If (Claim.bNewRow) Begin
+                        Delete WebAppServerProps
+                    End
+                    Else Begin
+                        Move Claim.dtPrevLast to WebAppServerProps.CreateDate
+                        Get TimeToString Claim.dtPrevLast to WebAppServerProps.CreateTime
+                        Move Claim.dtPrevExpires to WebAppServerProps.ExpiresDate
+                        Get TimeToString Claim.dtPrevExpires to WebAppServerProps.ExpiresTime
+                        Move (StringToUCharArray(String(Claim.iPrevScore))) to ucData
+                        Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucData
+                        SaveRecord WebAppServerProps
+                    End
+                End
+                Else Begin
+                    //  Another attempt was claimed since: keep its time and only take off this 
+                    //  attempt's failure (100)
+                    Move (iScore - 100) to iScore
+                    If (iScore < 0) Move 0 to iScore
+                    Move (StringToUCharArray(String(iScore))) to ucData
+                    Set_Field_Value WebAppServerProps.File_Number (RefTable(WebAppServerProps.Data)) to ucData
+                    SaveRecord WebAppServerProps
+                End
+            End
+        Unlock
+    End_Procedure
+    
+    //
+    //  Moves all records stored under sOldKey to sNewKey. Used when a session gets a new session key.
+    //
+    { Visibility=Private }
+    Procedure RenameKey String sOldKey String sNewKey
+        Lock
+            Clear WebAppServerProps
+            Move sOldKey to WebAppServerProps.Key
+            Find GE WebAppServerProps by 1
+            While (Found and Trim(WebAppServerProps.Key) = sOldKey)
+                Move sNewKey to WebAppServerProps.Key
+                SaveRecord WebAppServerProps
+                
+                Clear WebAppServerProps
+                Move sOldKey to WebAppServerProps.Key
+                Find GE WebAppServerProps by 1
+            Loop
+        Unlock
+    End_Procedure
+    
+    //
+    // Calculates when a set of web properties expires by looking at the piSessionTimeout property
+    // of the session manager. This is only stored for cleanup purposes.
+    //
+    { Visibility=Private }
+    Function CalculateExpires Returns DateTime
+        DateTime dtExpires
+        Integer iTimeout
+        
+        Get piSessionTimeout of (SessionManager(Self)) to iTimeout
+        Move (DateAddMinute(CurrentDateTime(), iTimeout)) to dtExpires
+        
+        
+        Function_Return dtExpires
+    End_Function
+    
+    //
+    //  Converts the given time to an string that can be saved in the database.
+    //
+    //  Params:
+    //      dtTime  Time to convert
+    //  Returns:
+    //      String with "HH:MM:SS" format
+    //
+    { Visibility=Private }
+    Function TimeToString DateTime dtTime Returns String
+        String sHours sMinutes sSeconds sMillis
+        
+        //  Extract parts
+        Move (String(DateGetHour(dtTime))) to sHours
+        Move (String(DateGetMinute(dtTime))) to sMinutes
+        Move (String(DateGetSecond(dtTime))) to sSeconds
+        Move (String(DateGetMillisecond(dtTime))) to sMillis
+        
+        //  Fill out with 0
+        If (Length(sHours) = 1) ;
+            Move ("0" + sHours) to sHours
+        If (Length(sMinutes) = 1) ;
+            Move ("0" + sMinutes) to sMinutes
+        If (Length(sSeconds) = 1) ;
+            Move ("0" + sSeconds) to sSeconds
+        Move (Right("00" + sMillis, 3)) to sMillis
+        
+        Function_Return (sHours + ":" + sMinutes + ":" + sSeconds + "." + sMillis)
+    End_Function
+
+
+    //
+    //  Sets the time of the datetime variable to the time in the string.
+    //
+    //  Params:
+    //      dtTime  Datetime variable to add time to
+    //      sTimeString String with time in the format "HH:MM:SS"
+    //  Returns:
+    //      dtDateTime with the loaded time
+    //
+    { Visibility=Private }
+    Function StringToTime DateTime dtTime String sTimeString Returns DateTime
+        String sHours sMinutes sSeconds sMillis
+        
+        //  Extract parts
+        Move (Mid(sTimeString, 2, 1)) to sHours
+        Move (Mid(sTimeString, 2, 4)) to sMinutes
+        Move (Mid(sTimeString, 2, 7)) to sSeconds
+        Move (Right(sTimeString, 3)) to sMillis
+        
+        //  Set to DateTime
+        Move (DateSetHour(dtTime, (Integer(sHours))))   to dtTime
+        Move (DateSetMinute(dtTime, (Integer(sMinutes)))) to dtTime
+        Move (DateSetSecond(dtTime, (Integer(sSeconds)))) to dtTime
+        Move (DateSetMillisecond(dtTime, (Integer(sMillis)))) to dtTime
+        
+        Function_Return dtTime
+    End_Function
+    
+    Procedure End_Construct_Object
+        Forward Send End_Construct_Object
+
+    End_Procedure
+
+End_Class

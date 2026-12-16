@@ -1,0 +1,37 @@
+﻿Use DataDict.pkg
+
+Open jugador
+Open jugadorposicion
+Open equipo
+
+Class cjugadorDataDictionary is a DataDictionary
+    
+    Procedure Construct_Object
+        Forward Send Construct_Object
+        Set Main_File to jugador.File_Number
+
+        Set Add_Server_File to equipo.File_Number
+
+        Set Add_Client_File to jugadorposicion.File_Number
+
+        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+
+        // Clave primaria
+        Set Key_Field_State Field jugador.ID to True
+        Set Field_Option Field jugador.ID DD_NoPut to True
+
+        // Bloqueo de modificacion en Nombre si aplica segun tu regla del sprint
+        Set Field_Option Field jugador.Nombre DD_NoPut to True
+
+        // Campos obligatorios (ajusta segun tu esquema NOT NULL en MySQL)
+        Set Field_Option Field jugador.Nombre DD_Required to True
+        Set Field_Option Field jugador.Apellido DD_Required to True
+        Set Field_Option Field jugador.Nacionalidad DD_Required to True
+        Set Field_Option Field jugador.EquipoID DD_Required to True
+
+    End_Procedure
+
+End_Class

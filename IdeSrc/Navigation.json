@@ -1,0 +1,124 @@
+{
+   "Projects": [
+     {
+       "nZoom": 0.6,
+       "nPositionX": -271.7130127,
+       "nPositionY": -285.09268188,
+       "nWidth": 1091.66662598,
+       "nHeight": 1381.66653442,
+       "sProject": "WebApp.src",
+       "bShowWebApp": false,
+       "bShowHidden": true,
+       "Elements": [
+         {
+           "Name": "oDashboard",
+           "Position": {
+             "sX": "25",
+             "sY": "25"
+           },
+           "TabColor": {
+             "sColorDM": "#002C68",
+             "sColorLM": "#97C6FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oEntrenadorView",
+           "Position": {
+             "sX": "477,56944275",
+             "sY": "302,98608398"
+           },
+           "TabColor": {
+             "sColorDM": "#002C68",
+             "sColorLM": "#97C6FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oEquipoView",
+           "Position": {
+             "sX": "475",
+             "sY": "300"
+           },
+           "TabColor": {
+             "sColorDM": "#002C68",
+             "sColorLM": "#97C6FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oJugadorPosicionView",
+           "Position": {
+             "sX": "274,12030029",
+             "sY": "298,10179137"
+           },
+           "TabColor": {
+             "sColorDM": "#002C68",
+             "sColorLM": "#97C6FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oJugadorView",
+           "Position": {
+             "sX": "477,56944275",
+             "sY": "302,98608398"
+           },
+           "TabColor": {
+             "sColorDM": "#002C68",
+             "sColorLM": "#97C6FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oLigaView",
+           "Position": {
+             "sX": "350",
+             "sY": "25"
+           },
+           "TabColor": {
+             "sColorDM": "#001634",
+             "sColorLM": "#CBE3FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oLogin",
+           "Position": {
+             "sX": "720",
+             "sY": "25"
+           },
+           "TabColor": {
+             "sColorDM": "#00429B",
+             "sColorLM": "#63A9FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oPosicionView",
+           "Position": {
+             "sX": "477,56944275",
+             "sY": "302,98608398"
+           },
+           "TabColor": {
+             "sColorDM": "#00429B",
+             "sColorLM": "#63A9FF"
+           },
+           "bHidden": false
+         },
+         {
+           "Name": "oWebApp",
+           "Position": {
+             "sX": "1080",
+             "sY": "0"
+           },
+           "TabColor": {
+             "sColorDM": "#006EFF",
+             "sColorLM": "#006EFF"
+           },
+           "bHidden": false
+         }
+       ]
+     }
+   ]
+ }

@@ -1,0 +1,7 @@
+Programs/
+*.exe
+*.dll
+*.lock
+*.loc
+*.bak
+*.tmp

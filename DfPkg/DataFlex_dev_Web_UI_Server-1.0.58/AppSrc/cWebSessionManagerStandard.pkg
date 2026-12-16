@@ -1,0 +1,569 @@
+﻿Use cWebSessionManager.pkg
+Use cWebAppSessionDataDictionary.dd
+Use cWebAppUserDataDictionary.dd
+
+Use cPasswordHasher.pkg
+Use cWebServerPropStore.pkg
+
+{ HelpTopic=cWebSessionManagerStandard }
+Class cWebSessionManagerStandard is a cWebSessionManager
+    
+    Procedure Construct_Object
+        Handle hoObj
+        
+        Forward Send Construct_Object
+        
+        Set pbSessionCookieHttpOnly to True
+        
+        Property Handle phoUserDD 0      // Handle to the WebAppUser DDO
+        Property Handle phoSessionDD 0   // Handle to the WebAppSession DDO  
+        Property Handle phoCrypto 0      // Handle to the PasswordHasher
+        
+        Get CreateNamed (RefClass(cWebAppUserDataDictionary)) 'oUserDD' to hoObj
+        Set phoUserDD to hoObj
+        
+        Get CreateNamed (RefClass(cWebAppSessionDataDictionary)) 'oSessionDD' to hoObj
+        Set DDO_Server of hoObj to (phoUserDD(Self))
+        Set phoSessionDD to hoObj
+        
+        Property Handle phoCrypto 0   // Handle to the Cryptographer
+        Get CreateNamed (RefClass(cPasswordHasher)) 'oCrypto' to hoObj
+        Set phoCrypto to hoObj
+        
+        Property Boolean pbPasswordHashing True
+        
+        //  Failed login throttle per remote address (LoginRemoteAddress, IPv6 per /64 network), off 
+        //  unless pbLoginThrottle is True. Each failure adds one to a score that drains one per 
+        //  piLoginDecaySeconds. From piLoginFailuresBeforeDelay on, the next login from that address is 
+        //  refused until piLoginBaseDelaySeconds after the last failure, doubling per further failure up 
+        //  to piLoginMaxDelaySeconds. Behind a reverse proxy all requests share the proxy's address; 
+        //  augment LoginRemoteAddress before turning this on.
+        Property Boolean pbLoginThrottle False
+        Property Integer piLoginFailuresBeforeDelay 5
+        Property Integer piLoginDecaySeconds 900
+        Property Integer piLoginBaseDelaySeconds 30
+        Property Integer piLoginMaxDelaySeconds 900
+        
+        { Visibility=Private }
+        Property Boolean pbCreatingNewSession False
+        Property String psLoginName
+        Property String psUserName ""
+        Property Integer piUserRights 0
+    End_Procedure
+    
+    Procedure End_Construct_Object
+        Boolean bPasswordHashing
+        Handle hoCrypto
+        Integer iFieldLen iRequiredBufferSize
+        String sErrorText
+
+        Forward Send End_Construct_Object
+        
+        Get pbPasswordHashing to bPasswordHashing
+        If (bPasswordHashing) Begin
+            Get phoCrypto to hoCrypto
+            Get_Attribute DF_FIELD_LENGTH of (RefTable(WebAppUser)) (RefTable(WebAppUser.Password)) to iFieldLen
+            Get RequiredBufferSize of hoCrypto to iRequiredBufferSize
+            Move (iRequiredBufferSize + 3) to iRequiredBufferSize
+            If (iFieldLen < iRequiredBufferSize) Begin
+                Move (SFormat (C_$PasswordFieldNotLargeEnough, iRequiredBufferSize)) To sErrorText
+                Error DFERR_PROGRAM sErrorText
+            End
+        End
+    End_Procedure
+    
+    Function CreateSession String sRemoteAddress Returns String
+        String sSessionKey
+        Integer iErr
+        Boolean bLogWebSession
+        Handle hoSessionDD       
+        Get phoSessionDD to hoSessionDD
+        
+        //  Get session key
+        Forward Get CreateSession sRemoteAddress to sSessionKey
+        
+        Get pbLogWebSession to bLogWebSession
+        If not bLogWebSession Begin
+            Function_Return sSessionKey        
+        End
+
+        //  Store session
+        Send Clear of hoSessionDD
+        Set Field_Changed_Value of hoSessionDD Field WebAppSession.SessionKey to sSessionKey
+        Set Field_Changed_Value of hoSessionDD Field WebAppSession.RemoteAddress to sRemoteAddress
+        Set Field_Changed_Value of hoSessionDD Field WebAppSession.Active to "Y"
+        Get Request_Validate of hoSessionDD to iErr
+        If (iErr) Begin
+            // this should not happen. If it does its a programming error
+            Error DFERR_PROGRAM C_$WebAppSessionValidateFailed
+            Function_Return ""
+        End
+        Send Request_Save of hoSessionDD
+        If (Err) Begin
+            // this shouldn't happen, if it does likely a duplicate session key issue, even through request_save already gave an error we give another one to make tracking down easier
+            Error DFERR_PROGRAM C_$WebAppSessionSaveFailed
+            Function_Return ""
+        End
+       
+        Function_Return sSessionKey        
+    End_Function
+    
+    Function ValidateSession String sSessionKey Boolean bOptLoadWebApp Returns Boolean
+        DateTime dtLastAccess dtCurrent
+        TimeSpan tsDiff
+        Integer iErr iSessionTimeout iSpanMinutes
+        Boolean bResult bCreatingNewSession
+        Boolean bLogWebSession bLoadWebApp
+        Integer eLoginMode
+        String sTime
+        Handle hoSessionDD hoUserDD       
+        
+        Move False to bLoadWebApp
+        If (num_arguments >= 2) Begin
+            Move bOptLoadWebApp to bLoadWebApp
+        End
+        
+        Get phoSessionDD to hoSessionDD
+        Get phoUserDD to hoUserDD
+        
+        Get pbLogWebSession to bLogWebSession
+        Get peLoginMode to eLoginMode
+        
+        // for this object, you can only disable logging if login completely is disabled
+        If (not(bLogWebSession) and (eLoginMode<>lmLoginNone)) Begin
+            Error DFERR_PROGRAM C_$WebSessionLoggingMustBeEnabled
+            Function_Return False
+        End
+
+        //  Clear session properties
+        Set psSessionKey to ""
+        Send UpdateSessionProperties True
+        
+        If not bLogWebSession Begin
+            Forward Get ValidateSession sSessionKey to bResult
+            Function_Return bResult
+        End        
+        
+        Move False to bResult
+        Get piSessionTimeout to iSessionTimeout 
+        
+        //  Check if session exists
+        Send Clear of hoSessionDD
+        Move sSessionKey to WebAppSession.SessionKey
+        Send Find of hoSessionDD EQ Index.1
+            
+        If (Found) Begin
+            //  Calculate timespan between now and last access time
+            Move (CurrentDateTime()) to dtCurrent
+            Move WebAppSession.LastAccessDate to dtLastAccess
+            Get StringToTime of hoSessionDD dtLastAccess WebAppSession.LastAccessTime to dtLastAccess
+            Move (dtCurrent - dtLastAccess) to tsDiff
+            Move (SpanTotalMinutes(tsDiff)) to iSpanMinutes
+            
+            //  Check if session didn't time out
+            If (IsDateValid(dtLastAccess) and (iSessionTimeout <= 0 or (iSpanMinutes < iSessionTimeout)) and WebAppSession.Active = "Y") Begin
+                Forward Get ValidateSession sSessionKey to bResult
+                   
+                If (bResult) Begin
+                    //  Update session record
+                    Get TimeToString of hoSessionDD dtCurrent to sTime 
+                    Set Field_Changed_Value of hoSessionDD Field WebAppSession.LastAccessDate to dtCurrent
+                    Set Field_Changed_Value of hoSessionDD Field WebAppSession.LastAccessTime to sTime
+                    Set Field_Changed_Value of hoSessionDD Field WebAppSession.UseCount to (WebAppSession.UseCount + 1)
+                    Get Request_Validate of hoSessionDD to iErr
+                    If (iErr) Begin
+                        // this should not happen. If it does its a programming error
+                        Error DFERR_PROGRAM C_$WebAppSessionValidateFailed
+                        Function_Return False
+                    End
+                    Send Request_Save of hoSessionDD
+                    
+                    //  Update user properties
+                    Send UpdateSessionProperties False
+                End
+            End
+            Else Begin
+                // Test the Creating New Session Flag to protect against infinite recursion....
+                Get pbCreatingNewSession to bCreatingNewSession
+                
+                If (not(bCreatingNewSession)) Begin
+                    If (not(bLoadWebApp)) Begin
+                        Move False to bResult   //  We can only continue immediately if we were loading the webapp, other operations are not allowed!
+                        Error DFERR_WEBAPP_SESSION_TIMEOUT "Your application session has timed out or is inactive, please login again."
+                        Send NavigateRefresh of (Host(Self))          // refresh the WebApp at the client (triggers a login)
+                    End
+                    Else Begin
+                        Set pbCreatingNewSession to True                    
+                        Get RecreateSession of (Host(Self)) to bResult 
+                        Set pbCreatingNewSession to False                        
+                    End
+                End
+            End
+        End
+        Else Begin
+            Error DFERR_WEBAPP_BAD_SESSION_KEY "Session key not known (reload page to recreate session)"
+        End
+        
+        Function_Return bResult
+    End_Function
+    
+    Function CreatePasswordHash String sPassword String ByRef sHash Returns Boolean
+        If (not(pbPasswordHashing(Self))) Begin
+            Move sPassword to sHash
+            Function_Return True
+        End
+        
+        If (not(CreatePasswordHash(phoCrypto(Self), sPassword, &sHash))) Begin
+            Function_Return False
+        End
+        Move ("V1$" + sHash) to sHash
+        Function_Return True
+    End_Function
+    
+    Function VerifyPasswordHash String sUserPassword String sEnteredPassword Boolean ByRef bShouldUpgrade Returns Boolean
+        If (not(pbPasswordHashing(Self))) Begin
+            If (num_arguments > 2) Move False to bShouldUpgrade
+            Function_Return (sUserPassword = sEnteredPassword)
+        End
+        
+        String sVersion
+        Move (Left(sUserPassword, 3)) to sVersion
+        If (sVersion = "V1$") Begin
+            If (num_arguments > 2) Move False to bShouldUpgrade
+            Function_Return (VerifyPasswordHash(phoCrypto(Self), sEnteredPassword, Right(sUserPassword, Length(sUserPassword) - 3)))
+        End
+        Else Begin
+            If (num_arguments > 2) Move True to bShouldUpgrade
+            Function_Return False
+        End
+    End_Function
+    
+    Function UserRegister String sLoginName String sPassword Returns Boolean
+        Handle hoUserDD
+        Integer iErr
+        Get phoUserDD to hoUserDD
+        
+        //  Find the user
+        Send Clear of hoUserDD
+        Move sLoginName to WebAppUser.LoginName
+        Send Find of hoUserDD EQ Index.1
+        If (Found) Begin
+            Send Clear of hoUserDD
+            Function_Return False
+        End
+        
+        Send Clear of hoUserDD
+        Set Field_Changed_Value of hoUserDD Field WebAppUser.FullName to sLoginName
+        Set Field_Changed_Value of hoUserDD Field WebAppUser.LoginName to sLoginName
+        If (not(CreatePasswordHash(Self, Trim(sPassword), &sPassword))) Begin
+            Send Clear of hoUserDD
+            Function_Return False
+        End
+        Set Field_Changed_Value of hoUserDD Field WebAppUser.Password to sPassword
+        Get Request_Validate of hoUserDD to iErr
+        If (iErr) Begin
+            Send Clear of hoUserDD
+            Function_Return False
+        End
+        
+        Send Request_Save of hoUserDD
+        Function_Return (not(Err))
+    End_Function
+    
+    Function UserLogin String sLoginName String sPassword Returns Boolean
+        String sSessionKey sNewSessionKey sUserPassword sRemoteAddress sThrottleKey
+        Handle hoSessionDD hoUserDD hoServerPropStore
+        Boolean bMatch bUpgrade bAllowed bThrottle
+        Integer iErr eLoginMode
+        tWebLoginClaim LoginClaim
+        
+        Get phoSessionDD to hoSessionDD
+        Get phoUserDD to hoUserDD
+        Get ServerPropStore to hoServerPropStore
+        
+        //  Refuse logins from an address whose delay has not passed; otherwise count this attempt as a 
+        //  failure up front (taken back below when the login succeeds).
+        Get LoginRemoteAddress to sRemoteAddress
+        Get pbLoginThrottle to bThrottle
+        If (bThrottle) Begin
+            Get LoginThrottleAddress sRemoteAddress to sThrottleKey
+            Move ("loginip:" + sThrottleKey) to sThrottleKey
+            Get ClaimLoginAttempt of hoServerPropStore sThrottleKey (piLoginFailuresBeforeDelay(Self)) (piLoginDecaySeconds(Self)) (piLoginBaseDelaySeconds(Self)) (piLoginMaxDelaySeconds(Self)) (&LoginClaim) to bAllowed
+            If (not(bAllowed)) Begin
+                Send OnLoginFailed sLoginName sRemoteAddress True
+                Function_Return False
+            End
+        End
+        
+        // Refind session record
+        Get psSessionKey to sSessionKey
+        Send Clear of hoSessionDD
+        Move sSessionKey to WebAppSession.SessionKey
+        Send Find of hoSessionDD EQ Index.1
+        
+        If (Found and WebAppSession.SessionKey = sSessionKey) Begin
+            Get peLoginMode to eLoginMode
+            
+            //  Find the user
+            Move sLoginName to WebAppUser.LoginName
+            Send Find of hoUserDD EQ Index.1
+            
+            // Check username and password
+            If (Found and (Lowercase(sLoginName) = Lowercase(Trim(WebAppUser.LoginName)))) Begin
+                Get Field_Current_Value of hoUserDD Field WebAppUser.Password to sUserPassword
+                Get VerifyPasswordHash (Trim(sUserPassword)) (Trim(sPassword)) (&bUpgrade) to bMatch
+                
+                If (bMatch) Begin
+                    // Store the login
+                    If (bUpgrade) Begin
+                        Get CreatePasswordHash (Trim(sPassword)) (&sPassword) to bUpgrade
+                        If (bUpgrade) Set Field_Changed_Value of hoUserDD Field WebAppUser.Password to sPassword
+                    End
+                    Set Field_Changed_Value of hoUserDD Field WebAppUser.LastLogin to (CurrentDateTime())
+                    
+                    //  Give the logged in session a new key, so a key known before the login is useless
+                    Get NewSessionKey to sNewSessionKey
+                    Set Field_Changed_Value of hoSessionDD Field WebAppSession.SessionKey to sNewSessionKey
+                    
+                    Get Request_Validate of hoSessionDD to iErr
+                    If (iErr) Begin
+                        // this should not happen. If it does its a programming error
+                        Error DFERR_PROGRAM C_$WebAppSessionValidateFailed
+                        Function_Return False
+                    End
+                    
+                    Send Request_Save of hoSessionDD
+                    If (Err) Begin
+                        Error DFERR_PROGRAM C_$WebAppSessionSaveFailed
+                        Function_Return False
+                    End
+                    
+                    //  Move the session scoped server properties along and send the new key to the client
+                    Send RenameKey of hoServerPropStore sSessionKey sNewSessionKey
+                    Set psSessionKey to sNewSessionKey
+                    Send StoreSessionKey of (Host(Self)) sNewSessionKey
+                    
+                    If (bThrottle) Send RefundLoginAttempt of hoServerPropStore sThrottleKey LoginClaim
+                    
+                    // Update session properties
+                    Send UpdateSessionProperties False
+                    Send NotifyChangeRights
+                    Function_Return True
+                End
+                Else Begin
+                    //  We should rely directly on this buffer elsewhere but just be sure
+                    Send Clear of hoUserDD
+                End
+            End
+            Else Begin
+                // This is added to delay latency to avoid hackers finding out whether the user exists or not.
+                Get CreatePasswordHash "This is to delay the response latency." (&sPassword) to iErr
+            End
+        End
+        Else Begin
+            // This is added to delay latency to avoid hackers finding out whether the user exists or not.
+            Get CreatePasswordHash "This is to delay the response latency." (&sPassword) to iErr
+        End
+        
+        Send OnLoginFailed sLoginName sRemoteAddress False
+        
+        Function_Return False
+    End_Function
+    
+    // Returns the client address that failed logins are counted against. Returns REMOTE_ADDR by 
+    // default. Augment this behind a reverse proxy to return the client address that the proxy 
+    // passes on (for example in X-Forwarded-For). Only trust such a header when the request came 
+    // from your own proxy, and use the entry that proxy added (the rightmost), as clients can 
+    // send the header themselves.
+    { MethodType=Event }
+    Function LoginRemoteAddress Returns String
+        Function_Return (ServerVariable(ServiceDispatcher(Self), "REMOTE_ADDR"))
+    End_Function
+    
+    //  Returns the address failed logins are counted under. IPv6 addresses are grouped per /64 
+    //  network (for example "2001:db8:0:1::/64"), as one client usually controls a whole /64; 
+    //  IPv4-mapped IPv6 addresses (::ffff:1.2.3.4) return the IPv4 address. Other values (IPv4, or 
+    //  anything that is not a valid IPv6 address) are returned unchanged.
+    //
+    { Visibility=Private }
+    Function LoginThrottleAddress String sAddress Returns String
+        String sIP sIPv4 sGroup sChar
+        String[] asHead asTail asGroups
+        Integer iPos iMissing iGroup iChar
+        
+        Move (Lowercase(Trim(sAddress))) to sIP
+        If (Pos(":", sIP) = 0) Function_Return sAddress
+        Move (Replaces("[", Replaces("]", sIP, ""), "")) to sIP
+        Move (Pos("%", sIP)) to iPos
+        If (iPos > 0) Move (Left(sIP, iPos - 1)) to sIP
+        
+        //  An IPv4 tail (::ffff:1.2.3.4) counts as the last two groups
+        If (Pos(".", sIP) > 0) Begin
+            Move (RightPos(":", sIP)) to iPos
+            Move (Right(sIP, Length(sIP) - iPos)) to sIPv4
+            Move (Left(sIP, iPos) + "0:0") to sIP
+        End
+        
+        //  Expand "::" to the missing zero groups
+        Move (Pos("::", sIP)) to iPos
+        If (iPos > 0) Begin
+            If (iPos > 1) Move (StrSplitToArray(Left(sIP, iPos - 1), ":")) to asHead
+            If (iPos + 1 < Length(sIP)) Move (StrSplitToArray(Right(sIP, Length(sIP) - iPos - 1), ":")) to asTail
+            Move (8 - SizeOfArray(asHead) - SizeOfArray(asTail)) to iMissing
+            If (iMissing < 1) Function_Return sAddress
+            Move asHead to asGroups
+            For iGroup from 1 to iMissing
+                Move "0" to asGroups[SizeOfArray(asGroups)]
+            Loop
+            For iGroup from 0 to (SizeOfArray(asTail) - 1)
+                Move asTail[iGroup] to asGroups[SizeOfArray(asGroups)]
+            Loop
+        End
+        Else Begin
+            Move (StrSplitToArray(sIP, ":")) to asGroups
+        End
+        If (SizeOfArray(asGroups) <> 8) Function_Return sAddress
+        
+        //  Validate the groups (1 to 4 hex digits) and drop leading zeros
+        For iGroup from 0 to 7
+            Move asGroups[iGroup] to sGroup
+            If (Length(sGroup) < 1 or Length(sGroup) > 4) Function_Return sAddress
+            For iChar from 1 to (Length(sGroup))
+                Move (Mid(sGroup, 1, iChar)) to sChar
+                If (Pos(sChar, "0123456789abcdef") = 0) Function_Return sAddress
+            Loop
+            While (Length(sGroup) > 1 and Left(sGroup, 1) = "0")
+                Move (Right(sGroup, Length(sGroup) - 1)) to sGroup
+            Loop
+            Move sGroup to asGroups[iGroup]
+        Loop
+        
+        If (sIPv4 <> "" and asGroups[0] = "0" and asGroups[1] = "0" and asGroups[2] = "0" and asGroups[3] = "0" and asGroups[4] = "0" and asGroups[5] = "ffff") ;
+            Function_Return sIPv4
+        Function_Return (asGroups[0] + ":" + asGroups[1] + ":" + asGroups[2] + ":" + asGroups[3] + "::/64")
+    End_Function
+    
+    // Fired when a login fails, including logins refused because the throttle delay for the remote 
+    // address has not passed (bThrottled is True). Augment to log or alert; UserLogin returns False 
+    // either way.
+    { MethodType=Event }
+    Procedure OnLoginFailed String sLoginName String sRemoteAddress Boolean bThrottled
+    End_Procedure
+    
+    Function SetUserPassword String sLoginName String sPassword Returns Boolean
+        Handle hoUserDD
+        Integer iErr
+        Get phoUserDD to hoUserDD
+        
+        //  Find the user
+        Send Clear of hoUserDD
+        Move sLoginName to WebAppUser.LoginName
+        Send Find of hoUserDD EQ Index.1
+        If (not(Found)) Begin
+            Send Clear of hoUserDD
+            Function_Return False
+        End
+        
+        If (not(CreatePasswordHash(Self, Trim(sPassword), &sPassword))) Begin
+            Send Clear of hoUserDD
+            Function_Return False
+        End
+        Set Field_Changed_Value of hoUserDD Field WebAppUser.Password to sPassword
+        Get Request_Validate of hoUserDD to iErr
+        If (iErr) Begin
+            Send Clear of hoUserDD
+            Function_Return False
+        End
+        
+        Send Request_Save of hoUserDD
+        Function_Return (not(Err))
+    End_Function
+    
+    Function IsLoggedIn Returns Boolean
+        String sLoginName
+        Boolean bLogWebSession bLoggedIn
+        
+        Get pbLogWebSession to bLogWebSession
+        If not bLogWebSession Begin
+            Forward Get IsLoggedIn to bLoggedIn
+            Function_Return bLoggedIn
+        End
+        
+        Get psLoginName to sLoginName
+        
+        Function_Return (sLoginName <> "")
+    End_Function
+    
+    
+    //
+    // This procedure is called when validating a session and after logging in. Its purpose is to 
+    // update properties based on the session and user data. Augment this function to update 
+    // properties based on the session / user table. Note that WebAppUser and WebAppSession contain
+    // the right records when this procedure is called.
+    //
+    // Params:
+    //      bClear   True if the procedure is called before session validation to clear properties.
+    //
+    Procedure UpdateSessionProperties Boolean bClear
+        Handle hoUserDD
+        
+        Get phoUserDD to hoUserDD
+        
+        //  Update user properties
+        If (not(bClear) and HasRecord(hoUserDD)) Begin
+            Set psUsername to (Trim(WebAppUser.FullName))
+            Set psLoginName to (Trim(WebAppUser.LoginName))
+            Set piUserRights to WebAppUser.Rights
+            
+            Send OnSessionPropertiesSet 
+        End
+        Else Begin
+            Set psUsername to ""
+            Set psLoginName to ""
+            Set piUserRights to 0
+            
+            Send OnSessionPropertiesClear
+        End
+    End_Procedure
+    
+    { MethodType=Event }
+    Procedure OnSessionPropertiesSet
+        //  Empty event stub
+    End_Procedure
+    
+    { MethodType=Event }
+    Procedure OnSessionPropertiesClear
+        //  Empty event stub
+    End_Procedure
+    
+    Procedure EndSession
+        Integer iErr
+        Boolean bLogWebSession
+        Handle hoSessionDD       
+        
+        Get phoSessionDD to hoSessionDD
+        Get pbLogWebSession to bLogWebSession
+        If not bLogWebSession Begin
+            Forward Send EndSession
+            Procedure_Return
+        End
+            
+        //  Check if session exists
+        Send Clear of hoSessionDD
+        Get psSessionKey to WebAppSession.SessionKey
+        
+        Send Find of hoSessionDD EQ Index.1
+        If (Found) Begin
+            Set Field_Changed_Value of hoSessionDD Field WebAppSession.Active to "N"
+            Get Request_Validate of hoSessionDD to iErr
+            If (iErr) Begin
+                // this should not happen. If it does its a programming error
+                Error DFERR_PROGRAM C_$WebAppSessionValidateFailed
+                Procedure_Return
+            End
+            Send Request_Save of hoSessionDD
+        End
+    End_Procedure
+
+End_Class
+
