@@ -6,15 +6,22 @@ Use cWebView.pkg
 Use cWebPanel.pkg
 Use cWebForm.pkg
 Use cWebButton.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
+Use cposicionDataDictionary.dd
 
 Object oJugadorView is a cWebView
     Set piColumnCount to 12
     Set psCaption to "Jugadores de Futboll"
     Set piWidth to 700
+
+    Property Integer piJugadorActual 0
+    Property Boolean pbRefrescarAlMostrar False
 
     Object oliga_DD is a cligaDataDictionary
     End_Object 
@@ -27,8 +34,61 @@ Object oJugadorView is a cWebView
         Set DDO_Server to oequipo_DD
     End_Object 
 
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+    End_Object
+
+    Object oposicion_DD is a cposicionDataDictionary
+        Set DDO_Server to ojugadorposicion_DD
+    End_Object
+
     Set Main_DD to ojugador_DD
     Set Server  to ojugador_DD
+
+    Procedure PrepararRefrescoPosiciones Integer iJugadorId
+        If (iJugadorId > 0) Begin
+            Set piJugadorActual to iJugadorId
+            Set pbRefrescarAlMostrar to True
+        End
+    End_Procedure
+
+    Procedure OnShow
+        Integer iId
+        Boolean bRefrescar
+
+        Forward Send OnShow
+
+        Get pbRefrescarAlMostrar to bRefrescar
+        If bRefrescar Begin
+            Set pbRefrescarAlMostrar to False
+            Get piJugadorActual to iId
+            If (iId > 0) Begin
+                Send Request_Clear_All of ojugador_DD
+                Move iId to jugador.ID
+                Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+                Send GridRefresh of oPosicionesJugadorList
+            End
+        End
+    End_Procedure
+    
+    Procedure OnLoad
+        Integer iId
+        Boolean bRefrescar
+
+        Forward Send OnLoad
+
+        Get pbRefrescarAlMostrar to bRefrescar
+        If bRefrescar Begin
+            Set pbRefrescarAlMostrar to False
+            Get piJugadorActual to iId
+            If (iId > 0) Begin
+                Send Request_Clear_All of ojugador_DD
+                Move iId to jugador.ID
+                Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+                Send GridRefresh of oPosicionesJugadorList
+            End
+        End
+    End_Procedure
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
@@ -55,9 +115,11 @@ Object oJugadorView is a cWebView
 
                 If (sId <> "") Begin
                     Move sId to iId
+                    Set piJugadorActual to iId
                     Send Request_Clear_All of ojugador_DD
                     Move iId to jugador.ID
                     Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+                    Send GridRefresh of oPosicionesJugadorList
                 End
             End_Procedure
         End_Object
@@ -68,7 +130,10 @@ Object oJugadorView is a cWebView
             Set psCaption to "Limpiar"
 
             Procedure OnClick
+                Set piJugadorActual to 0
+                Set pbRefrescarAlMostrar to False
                 Send Request_Clear_All of ojugador_DD
+                Send EmptyGridRefresh of oPosicionesJugadorList
             End_Procedure
         End_Object
 
@@ -123,6 +188,86 @@ Object oJugadorView is a cWebView
             Set peLabelPosition to lpTop
             Set psLabel to "EquipoID"
         End_Object 
+
+        Object oEditarPosicionesBtn is a cWebButton
+            Set piColumnSpan to 4
+            Set piColumnIndex to 0
+            Set psCaption to "Editar Posiciones"
+
+            Procedure OnClick
+                String sId
+                Integer iId
+
+                WebGet psValue of ojugadorID to sId
+                Move (Trim(sId)) to sId
+
+                If (sId <> "") Begin
+                    Move sId to iId
+                    If (iId > 0) Begin
+                        Set piJugadorActual to iId
+                        Send CargarJugadorPosicion of oJugadorPosicionView iId
+                        Send NavigatePathBegin of oWebApp oJugadorPosicionView True
+                    End
+                End
+            End_Procedure
+        End_Object
+
+        Object oPosicionesJugadorList is a cWebList
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piHeight to 180
+            Set pbDataAware to False
+            Set peDbGridType to gtManual
+            Set psCaption to "Posiciones del jugador"
+
+            Object oPosicionNombreCol is a cWebColumn
+                Set psCaption to "Posición"
+                Set piWidth to 300
+            End_Object
+
+            Procedure OnManualLoadData tWebRow[] ByRef aRows String ByRef sCurrentRowID tWebGroupConfig[] ByRef aGroups tWebGroupHeader[] ByRef aGroupHeaders
+                Integer iRow
+                Boolean bFoundJp bFoundPos
+                RowID riJp
+                String sNombrePos
+
+                Move 0 to iRow
+                Move "" to sCurrentRowID
+
+                If (jugador.ID > 0) Begin
+                    Clear jugadorposicion
+                    Move jugador.ID to jugadorposicion.JugadorID
+                    Find GE jugadorposicion by Index.2
+                    Move (Found) to bFoundJp
+
+                    While (bFoundJp and jugadorposicion.JugadorID = jugador.ID)
+                        Clear posicion
+                        Move jugadorposicion.PosicionID to posicion.ID
+                        Find EQ posicion by Index.1
+                        Move (Found) to bFoundPos
+
+                        Move (Trim(posicion.Nombre)) to sNombrePos
+                        If (not(bFoundPos) or sNombrePos = "") Begin
+                            Move ("Posición ID " + String(jugadorposicion.PosicionID)) to sNombrePos
+                        End
+
+                        Move sNombrePos to aRows[iRow].aCells[0].sValue
+
+                        Move (GetRowID(jugadorposicion.File_Number)) to riJp
+                        Move (SerializeRowID(riJp)) to aRows[iRow].sRowId
+
+                        If (iRow = 0) Begin
+                            Move aRows[iRow].sRowId to sCurrentRowID
+                        End
+
+                        Increment iRow
+                        Find GT jugadorposicion by Index.2
+                        Move (Found) to bFoundJp
+                    Loop
+                End
+            End_Procedure
+        End_Object
+
     End_Object 
 
 End_Object
