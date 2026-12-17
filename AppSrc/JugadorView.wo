@@ -267,6 +267,254 @@ Object oJugadorView is a cWebView
                 End
             End_Procedure
         End_Object
+        
+        // --- FILTROS DE BÚSQUEDA (JUGADOR) ---
+        Object oFiltroLiga is a cWebCombo
+            Set piColumnSpan to 4
+            Set piColumnIndex to 0
+            Set peLabelPosition to lpTop
+            Set psLabel to "Filtrar por Liga"
+            Set pbServerOnChange to True
+
+            Procedure OnFill
+                Handle hDbc hStmt
+                String sSql sId sNombre
+                String[][] aRows
+                Integer iCount iIdx
+
+                Send AddComboItem "" "-- Todas --"
+                Move "SELECT ID, Nombre FROM liga ORDER BY Nombre" to sSql
+
+                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+                If (hDbc <> 0) Begin
+                    Get SQLOpen of hDbc to hStmt
+                    If (hStmt <> 0) Begin
+                        Send SQLExecDirect of hStmt sSql
+                        Get SQLFetchResultsetValues of hStmt to aRows
+                        Send SQLClose of hStmt
+
+                        Move (SizeOfArray(aRows)) to iCount
+                        For iIdx from 0 to (iCount - 1)
+                            Move (Trim(aRows[iIdx][0])) to sId
+                            Move (Trim(aRows[iIdx][1])) to sNombre
+                            Send AddComboItem sId (sId + " - " + sNombre)
+                        Loop
+                    End
+                End
+            End_Procedure
+
+            Procedure OnChange String sNewValue String sOldValue
+                Forward Send OnChange sNewValue sOldValue
+                Send Refill of oFiltroEquipo
+                WebSet psValue of oFiltroEquipo to ""
+                Send Refill of oFiltroNacionalidad
+                WebSet psValue of oFiltroNacionalidad to ""
+            End_Procedure
+        End_Object
+
+        Object oFiltroEquipo is a cWebCombo
+            Set piColumnSpan to 4
+            Set piColumnIndex to 4
+            Set peLabelPosition to lpTop
+            Set psLabel to "Filtrar por Equipo"
+
+            Procedure OnFill
+                Handle hDbc hStmt
+                String sSql sLigaId sId sNombre
+                String[][] aRows
+                Integer iCount iIdx
+
+                WebGet psValue of oFiltroLiga to sLigaId
+                Move (Trim(sLigaId)) to sLigaId
+
+                Send AddComboItem "" "-- Todos --"
+                If (sLigaId <> "") Begin
+                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY Nombre") to sSql
+                End
+                Else Begin
+                    Move "SELECT ID, Nombre FROM equipo ORDER BY Nombre" to sSql
+                End
+
+                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+                If (hDbc <> 0) Begin
+                    Get SQLOpen of hDbc to hStmt
+                    If (hStmt <> 0) Begin
+                        Send SQLExecDirect of hStmt sSql
+                        Get SQLFetchResultsetValues of hStmt to aRows
+                        Send SQLClose of hStmt
+
+                        Move (SizeOfArray(aRows)) to iCount
+                        For iIdx from 0 to (iCount - 1)
+                            Move (Trim(aRows[iIdx][0])) to sId
+                            Move (Trim(aRows[iIdx][1])) to sNombre
+                            Send AddComboItem sId (sId + " - " + sNombre)
+                        Loop
+                    End
+                End
+            End_Procedure
+        End_Object
+
+        Object oFiltroNacionalidad is a cWebCombo
+            Set piColumnSpan to 4
+            Set piColumnIndex to 8
+            Set peLabelPosition to lpTop
+            Set psLabel to "Filtrar por Nacionalidad"
+
+            Procedure OnFill
+                Handle hDbc hStmt
+                String sSql sLigaId sNac
+                String[][] aRows
+                Integer iCount iIdx
+
+                WebGet psValue of oFiltroLiga to sLigaId
+                Move (Trim(sLigaId)) to sLigaId
+
+                Send AddComboItem "" "-- Todas --"
+                If (sLigaId <> "") Begin
+                    Move ("SELECT DISTINCT j.Nacionalidad " + ;
+                          "FROM jugador j " + ;
+                          "INNER JOIN equipo eq ON j.EquipoID = eq.ID " + ;
+                          "WHERE eq.LigaID = " + sLigaId + " " + ;
+                          "AND j.Nacionalidad IS NOT NULL AND TRIM(j.Nacionalidad) <> '' " + ;
+                          "ORDER BY j.Nacionalidad") to sSql
+                End
+                Else Begin
+                    Move "SELECT DISTINCT Nacionalidad FROM jugador WHERE Nacionalidad IS NOT NULL AND TRIM(Nacionalidad) <> '' ORDER BY Nacionalidad" to sSql
+                End
+
+                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+                If (hDbc <> 0) Begin
+                    Get SQLOpen of hDbc to hStmt
+                    If (hStmt <> 0) Begin
+                        Send SQLExecDirect of hStmt sSql
+                        Get SQLFetchResultsetValues of hStmt to aRows
+                        Send SQLClose of hStmt
+
+                        Move (SizeOfArray(aRows)) to iCount
+                        For iIdx from 0 to (iCount - 1)
+                            Move (Trim(aRows[iIdx][0])) to sNac
+                            Send AddComboItem sNac sNac
+                        Loop
+                    End
+                End
+            End_Procedure
+        End_Object
+
+        Object oFiltrarJugBtn is a cWebButton
+            Set piColumnSpan to 3
+            Set piColumnIndex to 0
+            Set psCaption to "Filtrar"
+
+            Procedure OnClick
+                Send GridRefresh of oResultadosJugadorList
+            End_Procedure
+        End_Object
+
+        Object oResultadosJugadorList is a cWebList
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piHeight to 200
+            Set pbDataAware to False
+            Set peDbGridType to gtManual
+            Set psCaption to "Jugadores de Fotball"
+            Set pbServerOnRowClick to True
+
+            Object oColJugId is a cWebColumn
+                Set psCaption to "ID"
+                Set piWidth to 60
+            End_Object
+
+            Object oColJugNombre is a cWebColumn
+                Set psCaption to "Nombre"
+                Set piWidth to 200
+            End_Object
+
+            Object oColJugNac is a cWebColumn
+                Set psCaption to "Nacionalidad"
+                Set piWidth to 140
+            End_Object
+
+            Object oColJugEquipo is a cWebColumn
+                Set psCaption to "Equipo"
+                Set piWidth to 160
+            End_Object
+
+            Object oColJugLiga is a cWebColumn
+                Set psCaption to "Liga"
+                Set piWidth to 140
+            End_Object
+
+            Procedure OnManualLoadData tWebRow[] ByRef aRows String ByRef sCurrentRowID tWebGroupConfig[] ByRef aGroups tWebGroupHeader[] ByRef aGroupHeaders
+                Handle hDbc hStmt
+                String sLigaId sEquipoId sNac sSql sWhere
+                String[][] aRes
+                Integer iCount iIdx
+
+                WebGet psValue of oFiltroLiga to sLigaId
+                WebGet psValue of oFiltroEquipo to sEquipoId
+                WebGet psValue of oFiltroNacionalidad to sNac
+
+                Move (Trim(sLigaId)) to sLigaId
+                Move (Trim(sEquipoId)) to sEquipoId
+                Move (Trim(sNac)) to sNac
+                Move "" to sCurrentRowID
+
+                Move " WHERE 1=1 " to sWhere
+                If (sLigaId <> "") Begin
+                    Move (sWhere + " AND eq.LigaID = " + sLigaId) to sWhere
+                End
+                If (sEquipoId <> "") Begin
+                    Move (sWhere + " AND j.EquipoID = " + sEquipoId) to sWhere
+                End
+                If (sNac <> "") Begin
+                    Move (Replaces("'", sNac, "''")) to sNac
+                    Move (sWhere + " AND j.Nacionalidad = '" + sNac + "'") to sWhere
+                End
+
+                Move ("SELECT j.ID, CONCAT(j.Nombre, ' ', j.Apellido), COALESCE(j.Nacionalidad, ''), " + ;
+                      "COALESCE(eq.Nombre, 'Sin asignar'), COALESCE(l.Nombre, '-') " + ;
+                      "FROM jugador j " + ;
+                      "LEFT JOIN equipo eq ON j.EquipoID = eq.ID " + ;
+                      "LEFT JOIN liga l ON eq.LigaID = l.ID " + ;
+                      sWhere + " ORDER BY j.ID") to sSql
+
+                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+                If (hDbc <> 0) Begin
+                    Get SQLOpen of hDbc to hStmt
+                    If (hStmt <> 0) Begin
+                        Send SQLExecDirect of hStmt sSql
+                        Get SQLFetchResultsetValues of hStmt to aRes
+                        Send SQLClose of hStmt
+
+                        Move (SizeOfArray(aRes)) to iCount
+                        For iIdx from 0 to (iCount - 1)
+                            Move (Trim(aRes[iIdx][0])) to aRows[iIdx].sRowId
+                            Move (Trim(aRes[iIdx][0])) to aRows[iIdx].aCells[0].sValue
+                            Move (Trim(aRes[iIdx][1])) to aRows[iIdx].aCells[1].sValue
+                            Move (Trim(aRes[iIdx][2])) to aRows[iIdx].aCells[2].sValue
+                            Move (Trim(aRes[iIdx][3])) to aRows[iIdx].aCells[3].sValue
+                            Move (Trim(aRes[iIdx][4])) to aRows[iIdx].aCells[4].sValue
+
+                            If (iIdx = 0) Begin
+                                Move aRows[iIdx].sRowId to sCurrentRowID
+                            End
+                        Loop
+                    End
+                End
+            End_Procedure
+
+            Procedure OnRowClick String sRowID
+                Integer iId
+                If (Trim(sRowID) <> "") Begin
+                    Move sRowID to iId
+                    Set piJugadorActual to iId
+                    Send Request_Clear_All of ojugador_DD
+                    Move iId to jugador.ID
+                    Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+                    Send GridRefresh of oPosicionesJugadorList
+                End
+            End_Procedure
+        End_Object
 
     End_Object 
 
