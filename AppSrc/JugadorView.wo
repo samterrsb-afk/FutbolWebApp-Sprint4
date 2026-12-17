@@ -8,6 +8,8 @@ Use cWebForm.pkg
 Use cWebButton.pkg
 Use cWebList.pkg
 Use cWebColumn.pkg
+Use cWebCombo.pkg
+Use cWebGroup.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
@@ -18,7 +20,7 @@ Use cposicionDataDictionary.dd
 Object oJugadorView is a cWebView
     Set piColumnCount to 12
     Set psCaption to "Jugadores de Futboll"
-    Set piWidth to 700
+    Set piWidth to 780
 
     Property Integer piJugadorActual 0
     Property Boolean pbRefrescarAlMostrar False
@@ -93,9 +95,10 @@ Object oJugadorView is a cWebView
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
 
+        // --- FILA 1: ID + ACCIONES PRINCIPALES ---
         Object ojugadorID is a cWebForm
             Entry_Item jugador.ID
-            Set piColumnSpan to 3
+            Set piColumnSpan to 2
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID"
@@ -103,7 +106,7 @@ Object oJugadorView is a cWebView
 
         Object oBuscarBtn is a cWebButton
             Set piColumnSpan to 2
-            Set piColumnIndex to 3
+            Set piColumnIndex to 2
             Set psCaption to "Buscar"
 
             Procedure OnClick
@@ -126,20 +129,21 @@ Object oJugadorView is a cWebView
 
         Object oLimpiarBtn is a cWebButton
             Set piColumnSpan to 2
-            Set piColumnIndex to 5
+            Set piColumnIndex to 4
             Set psCaption to "Limpiar"
 
             Procedure OnClick
                 Set piJugadorActual to 0
                 Set pbRefrescarAlMostrar to False
+                WebSet pbRender of oEdicionPosicionesGrp to False
                 Send Request_Clear_All of ojugador_DD
                 Send EmptyGridRefresh of oPosicionesJugadorList
             End_Procedure
         End_Object
 
         Object oGuardarBtn is a cWebButton
-            Set piColumnSpan to 2
-            Set piColumnIndex to 7
+            Set piColumnSpan to 3
+            Set piColumnIndex to 6
             Set psCaption to "Guardar"
 
             Procedure OnClick
@@ -157,9 +161,10 @@ Object oJugadorView is a cWebView
             End_Procedure
         End_Object
 
+        // --- FILA 2: NOMBRE + APELLIDO ---
         Object ojugadorNombre is a cWebForm
             Entry_Item jugador.Nombre
-            Set piColumnSpan to 12
+            Set piColumnSpan to 6
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nombre"
@@ -167,15 +172,16 @@ Object oJugadorView is a cWebView
 
         Object ojugadorApellido is a cWebForm
             Entry_Item jugador.Apellido
-            Set piColumnSpan to 12
-            Set piColumnIndex to 0
+            Set piColumnSpan to 6
+            Set piColumnIndex to 6
             Set peLabelPosition to lpTop
             Set psLabel to "Apellido"
         End_Object 
 
+        // --- FILA 3: NACIONALIDAD + EQUIPOID ---
         Object ojugadorNacionalidad is a cWebForm
             Entry_Item jugador.Nacionalidad
-            Set piColumnSpan to 12
+            Set piColumnSpan to 8
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nacionalidad"
@@ -183,39 +189,17 @@ Object oJugadorView is a cWebView
 
         Object oequipoID is a cWebForm
             Entry_Item equipo.ID
-            Set piColumnSpan to 3
-            Set piColumnIndex to 0
+            Set piColumnSpan to 4
+            Set piColumnIndex to 8
             Set peLabelPosition to lpTop
             Set psLabel to "EquipoID"
         End_Object 
 
-        Object oEditarPosicionesBtn is a cWebButton
-            Set piColumnSpan to 4
-            Set piColumnIndex to 0
-            Set psCaption to "Editar Posiciones"
-
-            Procedure OnClick
-                String sId
-                Integer iId
-
-                WebGet psValue of ojugadorID to sId
-                Move (Trim(sId)) to sId
-
-                If (sId <> "") Begin
-                    Move sId to iId
-                    If (iId > 0) Begin
-                        Set piJugadorActual to iId
-                        Send CargarJugadorPosicion of oJugadorPosicionView iId
-                        Send NavigatePathBegin of oWebApp oJugadorPosicionView True
-                    End
-                End
-            End_Procedure
-        End_Object
-
+        // --- POSICIONES DEL JUGADOR ---
         Object oPosicionesJugadorList is a cWebList
             Set piColumnSpan to 12
             Set piColumnIndex to 0
-            Set piHeight to 180
+            Set piHeight to 150
             Set pbDataAware to False
             Set peDbGridType to gtManual
             Set psCaption to "Posiciones del jugador"
@@ -267,8 +251,141 @@ Object oJugadorView is a cWebView
                 End
             End_Procedure
         End_Object
+
+        Object oEditarPosicionesBtn is a cWebButton
+            Set piColumnSpan to 4
+            Set piColumnIndex to 0
+            Set psCaption to "Editar Posiciones"
+
+            Procedure OnClick
+                Boolean bVisible
+                If (jugador.ID > 0) Begin
+                    WebGet pbRender of oEdicionPosicionesGrp to bVisible
+                    WebSet pbRender of oEdicionPosicionesGrp to (not(bVisible))
+                    If (not(bVisible)) Begin
+                        Send Refill of oComboPosicion
+                    End
+                End
+            End_Procedure
+        End_Object
+
+        Object oEdicionPosicionesGrp is a cWebGroup
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piColumnCount to 12
+            Set psCaption to "Asignar / Quitar Posición"
+            Set pbRender to False
+
+            Object oComboPosicion is a cWebCombo
+                Set piColumnSpan to 6
+                Set piColumnIndex to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Posición"
+
+                Procedure OnFill
+                    Boolean bFound
+                    Send AddComboItem "" "-- Selecciona --"
+                    Clear posicion
+                    Find GE posicion by Index.1
+                    Move (Found) to bFound
+                    While bFound
+                        Send AddComboItem (String(posicion.ID)) (Trim(posicion.Nombre))
+                        Find GT posicion by Index.1
+                        Move (Found) to bFound
+                    Loop
+                End_Procedure
+            End_Object
+
+            Object oAddPosicionBtn is a cWebButton
+                Set piColumnSpan to 3
+                Set piColumnIndex to 6
+                Set psCaption to "Añadir"
+
+                Procedure OnClick
+                    String sPosId sSql
+                    Integer iPosId iJugId
+                    Boolean bExists
+                    Handle hDbc hStmt
+
+                    Move jugador.ID to iJugId
+                    If (iJugId <= 0) Begin
+                        Procedure_Return
+                    End
+
+                    WebGet psValue of oComboPosicion to sPosId
+                    Move (Trim(sPosId)) to sPosId
+                    If (sPosId = "") Begin
+                        Procedure_Return
+                    End
+
+                    Move sPosId to iPosId
+                    Move False to bExists
+
+                    Clear jugadorposicion
+                    Move iJugId to jugadorposicion.JugadorID
+                    Find GE jugadorposicion by Index.2
+                    While ((Found) and jugadorposicion.JugadorID = iJugId)
+                        If (jugadorposicion.PosicionID = iPosId) Begin
+                            Move True to bExists
+                        End
+                        Find GT jugadorposicion by Index.2
+                    Loop
+
+                    If (not(bExists)) Begin
+                        Move ("INSERT INTO jugadorposicion (JugadorID, PosicionID) VALUES (" + ;
+                              String(iJugId) + ", " + String(iPosId) + ")") to sSql
+                        Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+                        If (hDbc <> 0) Begin
+                            Get SQLOpen of hDbc to hStmt
+                            If (hStmt <> 0) Begin
+                                Send SQLExecDirect of hStmt sSql
+                                Send SQLClose of hStmt
+                                Send GridRefresh of oPosicionesJugadorList
+                            End
+                        End
+                    End
+                End_Procedure
+            End_Object
+
+            Object oDelPosicionBtn is a cWebButton
+                Set piColumnSpan to 3
+                Set piColumnIndex to 9
+                Set psCaption to "Quitar"
+
+                Procedure OnClick
+                    String sPosId sSql
+                    Integer iPosId iJugId
+                    Handle hDbc hStmt
+
+                    Move jugador.ID to iJugId
+                    If (iJugId <= 0) Begin
+                        Procedure_Return
+                    End
+
+                    WebGet psValue of oComboPosicion to sPosId
+                    Move (Trim(sPosId)) to sPosId
+                    If (sPosId = "") Begin
+                        Procedure_Return
+                    End
+
+                    Move sPosId to iPosId
+                    Move ("DELETE FROM jugadorposicion WHERE JugadorID = " + ;
+                          String(iJugId) + " AND PosicionID = " + String(iPosId)) to sSql
+
+                    Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+                    If (hDbc <> 0) Begin
+                        Get SQLOpen of hDbc to hStmt
+                        If (hStmt <> 0) Begin
+                            Send SQLExecDirect of hStmt sSql
+                            Send SQLClose of hStmt
+                            Send GridRefresh of oPosicionesJugadorList
+                        End
+                    End
+                End_Procedure
+            End_Object
+        End_Object
         
-        // --- FILTROS DE BÚSQUEDA (JUGADOR) ---
+     // --- FILTROS DE BÚSQUEDA (JUGADOR) ---
         Object oFiltroLiga is a cWebCombo
             Set piColumnSpan to 4
             Set piColumnIndex to 0
@@ -283,7 +400,7 @@ Object oJugadorView is a cWebView
                 Integer iCount iIdx
 
                 Send AddComboItem "" "-- Todas --"
-                Move "SELECT ID, Nombre FROM liga ORDER BY Nombre" to sSql
+                Move "SELECT ID, Nombre FROM liga ORDER BY ID" to sSql
 
                 Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
                 If (hDbc <> 0) Begin
@@ -329,10 +446,10 @@ Object oJugadorView is a cWebView
 
                 Send AddComboItem "" "-- Todos --"
                 If (sLigaId <> "") Begin
-                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY Nombre") to sSql
+                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY ID") to sSql
                 End
                 Else Begin
-                    Move "SELECT ID, Nombre FROM equipo ORDER BY Nombre" to sSql
+                    Move "SELECT ID, Nombre FROM equipo ORDER BY ID" to sSql
                 End
 
                 Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
@@ -413,7 +530,7 @@ Object oJugadorView is a cWebView
         Object oResultadosJugadorList is a cWebList
             Set piColumnSpan to 12
             Set piColumnIndex to 0
-            Set piHeight to 200
+            Set piHeight to 170
             Set pbDataAware to False
             Set peDbGridType to gtManual
             Set psCaption to "Jugadores de Fotball"

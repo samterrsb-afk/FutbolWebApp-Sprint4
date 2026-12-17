@@ -17,7 +17,7 @@ Use centrenadorDataDictionary.dd
 Object oEntrenadorView is a cWebView
     Set piColumnCount to 12
     Set psCaption to "Entrenador de Futboll"
-    Set piWidth to 700
+    Set piWidth to 780
 
     Property Integer piEquipoActual 0
 
@@ -49,9 +49,10 @@ Object oEntrenadorView is a cWebView
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
 
+        // --- FILA 1: ID + ACCIONES PRINCIPALES ---
         Object oentrenadorID is a cWebForm
             Entry_Item entrenador.ID
-            Set piColumnSpan to 3
+            Set piColumnSpan to 2
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID"
@@ -59,7 +60,7 @@ Object oEntrenadorView is a cWebView
 
         Object oBuscarBtn is a cWebButton
             Set piColumnSpan to 2
-            Set piColumnIndex to 3
+            Set piColumnIndex to 2
             Set psCaption to "Buscar"
 
             Procedure OnClick
@@ -81,7 +82,7 @@ Object oEntrenadorView is a cWebView
 
         Object oLimpiarBtn is a cWebButton
             Set piColumnSpan to 2
-            Set piColumnIndex to 5
+            Set piColumnIndex to 4
             Set psCaption to "Limpiar"
 
             Procedure OnClick
@@ -91,8 +92,8 @@ Object oEntrenadorView is a cWebView
         End_Object
 
         Object oGuardarBtn is a cWebButton
-            Set piColumnSpan to 2
-            Set piColumnIndex to 7
+            Set piColumnSpan to 3
+            Set piColumnIndex to 6
             Set psCaption to "Guardar"
 
             Procedure OnClick
@@ -145,9 +146,10 @@ Object oEntrenadorView is a cWebView
             End_Procedure
         End_Object
 
+        // --- FILA 2: NOMBRE + APELLIDO ---
         Object oentrenadorNombre is a cWebForm
             Entry_Item entrenador.Nombre
-            Set piColumnSpan to 12
+            Set piColumnSpan to 6
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nombre"
@@ -155,15 +157,16 @@ Object oEntrenadorView is a cWebView
 
         Object oentrenadorApellido is a cWebForm
             Entry_Item entrenador.Apellido
-            Set piColumnSpan to 12
-            Set piColumnIndex to 0
+            Set piColumnSpan to 6
+            Set piColumnIndex to 6
             Set peLabelPosition to lpTop
             Set psLabel to "Apellido"
         End_Object 
 
+        // --- FILA 3: NACIONALIDAD + EQUIPO + DESPEDIR ---
         Object oentrenadorNacionalidad is a cWebCombo
             Entry_Item entrenador.Nacionalidad
-            Set piColumnSpan to 12
+            Set piColumnSpan to 6
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nacionalidad"
@@ -185,8 +188,8 @@ Object oEntrenadorView is a cWebView
         End_Object 
 
         Object oequipoID is a cWebCombo
-            Set piColumnSpan to 6
-            Set piColumnIndex to 0
+            Set piColumnSpan to 4
+            Set piColumnIndex to 6
             Set peLabelPosition to lpTop
             Set psLabel to "Equipo"
 
@@ -230,8 +233,8 @@ Object oEntrenadorView is a cWebView
         End_Object 
 
         Object oDespedirBtn is a cWebButton
-            Set piColumnSpan to 3
-            Set piColumnIndex to 6
+            Set piColumnSpan to 2
+            Set piColumnIndex to 10
             Set psCaption to "Despedir"
 
             Procedure OnClick
@@ -277,7 +280,7 @@ Object oEntrenadorView is a cWebView
                 Integer iCount iIdx
 
                 Send AddComboItem "" "-- Todas --"
-                Move "SELECT ID, Nombre FROM liga ORDER BY Nombre" to sSql
+                Move "SELECT ID, Nombre FROM liga ORDER BY ID" to sSql
 
                 Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
                 If (hDbc <> 0) Begin
@@ -311,6 +314,7 @@ Object oEntrenadorView is a cWebView
             Set piColumnIndex to 4
             Set peLabelPosition to lpTop
             Set psLabel to "Filtrar por Equipo"
+            Set pbServerOnChange to True
 
             Procedure OnFill
                 Handle hDbc hStmt
@@ -323,10 +327,10 @@ Object oEntrenadorView is a cWebView
 
                 Send AddComboItem "" "-- Todos --"
                 If (sLigaId <> "") Begin
-                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY Nombre") to sSql
+                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY ID") to sSql
                 End
                 Else Begin
-                    Move "SELECT ID, Nombre FROM equipo ORDER BY Nombre" to sSql
+                    Move "SELECT ID, Nombre FROM equipo ORDER BY ID" to sSql
                 End
 
                 Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
@@ -346,6 +350,12 @@ Object oEntrenadorView is a cWebView
                     End
                 End
             End_Procedure
+
+            Procedure OnChange String sNewValue String sOldValue
+                Forward Send OnChange sNewValue sOldValue
+                Send Refill of oFiltroNacionalidad
+                WebSet psValue of oFiltroNacionalidad to ""
+            End_Procedure
         End_Object
 
         Object oFiltroNacionalidad is a cWebCombo
@@ -356,24 +366,35 @@ Object oEntrenadorView is a cWebView
 
             Procedure OnFill
                 Handle hDbc hStmt
-                String sSql sLigaId sNac
+                String sSql sLigaId sEquipoId sNac
                 String[][] aRows
                 Integer iCount iIdx
 
                 WebGet psValue of oFiltroLiga to sLigaId
+                WebGet psValue of oFiltroEquipo to sEquipoId
                 Move (Trim(sLigaId)) to sLigaId
+                Move (Trim(sEquipoId)) to sEquipoId
 
                 Send AddComboItem "" "-- Todas --"
-                If (sLigaId <> "") Begin
+                If (sEquipoId <> "") Begin
                     Move ("SELECT DISTINCT e.Nacionalidad " + ;
                           "FROM entrenador e " + ;
-                          "INNER JOIN equipo eq ON e.EquipoID = eq.ID " + ;
-                          "WHERE eq.LigaID = " + sLigaId + " " + ;
+                          "WHERE e.EquipoID = " + sEquipoId + " " + ;
                           "AND e.Nacionalidad IS NOT NULL AND TRIM(e.Nacionalidad) <> '' " + ;
                           "ORDER BY e.Nacionalidad") to sSql
                 End
                 Else Begin
-                    Move "SELECT DISTINCT Nacionalidad FROM entrenador WHERE Nacionalidad IS NOT NULL AND TRIM(Nacionalidad) <> '' ORDER BY Nacionalidad" to sSql
+                    If (sLigaId <> "") Begin
+                        Move ("SELECT DISTINCT e.Nacionalidad " + ;
+                              "FROM entrenador e " + ;
+                              "INNER JOIN equipo eq ON e.EquipoID = eq.ID " + ;
+                              "WHERE eq.LigaID = " + sLigaId + " " + ;
+                              "AND e.Nacionalidad IS NOT NULL AND TRIM(e.Nacionalidad) <> '' " + ;
+                              "ORDER BY e.Nacionalidad") to sSql
+                    End
+                    Else Begin
+                        Move "SELECT DISTINCT Nacionalidad FROM entrenador WHERE Nacionalidad IS NOT NULL AND TRIM(Nacionalidad) <> '' ORDER BY Nacionalidad" to sSql
+                    End
                 End
 
                 Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
@@ -407,7 +428,7 @@ Object oEntrenadorView is a cWebView
         Object oResultadosEntrenadorList is a cWebList
             Set piColumnSpan to 12
             Set piColumnIndex to 0
-            Set piHeight to 200
+            Set piHeight to 170
             Set pbDataAware to False
             Set peDbGridType to gtManual
             Set psCaption to "Entrenador de Futboll"

@@ -1,0 +1,142 @@
+﻿// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\SubirFiles.wo
+// Subida de archivos PDF a carpetas Blanco y Negro
+//
+
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebGroup.pkg
+Use cWebFileUploadButton.pkg
+
+Object oSubirFiles is a cWebView
+    Set piColumnCount to 12
+    Set psCaption to "Subir PDFs"
+    Set piWidth to 700
+
+    Function RutaDestino String sCarpeta Returns String
+        String sPath
+        Get psDataPath of (phoWorkspace(ghoApplication)) to sPath
+        If (Right(sPath, 1) <> "\") Begin
+            Move (sPath + "\") to sPath
+        End
+        Function_Return (sPath + sCarpeta + "\")
+    End_Function
+
+    Procedure RegistrarCarpetasUpload
+        String sBlanco sNegro
+        If (ghoWebResourceManager <> 0) Begin
+            Get RutaDestino "Blanco" to sBlanco
+            Get RutaDestino "Negro" to sNegro
+            Send RegisterUploadFolder of ghoWebResourceManager sBlanco
+            Send RegisterUploadFolder of ghoWebResourceManager sNegro
+        End
+    End_Procedure
+
+    Procedure OnShow
+        Forward Send OnShow
+        Send RegistrarCarpetasUpload
+    End_Procedure
+
+    Function EsPdf String sFileName Returns Boolean
+        String sLower
+        Move (Lowercase(Trim(sFileName))) to sLower
+        Function_Return (Right(sLower, 4) = ".pdf")
+    End_Function
+
+    Function PrepararGuardadoPdf String sFileName String sCarpeta String sMime Returns String
+        Boolean bPdf bExiste
+        String sDestino sRuta sMimeClean
+
+        Send RegistrarCarpetasUpload
+
+        Get EsPdf sFileName to bPdf
+        Move (Lowercase(Trim(sMime))) to sMimeClean
+        If (not(bPdf) or ((sMimeClean <> "") and (sMimeClean <> "application/pdf"))) Begin
+            Send ShowInfoBox ("Archivo no válido: '" + sFileName + "'. Solo se permiten archivos PDF.") "Formato no permitido"
+            Function_Return ""
+        End
+
+        Get RutaDestino sCarpeta to sDestino
+        Move (sDestino + sFileName) to sRuta
+
+        File_Exist sRuta bExiste
+        If (bExiste) Begin
+            EraseFile sRuta
+        End
+
+        Function_Return sRuta
+    End_Function
+
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 12
+
+        // --- BOTÓN PARA SUBIR PDFs A 'Blanco' ---
+        Object oUploadBlancoBtn is a cWebFileUploadButton
+            Set piColumnSpan to 5
+            Set piColumnIndex to 0
+            Set psCaption to "Subir PDF a 'Blanco'"
+            Set psAccept to ".pdf"
+
+            Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+                String sRuta
+                Get PrepararGuardadoPdf sFileName "Blanco" sMime to sRuta
+                Function_Return sRuta
+            End_Function
+
+            Procedure OnUploadFinished
+                Send ShowInfoBox "Subida a la carpeta 'Blanco' finalizada." "OK"
+            End_Procedure
+        End_Object
+
+        // --- WEBGROUP 1: CARPETA 'Blanco' ---
+        Object oGroupBlanco is a cWebGroup
+            Set piColumnSpan to 6
+            Set piColumnIndex to 0
+            Set psCaption to "Carpeta: Blanco"
+            Set piHeight to 200
+
+            Object oSubirGrupoBlanco is a cWebFileUploadButton
+                Set piColumnSpan to 10
+                Set piColumnIndex to 1
+                Set psCaption to "Seleccionar PDF para 'Blanco'"
+                Set psAccept to ".pdf"
+
+                Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+                    String sRuta
+                    Get PrepararGuardadoPdf sFileName "Blanco" sMime to sRuta
+                    Function_Return sRuta
+                End_Function
+
+                Procedure OnUploadFinished
+                    Send ShowInfoBox "PDF(s) subido(s) a 'Blanco'." "OK"
+                End_Procedure
+            End_Object
+        End_Object
+
+        // --- WEBGROUP 2: CARPETA 'Negro' ---
+        Object oGroupNegro is a cWebGroup
+            Set piColumnSpan to 6
+            Set piColumnIndex to 6
+            Set psCaption to "Carpeta: Negro"
+            Set piHeight to 200
+
+            Object oSubirGrupoNegro is a cWebFileUploadButton
+                Set piColumnSpan to 10
+                Set piColumnIndex to 1
+                Set psCaption to "Seleccionar PDF para 'Negro'"
+                Set psAccept to ".pdf"
+
+                Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+                    String sRuta
+                    Get PrepararGuardadoPdf sFileName "Negro" sMime to sRuta
+                    Function_Return sRuta
+                End_Function
+
+                Procedure OnUploadFinished
+                    Send ShowInfoBox "PDF(s) subido(s) a 'Negro'." "OK"
+                End_Procedure
+            End_Object
+        End_Object
+
+    End_Object
+
+End_Object

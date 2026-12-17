@@ -1,5 +1,5 @@
 Compiling Program: D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\WebApp.src
-Memory Available: 92437446656
+Memory Available: 89092481024
 1>Use AllWebUIServerClasses.pkg
 Including file: AllWebUIServerClasses.pkg    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DfPkg\DataFlex_dev_Web_UI_Server-1.0.58\AppSrc\AllWebUIServerClasses.pkg)
 1>>>//  Server specific
@@ -65067,30 +65067,30 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38651>Object oWebApp is a cWebApp
 38653>    Set psTheme to "Df_Material"
 38654>    Set peAlignView to alignCenter
-38655>    
+38655>
 38655>    // It is important to set this so that all views will default
 38655>    // to drill down style views.
-38655>    Set peApplicationStyle to wvsDrillDown   
-38656>    Set peApplicationStateMode to asmHistoryAndUrls 
+38655>    Set peApplicationStyle to wvsDrillDown
+38656>    Set peApplicationStateMode to asmHistoryAndUrls
 38657>    Set psEncryptPassword to "YQ+051s*8m/p)tS8fLKz|*j<6t~U`KX3<sLQ}w#)"
 38658>
 38658>    Object oViewStack is a cWebViewStack
 38660>    End_Object
-38661>    
+38661>
 38661>    Object oHeaderPanel is a cWebPanel
 38663>        Set peRegion to prTop
 38664>        Set psCSSClass to "HeaderPanel"
-38665>        
+38665>
 38665>        Object oMenuPanel is a cWebPanel
 38667>            Set peRegion to prLeft
 38668>            Set piWidth to 50
-38669>            
+38669>
 38669>            Object oMenuButton is a cWebMenuButton
 38671>                Set piMenuHeight to 500
 38672>
 38672>                Object oDashboard_itm is a cWebMenuItem
 38674>                    Set psCaption to C_$Dashboard
-38675>                    
+38675>
 38675>                    WebRegisterPath ntNavigateBegin oDashboard
 38681>
 38681>                    Procedure OnClick
@@ -65108,7 +65108,7 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38699>
 38699>                        Procedure OnClick
 38702>                            Forward Send OnClick
-38704>                                Send NavigatePath
+38704>                            Send NavigatePath
 38705>                        End_Procedure
 38706>                    End_Object
 38707>
@@ -65119,7 +65119,7 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38716>
 38716>                        Procedure OnClick
 38719>                            Forward Send OnClick
-38721>                                Send NavigatePath
+38721>                            Send NavigatePath
 38722>                        End_Procedure
 38723>                    End_Object
 38724>
@@ -65130,7 +65130,7 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38733>
 38733>                        Procedure OnClick
 38736>                            Forward Send OnClick
-38738>                                Send NavigatePath
+38738>                            Send NavigatePath
 38739>                        End_Procedure
 38740>                    End_Object
 38741>
@@ -65141,7 +65141,7 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38750>
 38750>                        Procedure OnClick
 38753>                            Forward Send OnClick
-38755>                                Send NavigatePath
+38755>                            Send NavigatePath
 38756>                        End_Procedure
 38757>                    End_Object
 38758>
@@ -65152,18 +65152,18 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38767>
 38767>                        Procedure OnClick
 38770>                            Forward Send OnClick
-38772>                                Send NavigatePath
+38772>                            Send NavigatePath
 38773>                        End_Procedure
 38774>                    End_Object
 38775>
-38775>                    Object oPosiciondeJugadorItem1 is a cWebMenuItem
-38777>                        Set psCaption to "Posicion de Jugador"
+38775>                    Object oSubirPDFsItem1 is a cWebMenuItem
+38777>                        Set psCaption to "SubirPDFs"
 38778>
-38778>                        WebRegisterPath ntNavigateBegin oJugadorPosicionView
+38778>                        WebRegisterPath ntNavigateBegin oSubirFiles
 38784>
 38784>                        Procedure OnClick
 38787>                            Forward Send OnClick
-38789>                                Send NavigatePath
+38789>                            Send NavigatePath
 38790>                        End_Procedure
 38791>                    End_Object
 38792>                End_Object
@@ -65175,39 +65175,39 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38799>                        Send RequestLogOut of (SessionManager(Self))
 38800>                    End_Procedure
 38801>                End_Object
-38802>            End_Object  
+38802>            End_Object
 38803>
 38803>            Object oBackButton is a cWebButton
 38805>                Set psCSSClass to "WebBack_Icon"
 38806>                Set pbRender to False
-38807>                
+38807>
 38807>                Procedure OnClick
 38810>                    Handle hoTop
-38810>                    
+38810>
 38810>                    Get TopViewHandle of oViewStack to hoTop
 38811>                    If (hoTop > 0) Begin
-38813>                        Send NavigateCancel of hoTop 
+38813>                        Send NavigateCancel of hoTop
 38814>                    End
 38814>                End_Procedure
 38815>            End_Object
-38816>            
+38816>
 38816>            Send AddClient of oViewStack Self
-38817>                
+38817>
 38817>            Procedure OnUpdateViewStack
 38820>                Handle hoTop hoDflt
 38820>                Integer eMode
 38820>                Boolean bTop
-38820>                
+38820>
 38820>                WebGet peMode of (Owner(Self)) to eMode
-38821>                
+38821>
 38821>                Get TopViewHandle of oViewStack to hoTop
 38822>                Get GetDefaultView to hoDflt
+38823>
 38823>                Move (hoTop=0 or hoTop=hoDflt) to bTop
-38824>                
+38824>
 38824>                WebSet pbRender of oBackButton to (not(bTop) and eMode >= rmMobile)
 38825>                WebSet pbRender of oMenuButton to (bTop or eMode < rmMobile)
 38826>            End_Procedure
-38827>
 38827>        End_Object
 38828>
 38828>        Object oCaptionPanel is a cWebPanel
@@ -65216,9 +65216,9 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38831>            Object oCaptionBreadcrumb is a cWebBreadcrumb
 38833>                Set peBreadcrumbStyle to crumbCaption
 38834>                WebSetResponsive peBreadcrumbStyle rmMobile to crumbDropDown
-38835>            End_Object         
+38835>            End_Object
 38836>        End_Object
-38837>        
+38837>
 38837>        Object oActionPanel is a cWebPanel
 38839>            Set peRegion to prRight
 38840>            Set piColumnCount to 1
@@ -65226,7 +65226,6 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38842>
 38842>            Object oMainActions is a cWebActionBar
 38844>                Set psGroupName to "MainActions"
-38845>
 38845>                Set piColumnSpan to 0
 38846>                Set peAlign to alignRight
 38847>            End_Object
@@ -65234,13 +65233,12 @@ Including file: LoginEncryptionKey.inc    (D:\SamuelBobbio\Escritorio\FutbolWebA
 38849>
 38849>        Object oBreadcrumbPanel is a cWebPanel
 38851>            Set peRegion to prBottom
-38852>            
+38852>
 38852>            Object oHorizontalBreadcrumb is a cWebBreadcrumb
 38854>                WebSetResponsive pbRender rmMobile to False
-38855>            End_Object         
+38855>            End_Object
 38856>        End_Object
-38857>
-38857>    End_Object    
+38857>    End_Object
 38858>
 38858>    Use SessionManager.wo
 Including file: SessionManager.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\SessionManager.wo)
@@ -67024,7 +67022,7 @@ Including file: cWebResourceManager.pkg    (C:\Program Files\DataFlex 26.0\Pkg\c
 40044>>>
 40044>>>Object oWebResourceManager is a cWebResourceManager
 40046>>>End_Object
-40047>    
+40047>
 40047>    Use Dashboard.wo
 Including file: Dashboard.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\Dashboard.wo)
 40047>>>Use cWebView.pkg
@@ -67042,20 +67040,6 @@ Including file: Dashboard.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\
 40047>>>
 40047>>>Object oDashboard is a cWebView
 40049>>>
-40049>>>    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  
-40049>>>    // Add a DDO Structure 
-40049>>>    //
-40049>>>    // There is no need to synchronize a DD structure on the client so we do
-40049>>>    // not set the Server property or send ADDOStructure. We will simply use
-40049>>>    // DDO's to mine data and generate HTML for our cWebHTMLBox objects.
-40049>>>    // It is the HTML in these objects that is sent to the client each time 
-40049>>>    // this page is shown.
-40049>>>    //
-40049>>>    // Also, it is important for the drill-down Navigation interface that we
-40049>>>    // do not set the Server property to some DDO because this will affect 
-40049>>>    // constraints in the next view that we navigate to.
-40049>>>    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-40049>>>
 40049>>>    Set piMaxWidth to 1024
 40050>>>    
 40050>>>    Set psCaption to "Dashboard"
@@ -67066,9 +67050,6 @@ Including file: Dashboard.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\
 40054>>>    Object oWebMainPanel is a cWebPanel
 40056>>>        Set piColumnCount to 24
 40057>>>        
-40057>>>        // - - - - - - - - - - - - - - -
-40057>>>        // Main Panel's Responsive Rules
-40057>>>        // - - - - - - - - - - - - - - -
 40057>>>        WebSetResponsive piColumnCount rmMobile to 1
 40058>>>        WebSetResponsive piColumnCount rmTabletPortrait to 16
 40059>>>    
@@ -67164,1173 +67145,2021 @@ Including file: Dashboard.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\
 40169>>>                
 40169>>>            End_Object
 40170>>>            
-40170>>>            Object oTile7 is a cWebHtmlBox
-40172>>>                Set pbServerOnClick to True
-40173>>>                Set piColumnSpan to 6
-40174>>>                Set psCSSClass to "Tile Dark"
-40175>>>                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Posiciones Jugador</div><div Class="Tile_Subtitle">Asignación de posiciones</div></div>'
-40176>>>            
-40176>>>                WebRegisterPath ntNavigateForwardCustom oJugadorPosicionView
-40182>>>                
-40182>>>                Procedure OnClick String sId String sParam
-40185>>>                    Send NavigatePath
-40186>>>                End_Procedure
-40187>>>                
-40187>>>            End_Object
-40188>>>        End_Object
-40189>>>    
-40189>>>    End_Object
-40190>>>    
-40190>>>    Procedure OnBeforeShow
-40193>>>        // Each time this view is shown we will update the appropriate information.
-40193>>>    End_Procedure
-40194>>>
-40194>>>End_Object
-40195>    Use LigaView.wo
+40170>>>        End_Object
+40171>>>    
+40171>>>    End_Object
+40172>>>    
+40172>>>    Procedure OnBeforeShow
+40175>>>    End_Procedure
+40176>>>
+40176>>>End_Object
+40177>    Use LigaView.wo
 Including file: LigaView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\LigaView.wo)
-40195>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\LigaView.wo
-40195>>>// Gestión de ligas
-40195>>>//
-40195>>>
-40195>>>Use cWebView.pkg
-40195>>>Use cWebPanel.pkg
-40195>>>Use cWebForm.pkg
-40195>>>Use cWebButton.pkg
-40195>>>
-40195>>>Use cligaDataDictionary.dd
+40177>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\LigaView.wo
+40177>>>// Gestión de ligas
+40177>>>//
+40177>>>
+40177>>>Use cWebView.pkg
+40177>>>Use cWebPanel.pkg
+40177>>>Use cWebForm.pkg
+40177>>>Use cWebButton.pkg
+40177>>>
+40177>>>Use cligaDataDictionary.dd
 Including file: cligaDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cligaDataDictionary.dd)
-40195>>>>>Use DataDict.pkg
-40195>>>>>
-40195>>>>>Open liga
+40177>>>>>Use DataDict.pkg
+40177>>>>>
+40177>>>>>Open liga
 Including file: liga.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\liga.fd)
-40197>>>>>Open equipo
+40179>>>>>Open equipo
 Including file: equipo.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\equipo.fd)
+40181>>>>>
+40181>>>>>Class cligaDataDictionary is a DataDictionary
+40182>>>>>    
+40182>>>>>    Procedure Construct_Object
+40184>>>>>        Forward Send Construct_Object
+40186>>>>>        Set Main_File to liga.File_Number
+40187>>>>>
+40187>>>>>        Set Add_Client_File to equipo.File_Number
+40188>>>>>
+40188>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+40189>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+40190>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+40191>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+40192>>>>>
+40192>>>>>        // Clave primaria (PK)
+40192>>>>>        Set Key_Field_State Field liga.ID to True
+40193>>>>>        Set Field_Option Field liga.ID DD_NoPut to True
+40194>>>>>
+40194>>>>>        // Bloquear modificacion de Nombre (prueba cambiando DD_NoPut por DD_DisplayOnly o DD_NoEnter)
+40194>>>>>        Set Field_Option Field liga.Nombre DD_NoPut to True
+40195>>>>>
+40195>>>>>        // Campos obligatorios (NOT NULL)
+40195>>>>>        Set Field_Option Field liga.Nombre DD_Required to True
+40196>>>>>        Set Field_Option Field liga.Pais DD_Required to True
+40197>>>>>        Set Field_Option Field liga.Equipos DD_Required to True
+40198>>>>>        Set Field_Option Field liga.EquiposMax DD_Required to True
 40199>>>>>
-40199>>>>>Class cligaDataDictionary is a DataDictionary
-40200>>>>>    
-40200>>>>>    Procedure Construct_Object
-40202>>>>>        Forward Send Construct_Object
-40204>>>>>        Set Main_File to liga.File_Number
-40205>>>>>
-40205>>>>>        Set Add_Client_File to equipo.File_Number
-40206>>>>>
-40206>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-40207>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-40208>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-40209>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-40210>>>>>
-40210>>>>>        // Clave primaria (PK)
-40210>>>>>        Set Key_Field_State Field liga.ID to True
-40211>>>>>        Set Field_Option Field liga.ID DD_NoPut to True
-40212>>>>>
-40212>>>>>        // Bloquear modificacion de Nombre (prueba cambiando DD_NoPut por DD_DisplayOnly o DD_NoEnter)
-40212>>>>>        Set Field_Option Field liga.Nombre DD_NoPut to True
-40213>>>>>
-40213>>>>>        // Campos obligatorios (NOT NULL)
-40213>>>>>        Set Field_Option Field liga.Nombre DD_Required to True
-40214>>>>>        Set Field_Option Field liga.Pais DD_Required to True
-40215>>>>>        Set Field_Option Field liga.Equipos DD_Required to True
-40216>>>>>        Set Field_Option Field liga.EquiposMax DD_Required to True
-40217>>>>>
-40217>>>>>    End_Procedure
-40218>>>>>
-40218>>>>>End_Class
-40219>>>
-40219>>>Object oLigaView is a cWebView
-40221>>>    Set piColumnCount to 12
-40222>>>    Set psCaption to "Gestión de ligas"
-40223>>>    Set piWidth to 700
-40224>>>
-40224>>>    Object oliga_DD is a cligaDataDictionary
-40226>>>    End_Object 
+40199>>>>>    End_Procedure
+40200>>>>>
+40200>>>>>End_Class
+40201>>>
+40201>>>Object oLigaView is a cWebView
+40203>>>    Set piColumnCount to 12
+40204>>>    Set psCaption to "Gestión de ligas"
+40205>>>    Set piWidth to 700
+40206>>>
+40206>>>    Object oliga_DD is a cligaDataDictionary
+40208>>>    End_Object 
+40209>>>
+40209>>>    Set Main_DD to oliga_DD
+40210>>>    Set Server  to oliga_DD
+40211>>>
+40211>>>    Object oWebMainPanel is a cWebPanel
+40213>>>        Set piColumnCount to 12
+40214>>>
+40214>>>        Object oligaID is a cWebForm
+40216>>>            Entry_Item liga.ID
+40217>>>            Set piColumnSpan to 3
+40218>>>            Set piColumnIndex to 0
+40219>>>            Set peLabelPosition to lpTop
+40220>>>            Set psLabel to "ID"
+40221>>>        End_Object 
+40222>>>
+40222>>>        Object oBuscarBtn is a cWebButton
+40224>>>            Set piColumnSpan to 2
+40225>>>            Set piColumnIndex to 3
+40226>>>            Set psCaption to "Buscar"
 40227>>>
-40227>>>    Set Main_DD to oliga_DD
-40228>>>    Set Server  to oliga_DD
-40229>>>
-40229>>>    Object oWebMainPanel is a cWebPanel
-40231>>>        Set piColumnCount to 12
+40227>>>            Procedure OnClick
+40230>>>                String sId
+40230>>>                Integer iId
+40230>>>
+40230>>>                WebGet psValue of oligaID to sId
+40231>>>                Move (Trim(sId)) to sId
 40232>>>
-40232>>>        Object oligaID is a cWebForm
-40234>>>            Entry_Item liga.ID
-40235>>>            Set piColumnSpan to 3
-40236>>>            Set piColumnIndex to 0
-40237>>>            Set peLabelPosition to lpTop
-40238>>>            Set psLabel to "ID"
-40239>>>        End_Object 
+40232>>>                If (sId <> "") Begin
+40234>>>                    Move sId to iId
+40235>>>                    Send Request_Clear_All of oliga_DD
+40236>>>                    Move iId to liga.ID
+40237>>>                    Send Request_Find of oliga_DD EQ liga.File_Number 1
+40238>>>                End
+40238>>>>
+40238>>>            End_Procedure
+40239>>>        End_Object
 40240>>>
-40240>>>        Object oBuscarBtn is a cWebButton
+40240>>>        Object oLimpiarBtn is a cWebButton
 40242>>>            Set piColumnSpan to 2
-40243>>>            Set piColumnIndex to 3
-40244>>>            Set psCaption to "Buscar"
+40243>>>            Set piColumnIndex to 5
+40244>>>            Set psCaption to "Limpiar"
 40245>>>
 40245>>>            Procedure OnClick
-40248>>>                String sId
-40248>>>                Integer iId
-40248>>>
-40248>>>                WebGet psValue of oligaID to sId
-40249>>>                Move (Trim(sId)) to sId
-40250>>>
-40250>>>                If (sId <> "") Begin
-40252>>>                    Move sId to iId
-40253>>>                    Send Request_Clear_All of oliga_DD
-40254>>>                    Move iId to liga.ID
-40255>>>                    Send Request_Find of oliga_DD EQ liga.File_Number 1
-40256>>>                End
-40256>>>>
-40256>>>            End_Procedure
-40257>>>        End_Object
-40258>>>
-40258>>>        Object oLimpiarBtn is a cWebButton
-40260>>>            Set piColumnSpan to 2
-40261>>>            Set piColumnIndex to 5
-40262>>>            Set psCaption to "Limpiar"
-40263>>>
-40263>>>            Procedure OnClick
-40266>>>                Send Request_Clear_All of oliga_DD
-40267>>>            End_Procedure
-40268>>>        End_Object
-40269>>>
-40269>>>        Object oGuardarBtn is a cWebButton
-40271>>>            Set piColumnSpan to 2
-40272>>>            Set piColumnIndex to 7
-40273>>>            Set psCaption to "Guardar"
-40274>>>
-40274>>>            Procedure OnClick
-40277>>>                Send Request_Save of oliga_DD
-40278>>>            End_Procedure
-40279>>>        End_Object
-40280>>>
-40280>>>        Object oEliminarBtn is a cWebButton
-40282>>>            Set piColumnSpan to 3
-40283>>>            Set piColumnIndex to 9
-40284>>>            Set psCaption to "Eliminar"
-40285>>>
-40285>>>            Procedure OnClick
-40288>>>                Boolean bHasRecord
-40288>>>                Get HasRecord of oliga_DD to bHasRecord
-40289>>>                If (bHasRecord) Begin
-40291>>>                    Send Request_Delete of oliga_DD
-40292>>>                End
-40292>>>>
-40292>>>            End_Procedure
-40293>>>        End_Object
-40294>>>
-40294>>>        Object oligaNombre is a cWebForm
-40296>>>            Entry_Item liga.Nombre
-40297>>>            Set piColumnSpan to 12
-40298>>>            Set piColumnIndex to 0
-40299>>>            Set peLabelPosition to lpTop
-40300>>>            Set psLabel to "Nombre"
-40301>>>        End_Object 
-40302>>>
-40302>>>        Object oligaPais is a cWebForm
-40304>>>            Entry_Item liga.Pais
-40305>>>            Set piColumnSpan to 12
-40306>>>            Set piColumnIndex to 0
-40307>>>            Set peLabelPosition to lpTop
-40308>>>            Set psLabel to "Pais"
-40309>>>        End_Object 
-40310>>>
-40310>>>        Object oligaEquipos is a cWebForm
-40312>>>            Entry_Item liga.Equipos
-40313>>>            Set piColumnSpan to 3
-40314>>>            Set piColumnIndex to 0
-40315>>>            Set peLabelPosition to lpTop
-40316>>>            Set psLabel to "Equipos"
-40317>>>        End_Object 
-40318>>>
-40318>>>        Object oligaEquiposMax is a cWebForm
-40320>>>            Entry_Item liga.EquiposMax
-40321>>>            Set piColumnSpan to 3
-40322>>>            Set piColumnIndex to 0
-40323>>>            Set peLabelPosition to lpTop
-40324>>>            Set psLabel to "EquiposMax"
-40325>>>        End_Object 
-40326>>>    End_Object 
-40327>>>
-40327>>>End_Object
-40328>    Use EquipoView.wo
+40248>>>                Send Request_Clear_All of oliga_DD
+40249>>>            End_Procedure
+40250>>>        End_Object
+40251>>>
+40251>>>        Object oGuardarBtn is a cWebButton
+40253>>>            Set piColumnSpan to 2
+40254>>>            Set piColumnIndex to 7
+40255>>>            Set psCaption to "Guardar"
+40256>>>
+40256>>>            Procedure OnClick
+40259>>>                Send Request_Save of oliga_DD
+40260>>>            End_Procedure
+40261>>>        End_Object
+40262>>>
+40262>>>        Object oEliminarBtn is a cWebButton
+40264>>>            Set piColumnSpan to 3
+40265>>>            Set piColumnIndex to 9
+40266>>>            Set psCaption to "Eliminar"
+40267>>>
+40267>>>            Procedure OnClick
+40270>>>                Boolean bHasRecord
+40270>>>                Get HasRecord of oliga_DD to bHasRecord
+40271>>>                If (bHasRecord) Begin
+40273>>>                    Send Request_Delete of oliga_DD
+40274>>>                End
+40274>>>>
+40274>>>            End_Procedure
+40275>>>        End_Object
+40276>>>
+40276>>>        Object oligaNombre is a cWebForm
+40278>>>            Entry_Item liga.Nombre
+40279>>>            Set piColumnSpan to 12
+40280>>>            Set piColumnIndex to 0
+40281>>>            Set peLabelPosition to lpTop
+40282>>>            Set psLabel to "Nombre"
+40283>>>        End_Object 
+40284>>>
+40284>>>        Object oligaPais is a cWebForm
+40286>>>            Entry_Item liga.Pais
+40287>>>            Set piColumnSpan to 12
+40288>>>            Set piColumnIndex to 0
+40289>>>            Set peLabelPosition to lpTop
+40290>>>            Set psLabel to "Pais"
+40291>>>        End_Object 
+40292>>>
+40292>>>        Object oligaEquipos is a cWebForm
+40294>>>            Entry_Item liga.Equipos
+40295>>>            Set piColumnSpan to 3
+40296>>>            Set piColumnIndex to 0
+40297>>>            Set peLabelPosition to lpTop
+40298>>>            Set psLabel to "Equipos"
+40299>>>        End_Object 
+40300>>>
+40300>>>        Object oligaEquiposMax is a cWebForm
+40302>>>            Entry_Item liga.EquiposMax
+40303>>>            Set piColumnSpan to 3
+40304>>>            Set piColumnIndex to 0
+40305>>>            Set peLabelPosition to lpTop
+40306>>>            Set psLabel to "EquiposMax"
+40307>>>        End_Object 
+40308>>>    End_Object 
+40309>>>
+40309>>>End_Object
+40310>    Use EquipoView.wo
 Including file: EquipoView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\EquipoView.wo)
-40328>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\EquipoView.wo
-40328>>>// Equipos de Futboll
-40328>>>//
-40328>>>
-40328>>>Use cWebView.pkg
-40328>>>Use cWebPanel.pkg
-40328>>>Use cWebForm.pkg
-40328>>>Use cWebButton.pkg
-40328>>>
-40328>>>Use cligaDataDictionary.dd
-40328>>>Use cequipoDataDictionary.dd
+40310>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\EquipoView.wo
+40310>>>// Equipos de Futboll
+40310>>>//
+40310>>>
+40310>>>Use cWebView.pkg
+40310>>>Use cWebPanel.pkg
+40310>>>Use cWebForm.pkg
+40310>>>Use cWebButton.pkg
+40310>>>
+40310>>>Use cligaDataDictionary.dd
+40310>>>Use cequipoDataDictionary.dd
 Including file: cequipoDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cequipoDataDictionary.dd)
-40328>>>>>Use DataDict.pkg
-40328>>>>>
-40328>>>>>Open equipo
-40330>>>>>Open entrenador
+40310>>>>>Use DataDict.pkg
+40310>>>>>
+40310>>>>>Open equipo
+40312>>>>>Open entrenador
 Including file: entrenador.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\entrenador.fd)
-40332>>>>>Open jugador
+40314>>>>>Open jugador
 Including file: jugador.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\jugador.fd)
-40334>>>>>Open liga
+40316>>>>>Open liga
+40318>>>>>
+40318>>>>>Class cequipoDataDictionary is a DataDictionary
+40319>>>>>    
+40319>>>>>    Procedure Construct_Object
+40321>>>>>        Forward Send Construct_Object
+40323>>>>>        Set Main_File to equipo.File_Number
+40324>>>>>
+40324>>>>>        Set Add_Server_File to liga.File_Number
+40325>>>>>
+40325>>>>>        Set Add_Client_File to entrenador.File_Number
+40326>>>>>        Set Add_Client_File to jugador.File_Number
+40327>>>>>
+40327>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+40328>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+40329>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+40330>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+40331>>>>>
+40331>>>>>        // Clave primaria
+40331>>>>>        Set Key_Field_State Field equipo.ID to True
+40332>>>>>        Set Field_Option Field equipo.ID DD_NoPut to True
+40333>>>>>
+40333>>>>>        // Bloqueo de campo identificativo
+40333>>>>>        Set Field_Option Field equipo.Nombre DD_NoPut to True
+40334>>>>>
+40334>>>>>        // Campos obligatorios NOT NULL
+40334>>>>>        Set Field_Option Field equipo.Nombre DD_Required to True
+40335>>>>>        Set Field_Option Field equipo.LigaID DD_Required to True
 40336>>>>>
-40336>>>>>Class cequipoDataDictionary is a DataDictionary
-40337>>>>>    
-40337>>>>>    Procedure Construct_Object
-40339>>>>>        Forward Send Construct_Object
-40341>>>>>        Set Main_File to equipo.File_Number
-40342>>>>>
-40342>>>>>        Set Add_Server_File to liga.File_Number
-40343>>>>>
-40343>>>>>        Set Add_Client_File to entrenador.File_Number
-40344>>>>>        Set Add_Client_File to jugador.File_Number
-40345>>>>>
-40345>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-40346>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-40347>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-40348>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-40349>>>>>
-40349>>>>>        // Clave primaria
-40349>>>>>        Set Key_Field_State Field equipo.ID to True
-40350>>>>>        Set Field_Option Field equipo.ID DD_NoPut to True
-40351>>>>>
-40351>>>>>        // Bloqueo de campo identificativo
-40351>>>>>        Set Field_Option Field equipo.Nombre DD_NoPut to True
-40352>>>>>
-40352>>>>>        // Campos obligatorios NOT NULL
-40352>>>>>        Set Field_Option Field equipo.Nombre DD_Required to True
-40353>>>>>        Set Field_Option Field equipo.LigaID DD_Required to True
-40354>>>>>
-40354>>>>>    End_Procedure
-40355>>>>>
-40355>>>>>    // Controla que al crear un equipo o cambiarlo de liga no se supere liga.EquiposMax
-40355>>>>>   Function Validate_Save Returns Boolean
-40357>>>>>        Boolean bErr bLigaChanged bIsNew bHasRecord
-40357>>>>>        Integer iLigaId iEquiposActuales iEquiposMax
+40336>>>>>    End_Procedure
+40337>>>>>
+40337>>>>>    // Controla que al crear un equipo o cambiarlo de liga no se supere liga.EquiposMax
+40337>>>>>   Function Validate_Save Returns Boolean
+40339>>>>>        Boolean bErr bLigaChanged bIsNew bHasRecord
+40339>>>>>        Integer iLigaId iEquiposActuales iEquiposMax
+40339>>>>>
+40339>>>>>        Forward Get Validate_Save to bErr
+40341>>>>>        If (bErr) Function_Return True
+40344>>>>>
+40344>>>>>        Get Field_Changed_State Field equipo.LigaID to bLigaChanged
+40345>>>>>        Get HasRecord to bHasRecord
+40346>>>>>        Move (not(bHasRecord)) to bIsNew
+40347>>>>>
+40347>>>>>        If ((bIsNew or bLigaChanged) and equipo.LigaID > 0) Begin
+40349>>>>>            Move equipo.LigaID to iLigaId
+40350>>>>>
+40350>>>>>            Clear liga
+40351>>>>>            Move iLigaId to liga.ID
+40352>>>>>            Find Eq liga by Index.1
+40353>>>>>>
+40353>>>>>
+40353>>>>>            If (Found) Begin
+40355>>>>>                Move liga.Equipos to iEquiposActuales
+40356>>>>>                Move liga.EquiposMax to iEquiposMax
 40357>>>>>
-40357>>>>>        Forward Get Validate_Save to bErr
-40359>>>>>        If (bErr) Function_Return True
-40362>>>>>
-40362>>>>>        Get Field_Changed_State Field equipo.LigaID to bLigaChanged
-40363>>>>>        Get HasRecord to bHasRecord
-40364>>>>>        Move (not(bHasRecord)) to bIsNew
-40365>>>>>
-40365>>>>>        If ((bIsNew or bLigaChanged) and equipo.LigaID > 0) Begin
-40367>>>>>            Move equipo.LigaID to iLigaId
-40368>>>>>
-40368>>>>>            Clear liga
-40369>>>>>            Move iLigaId to liga.ID
-40370>>>>>            Find Eq liga by Index.1
-40371>>>>>>
-40371>>>>>
-40371>>>>>            If (Found) Begin
-40373>>>>>                Move liga.Equipos to iEquiposActuales
-40374>>>>>                Move liga.EquiposMax to iEquiposMax
-40375>>>>>
-40375>>>>>                If (iEquiposMax > 0 and iEquiposActuales >= iEquiposMax) Begin
-40377>>>>>                    Send Stop_Box ("La liga '" + Trim(liga.Nombre) + "' ya ha alcanzado su máximo de equipos (" + String(iEquiposMax) + ").") "Límite de liga alcanzado"
-40378>>>>>                    Function_Return True
-40379>>>>>                End
-40379>>>>>>
-40379>>>>>            End
-40379>>>>>>
-40379>>>>>        End
-40379>>>>>>
-40379>>>>>
-40379>>>>>        Function_Return False
-40380>>>>>    End_Function
-40381>>>>>
-40381>>>>>End_Class
-40382>>>
-40382>>>Object oEquipoView is a cWebView
-40384>>>    Set piColumnCount to 12
-40385>>>    Set psCaption to "Equipos de Futboll"
-40386>>>    Set piWidth to 700
-40387>>>
-40387>>>    Object oliga_DD is a cligaDataDictionary
-40389>>>    End_Object 
-40390>>>
-40390>>>    Object oequipo_DD is a cequipoDataDictionary
-40392>>>        Set DDO_Server to oliga_DD
-40393>>>    End_Object 
+40357>>>>>                If (iEquiposMax > 0 and iEquiposActuales >= iEquiposMax) Begin
+40359>>>>>                    Send Stop_Box ("La liga '" + Trim(liga.Nombre) + "' ya ha alcanzado su máximo de equipos (" + String(iEquiposMax) + ").") "Límite de liga alcanzado"
+40360>>>>>                    Function_Return True
+40361>>>>>                End
+40361>>>>>>
+40361>>>>>            End
+40361>>>>>>
+40361>>>>>        End
+40361>>>>>>
+40361>>>>>
+40361>>>>>        Function_Return False
+40362>>>>>    End_Function
+40363>>>>>
+40363>>>>>End_Class
+40364>>>
+40364>>>Object oEquipoView is a cWebView
+40366>>>    Set piColumnCount to 12
+40367>>>    Set psCaption to "Equipos de Futboll"
+40368>>>    Set piWidth to 700
+40369>>>
+40369>>>    Object oliga_DD is a cligaDataDictionary
+40371>>>    End_Object 
+40372>>>
+40372>>>    Object oequipo_DD is a cequipoDataDictionary
+40374>>>        Set DDO_Server to oliga_DD
+40375>>>    End_Object 
+40376>>>
+40376>>>    Set Main_DD to oequipo_DD
+40377>>>    Set Server  to oequipo_DD
+40378>>>
+40378>>>    Object oWebMainPanel is a cWebPanel
+40380>>>        Set piColumnCount to 12
+40381>>>
+40381>>>        Object oequipoID is a cWebForm
+40383>>>            Entry_Item equipo.ID
+40384>>>            Set piColumnSpan to 3
+40385>>>            Set piColumnIndex to 0
+40386>>>            Set peLabelPosition to lpTop
+40387>>>            Set psLabel to "ID"
+40388>>>        End_Object 
+40389>>>
+40389>>>        Object oBuscarBtn is a cWebButton
+40391>>>            Set piColumnSpan to 2
+40392>>>            Set piColumnIndex to 3
+40393>>>            Set psCaption to "Buscar"
 40394>>>
-40394>>>    Set Main_DD to oequipo_DD
-40395>>>    Set Server  to oequipo_DD
-40396>>>
-40396>>>    Object oWebMainPanel is a cWebPanel
-40398>>>        Set piColumnCount to 12
+40394>>>            Procedure OnClick
+40397>>>                String sId
+40397>>>                Integer iId
+40397>>>
+40397>>>                WebGet psValue of oequipoID to sId
+40398>>>                Move (Trim(sId)) to sId
 40399>>>
-40399>>>        Object oequipoID is a cWebForm
-40401>>>            Entry_Item equipo.ID
-40402>>>            Set piColumnSpan to 3
-40403>>>            Set piColumnIndex to 0
-40404>>>            Set peLabelPosition to lpTop
-40405>>>            Set psLabel to "ID"
-40406>>>        End_Object 
+40399>>>                If (sId <> "") Begin
+40401>>>                    Move sId to iId
+40402>>>                    Send Request_Clear_All of oequipo_DD
+40403>>>                    Move iId to equipo.ID
+40404>>>                    Send Request_Find of oequipo_DD EQ equipo.File_Number 1
+40405>>>                End
+40405>>>>
+40405>>>            End_Procedure
+40406>>>        End_Object
 40407>>>
-40407>>>        Object oBuscarBtn is a cWebButton
+40407>>>        Object oLimpiarBtn is a cWebButton
 40409>>>            Set piColumnSpan to 2
-40410>>>            Set piColumnIndex to 3
-40411>>>            Set psCaption to "Buscar"
+40410>>>            Set piColumnIndex to 5
+40411>>>            Set psCaption to "Limpiar"
 40412>>>
 40412>>>            Procedure OnClick
-40415>>>                String sId
-40415>>>                Integer iId
-40415>>>
-40415>>>                WebGet psValue of oequipoID to sId
-40416>>>                Move (Trim(sId)) to sId
-40417>>>
-40417>>>                If (sId <> "") Begin
-40419>>>                    Move sId to iId
-40420>>>                    Send Request_Clear_All of oequipo_DD
-40421>>>                    Move iId to equipo.ID
-40422>>>                    Send Request_Find of oequipo_DD EQ equipo.File_Number 1
-40423>>>                End
-40423>>>>
-40423>>>            End_Procedure
-40424>>>        End_Object
-40425>>>
-40425>>>        Object oLimpiarBtn is a cWebButton
-40427>>>            Set piColumnSpan to 2
-40428>>>            Set piColumnIndex to 5
-40429>>>            Set psCaption to "Limpiar"
-40430>>>
-40430>>>            Procedure OnClick
-40433>>>                Send Request_Clear_All of oequipo_DD
-40434>>>            End_Procedure
-40435>>>        End_Object
-40436>>>
-40436>>>        Object oGuardarBtn is a cWebButton
-40438>>>            Set piColumnSpan to 2
-40439>>>            Set piColumnIndex to 7
-40440>>>            Set psCaption to "Guardar"
-40441>>>
-40441>>>            Procedure OnClick
-40444>>>                Send Request_Save of oequipo_DD
-40445>>>            End_Procedure
-40446>>>        End_Object
-40447>>>
-40447>>>        Object oEliminarBtn is a cWebButton
-40449>>>            Set piColumnSpan to 3
-40450>>>            Set piColumnIndex to 9
-40451>>>            Set psCaption to "Eliminar"
-40452>>>
-40452>>>            Procedure OnClick
-40455>>>                Send Request_Delete of oequipo_DD
-40456>>>            End_Procedure
-40457>>>        End_Object
-40458>>>
-40458>>>        Object oequipoNombre is a cWebForm
-40460>>>            Entry_Item equipo.Nombre
-40461>>>            Set piColumnSpan to 12
-40462>>>            Set piColumnIndex to 0
-40463>>>            Set peLabelPosition to lpTop
-40464>>>            Set psLabel to "Nombre"
-40465>>>        End_Object 
-40466>>>
-40466>>>        Object oequipoLigaID is a cWebForm
-40468>>>            Entry_Item equipo.LigaID
-40469>>>            Set piColumnSpan to 6
-40470>>>            Set piColumnIndex to 0
-40471>>>            Set peLabelPosition to lpTop
-40472>>>            Set psLabel to "LigaID"
-40473>>>        End_Object 
-40474>>>    End_Object 
-40475>>>
-40475>>>End_Object
-40476>    Use EntrenadorView.wo
+40415>>>                Send Request_Clear_All of oequipo_DD
+40416>>>            End_Procedure
+40417>>>        End_Object
+40418>>>
+40418>>>        Object oGuardarBtn is a cWebButton
+40420>>>            Set piColumnSpan to 2
+40421>>>            Set piColumnIndex to 7
+40422>>>            Set psCaption to "Guardar"
+40423>>>
+40423>>>            Procedure OnClick
+40426>>>                Send Request_Save of oequipo_DD
+40427>>>            End_Procedure
+40428>>>        End_Object
+40429>>>
+40429>>>        Object oEliminarBtn is a cWebButton
+40431>>>            Set piColumnSpan to 3
+40432>>>            Set piColumnIndex to 9
+40433>>>            Set psCaption to "Eliminar"
+40434>>>
+40434>>>            Procedure OnClick
+40437>>>                Send Request_Delete of oequipo_DD
+40438>>>            End_Procedure
+40439>>>        End_Object
+40440>>>
+40440>>>        Object oequipoNombre is a cWebForm
+40442>>>            Entry_Item equipo.Nombre
+40443>>>            Set piColumnSpan to 12
+40444>>>            Set piColumnIndex to 0
+40445>>>            Set peLabelPosition to lpTop
+40446>>>            Set psLabel to "Nombre"
+40447>>>        End_Object 
+40448>>>
+40448>>>        Object oequipoLigaID is a cWebForm
+40450>>>            Entry_Item equipo.LigaID
+40451>>>            Set piColumnSpan to 6
+40452>>>            Set piColumnIndex to 0
+40453>>>            Set peLabelPosition to lpTop
+40454>>>            Set psLabel to "LigaID"
+40455>>>        End_Object 
+40456>>>    End_Object 
+40457>>>
+40457>>>End_Object
+40458>    Use EntrenadorView.wo
 Including file: EntrenadorView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\EntrenadorView.wo)
-40476>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\EntrenadorView.wo
-40476>>>// Entrenador de Futboll
-40476>>>//
-40476>>>
-40476>>>Use cWebView.pkg
-40476>>>Use cWebPanel.pkg
-40476>>>Use cWebForm.pkg
-40476>>>Use cWebButton.pkg
-40476>>>Use cWebCombo.pkg
-40476>>>
-40476>>>Use cligaDataDictionary.dd
-40476>>>Use cequipoDataDictionary.dd
-40476>>>Use centrenadorDataDictionary.dd
+40458>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\EntrenadorView.wo
+40458>>>// Entrenador de Futboll
+40458>>>//
+40458>>>
+40458>>>Use cWebView.pkg
+40458>>>Use cWebPanel.pkg
+40458>>>Use cWebForm.pkg
+40458>>>Use cWebButton.pkg
+40458>>>Use cWebCombo.pkg
+40458>>>Use cWebList.pkg
+40458>>>Use cWebColumn.pkg
+40458>>>
+40458>>>Use cligaDataDictionary.dd
+40458>>>Use cequipoDataDictionary.dd
+40458>>>Use centrenadorDataDictionary.dd
 Including file: centrenadorDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\centrenadorDataDictionary.dd)
-40476>>>>>Use DataDict.pkg
+40458>>>>>Use DataDict.pkg
+40458>>>>>
+40458>>>>>Open entrenador
+40460>>>>>Open equipo
+40462>>>>>
+40462>>>>>Class centrenadorDataDictionary is a DataDictionary
+40463>>>>>    
+40463>>>>>    Procedure Construct_Object
+40465>>>>>        Forward Send Construct_Object
+40467>>>>>        Set Main_File to entrenador.File_Number
+40468>>>>>
+40468>>>>>        Set Add_Server_File to equipo.File_Number
+40469>>>>>
+40469>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+40470>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+40471>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+40472>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+40473>>>>>
+40473>>>>>        // Clave primaria
+40473>>>>>        Set Key_Field_State Field entrenador.ID to True
+40474>>>>>        Set Field_Option Field entrenador.ID DD_NoPut to True
+40475>>>>>
+40475>>>>>        // Bloqueo de modificacion en nombre/apellido si aplica en tu regla del sprint
+40475>>>>>        Set Field_Option Field entrenador.nombre DD_NoPut to True
 40476>>>>>
-40476>>>>>Open entrenador
-40478>>>>>Open equipo
+40476>>>>>        // Campos obligatorios habituales en entrenador
+40476>>>>>        Set Field_Option Field entrenador.nombre DD_Required to True
+40477>>>>>        Set Field_Option Field entrenador.apellido DD_Required to True
+40478>>>>>        Set Field_Option Field entrenador.nacionalidad DD_Required to True
+40479>>>>>        //Set Field_Option Field entrenador.equipoID DD_Required to True
+40479>>>>>
+40479>>>>>    End_Procedure
 40480>>>>>
-40480>>>>>Class centrenadorDataDictionary is a DataDictionary
-40481>>>>>    
-40481>>>>>    Procedure Construct_Object
-40483>>>>>        Forward Send Construct_Object
-40485>>>>>        Set Main_File to entrenador.File_Number
-40486>>>>>
-40486>>>>>        Set Add_Server_File to equipo.File_Number
-40487>>>>>
-40487>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-40488>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-40489>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-40490>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-40491>>>>>
-40491>>>>>        // Clave primaria
-40491>>>>>        Set Key_Field_State Field entrenador.ID to True
-40492>>>>>        Set Field_Option Field entrenador.ID DD_NoPut to True
-40493>>>>>
-40493>>>>>        // Bloqueo de modificacion en nombre/apellido si aplica en tu regla del sprint
-40493>>>>>        Set Field_Option Field entrenador.nombre DD_NoPut to True
-40494>>>>>
-40494>>>>>        // Campos obligatorios habituales en entrenador
-40494>>>>>        Set Field_Option Field entrenador.nombre DD_Required to True
-40495>>>>>        Set Field_Option Field entrenador.apellido DD_Required to True
-40496>>>>>        Set Field_Option Field entrenador.nacionalidad DD_Required to True
-40497>>>>>        //Set Field_Option Field entrenador.equipoID DD_Required to True
-40497>>>>>
-40497>>>>>    End_Procedure
-40498>>>>>
-40498>>>>>End_Class
+40480>>>>>End_Class
+40481>>>
+40481>>>Object oEntrenadorView is a cWebView
+40483>>>    Set piColumnCount to 12
+40484>>>    Set psCaption to "Entrenador de Futboll"
+40485>>>    Set piWidth to 780
+40486>>>
+40486>>>    Property Integer piEquipoActual 0
+40488>>>
+40488>>>    Object oliga_DD is a cligaDataDictionary
+40490>>>    End_Object 
+40491>>>
+40491>>>    Object oequipo_DD is a cequipoDataDictionary
+40493>>>        Set DDO_Server to oliga_DD
+40494>>>    End_Object 
+40495>>>
+40495>>>    Object oentrenador_DD is a centrenadorDataDictionary
+40497>>>        Set DDO_Server to oequipo_DD
+40498>>>    End_Object 
 40499>>>
-40499>>>Object oEntrenadorView is a cWebView
-40501>>>    Set piColumnCount to 12
-40502>>>    Set psCaption to "Entrenador de Futboll"
-40503>>>    Set piWidth to 700
-40504>>>
-40504>>>    Property Integer piEquipoActual 0
-40506>>>
-40506>>>    Object oliga_DD is a cligaDataDictionary
-40508>>>    End_Object 
-40509>>>
-40509>>>    Object oequipo_DD is a cequipoDataDictionary
-40511>>>        Set DDO_Server to oliga_DD
-40512>>>    End_Object 
-40513>>>
-40513>>>    Object oentrenador_DD is a centrenadorDataDictionary
-40515>>>        Set DDO_Server to oequipo_DD
-40516>>>    End_Object 
-40517>>>
-40517>>>    Set Main_DD to oentrenador_DD
-40518>>>    Set Server  to oentrenador_DD
-40519>>>
-40519>>>    Procedure RefrescarComboEquipos Integer iEquipoId
-40522>>>        Set piEquipoActual to iEquipoId
-40523>>>        Send Refill of oequipoID
-40524>>>        If (iEquipoId > 0) Begin
-40526>>>            WebSet psValue of oequipoID to (String(iEquipoId))
-40527>>>        End
-40527>>>>
-40527>>>        Else Begin
-40528>>>            WebSet psValue of oequipoID to ""
-40529>>>        End
-40529>>>>
-40529>>>    End_Procedure
-40530>>>
-40530>>>    Object oWebMainPanel is a cWebPanel
-40532>>>        Set piColumnCount to 12
+40499>>>    Set Main_DD to oentrenador_DD
+40500>>>    Set Server  to oentrenador_DD
+40501>>>
+40501>>>    Procedure RefrescarComboEquipos Integer iEquipoId
+40504>>>        Set piEquipoActual to iEquipoId
+40505>>>        Send Refill of oequipoID
+40506>>>        If (iEquipoId > 0) Begin
+40508>>>            WebSet psValue of oequipoID to (String(iEquipoId))
+40509>>>        End
+40509>>>>
+40509>>>        Else Begin
+40510>>>            WebSet psValue of oequipoID to ""
+40511>>>        End
+40511>>>>
+40511>>>    End_Procedure
+40512>>>
+40512>>>    Object oWebMainPanel is a cWebPanel
+40514>>>        Set piColumnCount to 12
+40515>>>
+40515>>>        // --- FILA 1: ID + ACCIONES PRINCIPALES ---
+40515>>>        Object oentrenadorID is a cWebForm
+40517>>>            Entry_Item entrenador.ID
+40518>>>            Set piColumnSpan to 2
+40519>>>            Set piColumnIndex to 0
+40520>>>            Set peLabelPosition to lpTop
+40521>>>            Set psLabel to "ID"
+40522>>>        End_Object 
+40523>>>
+40523>>>        Object oBuscarBtn is a cWebButton
+40525>>>            Set piColumnSpan to 2
+40526>>>            Set piColumnIndex to 2
+40527>>>            Set psCaption to "Buscar"
+40528>>>
+40528>>>            Procedure OnClick
+40531>>>                String sId
+40531>>>                Integer iId
+40531>>>
+40531>>>                WebGet psValue of oentrenadorID to sId
+40532>>>                Move (Trim(sId)) to sId
 40533>>>
-40533>>>        Object oentrenadorID is a cWebForm
-40535>>>            Entry_Item entrenador.ID
-40536>>>            Set piColumnSpan to 3
-40537>>>            Set piColumnIndex to 0
-40538>>>            Set peLabelPosition to lpTop
-40539>>>            Set psLabel to "ID"
-40540>>>        End_Object 
-40541>>>
-40541>>>        Object oBuscarBtn is a cWebButton
-40543>>>            Set piColumnSpan to 2
-40544>>>            Set piColumnIndex to 3
-40545>>>            Set psCaption to "Buscar"
-40546>>>
-40546>>>            Procedure OnClick
-40549>>>                String sId
-40549>>>                Integer iId
-40549>>>
-40549>>>                WebGet psValue of oentrenadorID to sId
-40550>>>                Move (Trim(sId)) to sId
-40551>>>
-40551>>>                If (sId <> "") Begin
-40553>>>                    Move sId to iId
-40554>>>                    Send Request_Clear_All of oentrenador_DD
-40555>>>                    Move iId to entrenador.ID
-40556>>>                    Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
-40557>>>                    Send RefrescarComboEquipos entrenador.EquipoID
-40558>>>                End
-40558>>>>
-40558>>>            End_Procedure
-40559>>>        End_Object
-40560>>>
-40560>>>        Object oLimpiarBtn is a cWebButton
-40562>>>            Set piColumnSpan to 2
-40563>>>            Set piColumnIndex to 5
-40564>>>            Set psCaption to "Limpiar"
-40565>>>
-40565>>>            Procedure OnClick
-40568>>>                Send Request_Clear_All of oentrenador_DD
-40569>>>                Send RefrescarComboEquipos 0
-40570>>>            End_Procedure
-40571>>>        End_Object
-40572>>>
-40572>>>        Object oGuardarBtn is a cWebButton
-40574>>>            Set piColumnSpan to 2
-40575>>>            Set piColumnIndex to 7
-40576>>>            Set psCaption to "Guardar"
-40577>>>
-40577>>>            Procedure OnClick
-40580>>>                String sEquipoSel sSql
-40580>>>                Integer iEquipoId iId
-40580>>>                Boolean bHasRecord
-40580>>>                Handle hDbc hStmt
-40580>>>
-40580>>>                WebGet psValue of oequipoID to sEquipoSel
-40581>>>                Move (Trim(sEquipoSel)) to sEquipoSel
-40582>>>
-40582>>>                If (sEquipoSel <> "") Begin
-40584>>>                    Move sEquipoSel to iEquipoId
-40585>>>                    Move iEquipoId to entrenador.EquipoID
-40586>>>                    Send Request_Save of oentrenador_DD
-40587>>>                    Send RefrescarComboEquipos entrenador.EquipoID
+40533>>>                If (sId <> "") Begin
+40535>>>                    Move sId to iId
+40536>>>                    Send Request_Clear_All of oentrenador_DD
+40537>>>                    Move iId to entrenador.ID
+40538>>>                    Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
+40539>>>                    Send RefrescarComboEquipos entrenador.EquipoID
+40540>>>                End
+40540>>>>
+40540>>>            End_Procedure
+40541>>>        End_Object
+40542>>>
+40542>>>        Object oLimpiarBtn is a cWebButton
+40544>>>            Set piColumnSpan to 2
+40545>>>            Set piColumnIndex to 4
+40546>>>            Set psCaption to "Limpiar"
+40547>>>
+40547>>>            Procedure OnClick
+40550>>>                Send Request_Clear_All of oentrenador_DD
+40551>>>                Send RefrescarComboEquipos 0
+40552>>>            End_Procedure
+40553>>>        End_Object
+40554>>>
+40554>>>        Object oGuardarBtn is a cWebButton
+40556>>>            Set piColumnSpan to 3
+40557>>>            Set piColumnIndex to 6
+40558>>>            Set psCaption to "Guardar"
+40559>>>
+40559>>>            Procedure OnClick
+40562>>>                String sEquipoSel sSql
+40562>>>                Integer iEquipoId iId
+40562>>>                Boolean bHasRecord
+40562>>>                Handle hDbc hStmt
+40562>>>
+40562>>>                WebGet psValue of oequipoID to sEquipoSel
+40563>>>                Move (Trim(sEquipoSel)) to sEquipoSel
+40564>>>
+40564>>>                If (sEquipoSel <> "") Begin
+40566>>>                    Move sEquipoSel to iEquipoId
+40567>>>                    Move iEquipoId to entrenador.EquipoID
+40568>>>                    Send Request_Save of oentrenador_DD
+40569>>>                    Send RefrescarComboEquipos entrenador.EquipoID
+40570>>>                End
+40570>>>>
+40570>>>                Else Begin
+40571>>>                    Get HasRecord of oentrenador_DD to bHasRecord
+40572>>>                    If (bHasRecord) Begin
+40574>>>                        Move entrenador.ID to iId
+40575>>>                        Move ("UPDATE entrenador SET EquipoID = NULL WHERE ID = " + String(iId)) to sSql
+40576>>>
+40576>>>                        Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40577>>>                        If (hDbc <> 0) Begin
+40579>>>                            Get SQLOpen of hDbc to hStmt
+40580>>>                            If (hStmt <> 0) Begin
+40582>>>                                Send SQLExecDirect of hStmt sSql
+40583>>>                                Send SQLClose of hStmt
+40584>>>                            End
+40584>>>>
+40584>>>                        End
+40584>>>>
+40584>>>
+40584>>>                        Send Request_Clear_All of oentrenador_DD
+40585>>>                        Move iId to entrenador.ID
+40586>>>                        Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
+40587>>>                        Send RefrescarComboEquipos entrenador.EquipoID
+40588>>>                    End
+40588>>>>
 40588>>>                End
 40588>>>>
-40588>>>                Else Begin
-40589>>>                    Get HasRecord of oentrenador_DD to bHasRecord
-40590>>>                    If (bHasRecord) Begin
-40592>>>                        Move entrenador.ID to iId
-40593>>>                        Move ("UPDATE entrenador SET EquipoID = NULL WHERE ID = " + String(iId)) to sSql
-40594>>>
-40594>>>                        Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
-40595>>>                        If (hDbc <> 0) Begin
-40597>>>                            Get SQLOpen of hDbc to hStmt
-40598>>>                            If (hStmt <> 0) Begin
-40600>>>                                Send SQLExecDirect of hStmt sSql
-40601>>>                                Send SQLClose of hStmt
-40602>>>                            End
-40602>>>>
-40602>>>                        End
-40602>>>>
+40588>>>            End_Procedure
+40589>>>        End_Object
+40590>>>
+40590>>>        Object oEliminarBtn is a cWebButton
+40592>>>            Set piColumnSpan to 3
+40593>>>            Set piColumnIndex to 9
+40594>>>            Set psCaption to "Eliminar"
+40595>>>
+40595>>>            Procedure OnClick
+40598>>>                Send Request_Delete of oentrenador_DD
+40599>>>                Send RefrescarComboEquipos 0
+40600>>>            End_Procedure
+40601>>>        End_Object
 40602>>>
-40602>>>                        Send Request_Clear_All of oentrenador_DD
-40603>>>                        Move iId to entrenador.ID
-40604>>>                        Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
-40605>>>                        Send RefrescarComboEquipos entrenador.EquipoID
-40606>>>                    End
-40606>>>>
-40606>>>                End
-40606>>>>
-40606>>>            End_Procedure
-40607>>>        End_Object
-40608>>>
-40608>>>        Object oEliminarBtn is a cWebButton
-40610>>>            Set piColumnSpan to 3
-40611>>>            Set piColumnIndex to 9
-40612>>>            Set psCaption to "Eliminar"
-40613>>>
-40613>>>            Procedure OnClick
-40616>>>                Send Request_Delete of oentrenador_DD
-40617>>>                Send RefrescarComboEquipos 0
-40618>>>            End_Procedure
-40619>>>        End_Object
-40620>>>
-40620>>>        Object oentrenadorNombre is a cWebForm
-40622>>>            Entry_Item entrenador.Nombre
-40623>>>            Set piColumnSpan to 12
-40624>>>            Set piColumnIndex to 0
-40625>>>            Set peLabelPosition to lpTop
-40626>>>            Set psLabel to "Nombre"
-40627>>>        End_Object 
-40628>>>
-40628>>>        Object oentrenadorApellido is a cWebForm
-40630>>>            Entry_Item entrenador.Apellido
-40631>>>            Set piColumnSpan to 12
-40632>>>            Set piColumnIndex to 0
-40633>>>            Set peLabelPosition to lpTop
-40634>>>            Set psLabel to "Apellido"
-40635>>>        End_Object 
-40636>>>
-40636>>>        Object oentrenadorNacionalidad is a cWebCombo
-40638>>>            Entry_Item entrenador.Nacionalidad
-40639>>>            Set piColumnSpan to 12
-40640>>>            Set piColumnIndex to 0
-40641>>>            Set peLabelPosition to lpTop
-40642>>>            Set psLabel to "Nacionalidad"
-40643>>>
-40643>>>            Procedure OnFill
-40646>>>                Send AddComboItem "" ""
-40647>>>                Send AddComboItem "Español" "Español"
-40648>>>                Send AddComboItem "Argentino" "Argentino"
-40649>>>                Send AddComboItem "Brasileño" "Brasileño"
-40650>>>                Send AddComboItem "Francés" "Francés"
-40651>>>                Send AddComboItem "Italiano" "Italiano"
-40652>>>                Send AddComboItem "Alemán" "Alemán"
-40653>>>                Send AddComboItem "Inglés" "Inglés"
-40654>>>                Send AddComboItem "Portugués" "Portugués"
-40655>>>                Send AddComboItem "Uruguayo" "Uruguayo"
-40656>>>                Send AddComboItem "Colombiano" "Colombiano"
-40657>>>                Send AddComboItem "Neerlandés" "Neerlandés"
-40658>>>            End_Procedure
-40659>>>        End_Object 
-40660>>>
-40660>>>        Object oequipoID is a cWebCombo
-40662>>>            Set piColumnSpan to 6
-40663>>>            Set piColumnIndex to 0
-40664>>>            Set peLabelPosition to lpTop
-40665>>>            Set psLabel to "Equipo"
-40666>>>
-40666>>>            Procedure OnFill
-40669>>>                Integer iEquipoActual
-40669>>>                Handle hDbc hStmt
-40669>>>                String sSql sId sNombre sLabel
-40669>>>                String[][] aRows
-40670>>>                Integer iCount iIdx
-40670>>>
-40670>>>                Get piEquipoActual of oEntrenadorView to iEquipoActual
-40671>>>
-40671>>>                Send AddComboItem "" "-- Sin asignar --"
-40672>>>
-40672>>>                Move ("SELECT eq.ID, eq.NOMBRE FROM equipo eq " + ;                      "WHERE eq.ID NOT IN (" + ;                      "  SELECT DISTINCT e.EquipoID FROM entrenador e " + ;                      "  WHERE e.EquipoID IS NOT NULL AND e.EquipoID <> " + String(iEquipoActual) + ;                      ") ORDER BY eq.ID") to sSql
-40673>>>
-40673>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
-40674>>>                If (hDbc <> 0) Begin
-40676>>>                    Get SQLOpen of hDbc to hStmt
-40677>>>                    If (hStmt <> 0) Begin
-40679>>>                        Send SQLExecDirect of hStmt sSql
-40680>>>                        Get SQLFetchResultsetValues of hStmt to aRows
-40681>>>                        Send SQLClose of hStmt
-40682>>>
-40682>>>                        Move (SizeOfArray(aRows)) to iCount
-40683>>>                        If (iCount > 0) Begin
-40685>>>                            For iIdx from 0 to (iCount - 1)
-40691>>>>
-40691>>>                                Move (Trim(aRows[iIdx][0])) to sId
-40692>>>                                Move (Trim(aRows[iIdx][1])) to sNombre
-40693>>>                                Move (sId + " - " + sNombre) to sLabel
-40694>>>                                Send AddComboItem sId sLabel
-40695>>>                            Loop
-40696>>>>
-40696>>>                        End
-40696>>>>
-40696>>>                    End
-40696>>>>
-40696>>>                End
-40696>>>>
-40696>>>            End_Procedure
-40697>>>        End_Object 
-40698>>>
-40698>>>        Object oDespedirBtn is a cWebButton
-40700>>>            Set piColumnSpan to 3
-40701>>>            Set piColumnIndex to 6
-40702>>>            Set psCaption to "Despedir"
-40703>>>
-40703>>>            Procedure OnClick
-40706>>>                Boolean bHasRecord
-40706>>>                Integer iId
-40706>>>                Handle hDbc hStmt
-40706>>>                String sSql
-40706>>>
-40706>>>                Get HasRecord of oentrenador_DD to bHasRecord
-40707>>>                If (bHasRecord) Begin
-40709>>>                    Move entrenador.ID to iId
-40710>>>                    Move ("UPDATE entrenador SET EquipoID = NULL WHERE ID = " + String(iId)) to sSql
-40711>>>
-40711>>>                    Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
-40712>>>                    If (hDbc <> 0) Begin
-40714>>>                        Get SQLOpen of hDbc to hStmt
-40715>>>                        If (hStmt <> 0) Begin
-40717>>>                            Send SQLExecDirect of hStmt sSql
-40718>>>                            Send SQLClose of hStmt
-40719>>>                        End
-40719>>>>
-40719>>>                    End
-40719>>>>
-40719>>>
-40719>>>                    Send Request_Clear_All of oentrenador_DD
-40720>>>                    Move iId to entrenador.ID
-40721>>>                    Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
-40722>>>                    Send RefrescarComboEquipos entrenador.EquipoID
-40723>>>                End
-40723>>>>
-40723>>>            End_Procedure
-40724>>>        End_Object
-40725>>>    End_Object 
-40726>>>
-40726>>>End_Object
-40727>    Use JugadorView.wo
-Including file: JugadorView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorView.wo)
-40727>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorView.wo
-40727>>>// Jugadores de Futboll
-40727>>>//
-40727>>>
-40727>>>Use cWebView.pkg
-40727>>>Use cWebPanel.pkg
-40727>>>Use cWebForm.pkg
-40727>>>Use cWebButton.pkg
-40727>>>
-40727>>>Use cligaDataDictionary.dd
-40727>>>Use cequipoDataDictionary.dd
-40727>>>Use cjugadorDataDictionary.dd
-Including file: cjugadorDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cjugadorDataDictionary.dd)
-40727>>>>>Use DataDict.pkg
-40727>>>>>
-40727>>>>>Open jugador
-40729>>>>>Open jugadorposicion
-Including file: jugadorposicion.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\jugadorposicion.fd)
-40731>>>>>Open equipo
-40733>>>>>
-40733>>>>>Class cjugadorDataDictionary is a DataDictionary
-40734>>>>>    
-40734>>>>>    Procedure Construct_Object
-40736>>>>>        Forward Send Construct_Object
-40738>>>>>        Set Main_File to jugador.File_Number
-40739>>>>>
-40739>>>>>        Set Add_Server_File to equipo.File_Number
-40740>>>>>
-40740>>>>>        Set Add_Client_File to jugadorposicion.File_Number
-40741>>>>>
-40741>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-40742>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-40743>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-40744>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-40745>>>>>
-40745>>>>>        // Clave primaria
-40745>>>>>        Set Key_Field_State Field jugador.ID to True
-40746>>>>>        Set Field_Option Field jugador.ID DD_NoPut to True
-40747>>>>>
-40747>>>>>        // Bloqueo de modificacion en Nombre si aplica segun tu regla del sprint
-40747>>>>>        Set Field_Option Field jugador.Nombre DD_NoPut to True
-40748>>>>>
-40748>>>>>        // Campos obligatorios (ajusta segun tu esquema NOT NULL en MySQL)
-40748>>>>>        Set Field_Option Field jugador.Nombre DD_Required to True
-40749>>>>>        Set Field_Option Field jugador.Apellido DD_Required to True
-40750>>>>>        Set Field_Option Field jugador.Nacionalidad DD_Required to True
-40751>>>>>        Set Field_Option Field jugador.EquipoID DD_Required to True
-40752>>>>>
-40752>>>>>    End_Procedure
-40753>>>>>
-40753>>>>>End_Class
-40754>>>
-40754>>>Object oJugadorView is a cWebView
-40756>>>    Set piColumnCount to 12
-40757>>>    Set psCaption to "Jugadores de Futboll"
-40758>>>    Set piWidth to 700
+40602>>>        // --- FILA 2: NOMBRE + APELLIDO ---
+40602>>>        Object oentrenadorNombre is a cWebForm
+40604>>>            Entry_Item entrenador.Nombre
+40605>>>            Set piColumnSpan to 6
+40606>>>            Set piColumnIndex to 0
+40607>>>            Set peLabelPosition to lpTop
+40608>>>            Set psLabel to "Nombre"
+40609>>>        End_Object 
+40610>>>
+40610>>>        Object oentrenadorApellido is a cWebForm
+40612>>>            Entry_Item entrenador.Apellido
+40613>>>            Set piColumnSpan to 6
+40614>>>            Set piColumnIndex to 6
+40615>>>            Set peLabelPosition to lpTop
+40616>>>            Set psLabel to "Apellido"
+40617>>>        End_Object 
+40618>>>
+40618>>>        // --- FILA 3: NACIONALIDAD + EQUIPO + DESPEDIR ---
+40618>>>        Object oentrenadorNacionalidad is a cWebCombo
+40620>>>            Entry_Item entrenador.Nacionalidad
+40621>>>            Set piColumnSpan to 6
+40622>>>            Set piColumnIndex to 0
+40623>>>            Set peLabelPosition to lpTop
+40624>>>            Set psLabel to "Nacionalidad"
+40625>>>
+40625>>>            Procedure OnFill
+40628>>>                Send AddComboItem "" ""
+40629>>>                Send AddComboItem "Español" "Español"
+40630>>>                Send AddComboItem "Argentino" "Argentino"
+40631>>>                Send AddComboItem "Brasileño" "Brasileño"
+40632>>>                Send AddComboItem "Francés" "Francés"
+40633>>>                Send AddComboItem "Italiano" "Italiano"
+40634>>>                Send AddComboItem "Alemán" "Alemán"
+40635>>>                Send AddComboItem "Inglés" "Inglés"
+40636>>>                Send AddComboItem "Portugués" "Portugués"
+40637>>>                Send AddComboItem "Uruguayo" "Uruguayo"
+40638>>>                Send AddComboItem "Colombiano" "Colombiano"
+40639>>>                Send AddComboItem "Neerlandés" "Neerlandés"
+40640>>>            End_Procedure
+40641>>>        End_Object 
+40642>>>
+40642>>>        Object oequipoID is a cWebCombo
+40644>>>            Set piColumnSpan to 4
+40645>>>            Set piColumnIndex to 6
+40646>>>            Set peLabelPosition to lpTop
+40647>>>            Set psLabel to "Equipo"
+40648>>>
+40648>>>            Procedure OnFill
+40651>>>                Integer iEquipoActual
+40651>>>                Handle hDbc hStmt
+40651>>>                String sSql sId sNombre sLabel
+40651>>>                String[][] aRows
+40652>>>                Integer iCount iIdx
+40652>>>
+40652>>>                Get piEquipoActual of oEntrenadorView to iEquipoActual
+40653>>>
+40653>>>                Send AddComboItem "" "-- Sin asignar --"
+40654>>>
+40654>>>                Move ("SELECT eq.ID, eq.NOMBRE FROM equipo eq " + ;                      "WHERE eq.ID NOT IN (" + ;                      "  SELECT DISTINCT e.EquipoID FROM entrenador e " + ;                      "  WHERE e.EquipoID IS NOT NULL AND e.EquipoID <> " + String(iEquipoActual) + ;                      ") ORDER BY eq.ID") to sSql
+40655>>>
+40655>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40656>>>                If (hDbc <> 0) Begin
+40658>>>                    Get SQLOpen of hDbc to hStmt
+40659>>>                    If (hStmt <> 0) Begin
+40661>>>                        Send SQLExecDirect of hStmt sSql
+40662>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+40663>>>                        Send SQLClose of hStmt
+40664>>>
+40664>>>                        Move (SizeOfArray(aRows)) to iCount
+40665>>>                        If (iCount > 0) Begin
+40667>>>                            For iIdx from 0 to (iCount - 1)
+40673>>>>
+40673>>>                                Move (Trim(aRows[iIdx][0])) to sId
+40674>>>                                Move (Trim(aRows[iIdx][1])) to sNombre
+40675>>>                                Move (sId + " - " + sNombre) to sLabel
+40676>>>                                Send AddComboItem sId sLabel
+40677>>>                            Loop
+40678>>>>
+40678>>>                        End
+40678>>>>
+40678>>>                    End
+40678>>>>
+40678>>>                End
+40678>>>>
+40678>>>            End_Procedure
+40679>>>        End_Object 
+40680>>>
+40680>>>        Object oDespedirBtn is a cWebButton
+40682>>>            Set piColumnSpan to 2
+40683>>>            Set piColumnIndex to 10
+40684>>>            Set psCaption to "Despedir"
+40685>>>
+40685>>>            Procedure OnClick
+40688>>>                Boolean bHasRecord
+40688>>>                Integer iId
+40688>>>                Handle hDbc hStmt
+40688>>>                String sSql
+40688>>>
+40688>>>                Get HasRecord of oentrenador_DD to bHasRecord
+40689>>>                If (bHasRecord) Begin
+40691>>>                    Move entrenador.ID to iId
+40692>>>                    Move ("UPDATE entrenador SET EquipoID = NULL WHERE ID = " + String(iId)) to sSql
+40693>>>
+40693>>>                    Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40694>>>                    If (hDbc <> 0) Begin
+40696>>>                        Get SQLOpen of hDbc to hStmt
+40697>>>                        If (hStmt <> 0) Begin
+40699>>>                            Send SQLExecDirect of hStmt sSql
+40700>>>                            Send SQLClose of hStmt
+40701>>>                        End
+40701>>>>
+40701>>>                    End
+40701>>>>
+40701>>>
+40701>>>                    Send Request_Clear_All of oentrenador_DD
+40702>>>                    Move iId to entrenador.ID
+40703>>>                    Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
+40704>>>                    Send RefrescarComboEquipos entrenador.EquipoID
+40705>>>                End
+40705>>>>
+40705>>>            End_Procedure
+40706>>>        End_Object
+40707>>>        
+40707>>>        // --- FILTROS DE BÚSQUEDA ---
+40707>>>        Object oFiltroLiga is a cWebCombo
+40709>>>            Set piColumnSpan to 4
+40710>>>            Set piColumnIndex to 0
+40711>>>            Set peLabelPosition to lpTop
+40712>>>            Set psLabel to "Filtrar por Liga"
+40713>>>            Set pbServerOnChange to True
+40714>>>
+40714>>>            Procedure OnFill
+40717>>>                Handle hDbc hStmt
+40717>>>                String sSql sId sNombre
+40717>>>                String[][] aRows
+40718>>>                Integer iCount iIdx
+40718>>>
+40718>>>                Send AddComboItem "" "-- Todas --"
+40719>>>                Move "SELECT ID, Nombre FROM liga ORDER BY ID" to sSql
+40720>>>
+40720>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40721>>>                If (hDbc <> 0) Begin
+40723>>>                    Get SQLOpen of hDbc to hStmt
+40724>>>                    If (hStmt <> 0) Begin
+40726>>>                        Send SQLExecDirect of hStmt sSql
+40727>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+40728>>>                        Send SQLClose of hStmt
+40729>>>
+40729>>>                        Move (SizeOfArray(aRows)) to iCount
+40730>>>                        For iIdx from 0 to (iCount - 1)
+40736>>>>
+40736>>>                            Move (Trim(aRows[iIdx][0])) to sId
+40737>>>                            Move (Trim(aRows[iIdx][1])) to sNombre
+40738>>>                            Send AddComboItem sId (sId + " - " + sNombre)
+40739>>>                        Loop
+40740>>>>
+40740>>>                    End
+40740>>>>
+40740>>>                End
+40740>>>>
+40740>>>            End_Procedure
+40741>>>
+40741>>>            Procedure OnChange String sNewValue String sOldValue
+40744>>>                Forward Send OnChange sNewValue sOldValue
+40746>>>                Send Refill of oFiltroEquipo
+40747>>>                WebSet psValue of oFiltroEquipo to ""
+40748>>>                Send Refill of oFiltroNacionalidad
+40749>>>                WebSet psValue of oFiltroNacionalidad to ""
+40750>>>            End_Procedure
+40751>>>        End_Object
+40752>>>
+40752>>>        Object oFiltroEquipo is a cWebCombo
+40754>>>            Set piColumnSpan to 4
+40755>>>            Set piColumnIndex to 4
+40756>>>            Set peLabelPosition to lpTop
+40757>>>            Set psLabel to "Filtrar por Equipo"
+40758>>>            Set pbServerOnChange to True
 40759>>>
-40759>>>    Object oliga_DD is a cligaDataDictionary
-40761>>>    End_Object 
-40762>>>
-40762>>>    Object oequipo_DD is a cequipoDataDictionary
-40764>>>        Set DDO_Server to oliga_DD
-40765>>>    End_Object 
-40766>>>
-40766>>>    Object ojugador_DD is a cjugadorDataDictionary
-40768>>>        Set DDO_Server to oequipo_DD
-40769>>>    End_Object 
-40770>>>
-40770>>>    Set Main_DD to ojugador_DD
-40771>>>    Set Server  to ojugador_DD
-40772>>>
-40772>>>    Object oWebMainPanel is a cWebPanel
-40774>>>        Set piColumnCount to 12
-40775>>>
-40775>>>        Object ojugadorID is a cWebForm
-40777>>>            Entry_Item jugador.ID
-40778>>>            Set piColumnSpan to 3
-40779>>>            Set piColumnIndex to 0
-40780>>>            Set peLabelPosition to lpTop
-40781>>>            Set psLabel to "ID"
-40782>>>        End_Object 
-40783>>>
-40783>>>        Object oBuscarBtn is a cWebButton
-40785>>>            Set piColumnSpan to 2
-40786>>>            Set piColumnIndex to 3
-40787>>>            Set psCaption to "Buscar"
-40788>>>
-40788>>>            Procedure OnClick
-40791>>>                String sId
-40791>>>                Integer iId
-40791>>>
-40791>>>                WebGet psValue of ojugadorID to sId
-40792>>>                Move (Trim(sId)) to sId
-40793>>>
-40793>>>                If (sId <> "") Begin
-40795>>>                    Move sId to iId
-40796>>>                    Send Request_Clear_All of ojugador_DD
-40797>>>                    Move iId to jugador.ID
-40798>>>                    Send Request_Find of ojugador_DD EQ jugador.File_Number 1
-40799>>>                End
-40799>>>>
+40759>>>            Procedure OnFill
+40762>>>                Handle hDbc hStmt
+40762>>>                String sSql sLigaId sId sNombre
+40762>>>                String[][] aRows
+40763>>>                Integer iCount iIdx
+40763>>>
+40763>>>                WebGet psValue of oFiltroLiga to sLigaId
+40764>>>                Move (Trim(sLigaId)) to sLigaId
+40765>>>
+40765>>>                Send AddComboItem "" "-- Todos --"
+40766>>>                If (sLigaId <> "") Begin
+40768>>>                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY ID") to sSql
+40769>>>                End
+40769>>>>
+40769>>>                Else Begin
+40770>>>                    Move "SELECT ID, Nombre FROM equipo ORDER BY ID" to sSql
+40771>>>                End
+40771>>>>
+40771>>>
+40771>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40772>>>                If (hDbc <> 0) Begin
+40774>>>                    Get SQLOpen of hDbc to hStmt
+40775>>>                    If (hStmt <> 0) Begin
+40777>>>                        Send SQLExecDirect of hStmt sSql
+40778>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+40779>>>                        Send SQLClose of hStmt
+40780>>>
+40780>>>                        Move (SizeOfArray(aRows)) to iCount
+40781>>>                        For iIdx from 0 to (iCount - 1)
+40787>>>>
+40787>>>                            Move (Trim(aRows[iIdx][0])) to sId
+40788>>>                            Move (Trim(aRows[iIdx][1])) to sNombre
+40789>>>                            Send AddComboItem sId (sId + " - " + sNombre)
+40790>>>                        Loop
+40791>>>>
+40791>>>                    End
+40791>>>>
+40791>>>                End
+40791>>>>
+40791>>>            End_Procedure
+40792>>>
+40792>>>            Procedure OnChange String sNewValue String sOldValue
+40795>>>                Forward Send OnChange sNewValue sOldValue
+40797>>>                Send Refill of oFiltroNacionalidad
+40798>>>                WebSet psValue of oFiltroNacionalidad to ""
 40799>>>            End_Procedure
 40800>>>        End_Object
 40801>>>
-40801>>>        Object oLimpiarBtn is a cWebButton
-40803>>>            Set piColumnSpan to 2
-40804>>>            Set piColumnIndex to 5
-40805>>>            Set psCaption to "Limpiar"
-40806>>>
-40806>>>            Procedure OnClick
-40809>>>                Send Request_Clear_All of ojugador_DD
-40810>>>            End_Procedure
-40811>>>        End_Object
-40812>>>
-40812>>>        Object oGuardarBtn is a cWebButton
-40814>>>            Set piColumnSpan to 2
-40815>>>            Set piColumnIndex to 7
-40816>>>            Set psCaption to "Guardar"
-40817>>>
-40817>>>            Procedure OnClick
-40820>>>                Send Request_Save of ojugador_DD
-40821>>>            End_Procedure
-40822>>>        End_Object
-40823>>>
-40823>>>        Object oEliminarBtn is a cWebButton
-40825>>>            Set piColumnSpan to 3
-40826>>>            Set piColumnIndex to 9
-40827>>>            Set psCaption to "Eliminar"
-40828>>>
-40828>>>            Procedure OnClick
-40831>>>                Send Request_Delete of ojugador_DD
-40832>>>            End_Procedure
-40833>>>        End_Object
+40801>>>        Object oFiltroNacionalidad is a cWebCombo
+40803>>>            Set piColumnSpan to 4
+40804>>>            Set piColumnIndex to 8
+40805>>>            Set peLabelPosition to lpTop
+40806>>>            Set psLabel to "Filtrar por Nacionalidad"
+40807>>>
+40807>>>            Procedure OnFill
+40810>>>                Handle hDbc hStmt
+40810>>>                String sSql sLigaId sEquipoId sNac
+40810>>>                String[][] aRows
+40811>>>                Integer iCount iIdx
+40811>>>
+40811>>>                WebGet psValue of oFiltroLiga to sLigaId
+40812>>>                WebGet psValue of oFiltroEquipo to sEquipoId
+40813>>>                Move (Trim(sLigaId)) to sLigaId
+40814>>>                Move (Trim(sEquipoId)) to sEquipoId
+40815>>>
+40815>>>                Send AddComboItem "" "-- Todas --"
+40816>>>                If (sEquipoId <> "") Begin
+40818>>>                    Move ("SELECT DISTINCT e.Nacionalidad " + ;                          "FROM entrenador e " + ;                          "WHERE e.EquipoID = " + sEquipoId + " " + ;                          "AND e.Nacionalidad IS NOT NULL AND TRIM(e.Nacionalidad) <> '' " + ;                          "ORDER BY e.Nacionalidad") to sSql
+40819>>>                End
+40819>>>>
+40819>>>                Else Begin
+40820>>>                    If (sLigaId <> "") Begin
+40822>>>                        Move ("SELECT DISTINCT e.Nacionalidad " + ;                              "FROM entrenador e " + ;                              "INNER JOIN equipo eq ON e.EquipoID = eq.ID " + ;                              "WHERE eq.LigaID = " + sLigaId + " " + ;                              "AND e.Nacionalidad IS NOT NULL AND TRIM(e.Nacionalidad) <> '' " + ;                              "ORDER BY e.Nacionalidad") to sSql
+40823>>>                    End
+40823>>>>
+40823>>>                    Else Begin
+40824>>>                        Move "SELECT DISTINCT Nacionalidad FROM entrenador WHERE Nacionalidad IS NOT NULL AND TRIM(Nacionalidad) <> '' ORDER BY Nacionalidad" to sSql
+40825>>>                    End
+40825>>>>
+40825>>>                End
+40825>>>>
+40825>>>
+40825>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40826>>>                If (hDbc <> 0) Begin
+40828>>>                    Get SQLOpen of hDbc to hStmt
+40829>>>                    If (hStmt <> 0) Begin
+40831>>>                        Send SQLExecDirect of hStmt sSql
+40832>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+40833>>>                        Send SQLClose of hStmt
 40834>>>
-40834>>>        Object ojugadorNombre is a cWebForm
-40836>>>            Entry_Item jugador.Nombre
-40837>>>            Set piColumnSpan to 12
-40838>>>            Set piColumnIndex to 0
-40839>>>            Set peLabelPosition to lpTop
-40840>>>            Set psLabel to "Nombre"
-40841>>>        End_Object 
-40842>>>
-40842>>>        Object ojugadorApellido is a cWebForm
-40844>>>            Entry_Item jugador.Apellido
-40845>>>            Set piColumnSpan to 12
-40846>>>            Set piColumnIndex to 0
-40847>>>            Set peLabelPosition to lpTop
-40848>>>            Set psLabel to "Apellido"
-40849>>>        End_Object 
-40850>>>
-40850>>>        Object ojugadorNacionalidad is a cWebForm
-40852>>>            Entry_Item jugador.Nacionalidad
-40853>>>            Set piColumnSpan to 12
-40854>>>            Set piColumnIndex to 0
-40855>>>            Set peLabelPosition to lpTop
-40856>>>            Set psLabel to "Nacionalidad"
-40857>>>        End_Object 
-40858>>>
-40858>>>        Object oequipoID is a cWebForm
-40860>>>            Entry_Item equipo.ID
-40861>>>            Set piColumnSpan to 3
-40862>>>            Set piColumnIndex to 0
-40863>>>            Set peLabelPosition to lpTop
-40864>>>            Set psLabel to "EquipoID"
-40865>>>        End_Object 
-40866>>>    End_Object 
-40867>>>
-40867>>>End_Object
-40868>    Use PosicionView.wo
-Including file: PosicionView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\PosicionView.wo)
-40868>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\PosicionView.wo
-40868>>>// Posicion
-40868>>>//
-40868>>>
-40868>>>Use cWebView.pkg
-40868>>>Use cWebPanel.pkg
-40868>>>Use cWebForm.pkg
-40868>>>Use cWebButton.pkg
-40868>>>
-40868>>>Use cposicionDataDictionary.dd
-Including file: cposicionDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cposicionDataDictionary.dd)
-40868>>>>>Use DataDict.pkg
-40868>>>>>
-40868>>>>>Open posicion
-Including file: posicion.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\posicion.fd)
-40870>>>>>Open jugadorposicion
-40872>>>>>
-40872>>>>>Class cposicionDataDictionary is a DataDictionary
-40873>>>>>    
-40873>>>>>    Procedure Construct_Object
-40875>>>>>        Forward Send Construct_Object
-40877>>>>>        Set Main_File to posicion.File_Number
-40878>>>>>
-40878>>>>>        Set Add_Client_File to jugadorposicion.File_Number
-40879>>>>>
-40879>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-40880>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-40881>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-40882>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-40883>>>>>
-40883>>>>>        // Clave primaria
-40883>>>>>        Set Key_Field_State Field posicion.ID to True
-40884>>>>>        Set Field_Option Field posicion.ID DD_NoPut to True
-40885>>>>>
-40885>>>>>        // Bloqueo de modificacion en Nombre si aplica segun tu regla del sprint
-40885>>>>>        Set Field_Option Field posicion.Nombre DD_NoPut to True
-40886>>>>>
-40886>>>>>        // Campo obligatorio
-40886>>>>>        Set Field_Option Field posicion.Nombre DD_Required to True
-40887>>>>>
-40887>>>>>    End_Procedure
-40888>>>>>
-40888>>>>>End_Class
-40889>>>
-40889>>>Object oPosicionView is a cWebView
-40891>>>    Set piColumnCount to 12
-40892>>>    Set psCaption to "Posicion"
-40893>>>    Set piWidth to 700
-40894>>>
-40894>>>    Object oposicion_DD is a cposicionDataDictionary
-40896>>>    End_Object 
-40897>>>
-40897>>>    Set Main_DD to oposicion_DD
-40898>>>    Set Server  to oposicion_DD
-40899>>>
-40899>>>    Object oWebMainPanel is a cWebPanel
-40901>>>        Set piColumnCount to 12
+40834>>>                        Move (SizeOfArray(aRows)) to iCount
+40835>>>                        For iIdx from 0 to (iCount - 1)
+40841>>>>
+40841>>>                            Move (Trim(aRows[iIdx][0])) to sNac
+40842>>>                            Send AddComboItem sNac sNac
+40843>>>                        Loop
+40844>>>>
+40844>>>                    End
+40844>>>>
+40844>>>                End
+40844>>>>
+40844>>>            End_Procedure
+40845>>>        End_Object
+40846>>>
+40846>>>        Object oFiltrarBtn is a cWebButton
+40848>>>            Set piColumnSpan to 3
+40849>>>            Set piColumnIndex to 0
+40850>>>            Set psCaption to "Filtrar"
+40851>>>
+40851>>>            Procedure OnClick
+40854>>>                Send GridRefresh of oResultadosEntrenadorList
+40855>>>            End_Procedure
+40856>>>        End_Object
+40857>>>
+40857>>>        Object oResultadosEntrenadorList is a cWebList
+40859>>>            Set piColumnSpan to 12
+40860>>>            Set piColumnIndex to 0
+40861>>>            Set piHeight to 170
+40862>>>            Set pbDataAware to False
+40863>>>            Set peDbGridType to gtManual
+40864>>>            Set psCaption to "Entrenador de Futboll"
+40865>>>            Set pbServerOnRowClick to True
+40866>>>
+40866>>>            Object oColEntId is a cWebColumn
+40868>>>                Set psCaption to "ID"
+40869>>>                Set piWidth to 60
+40870>>>            End_Object
+40871>>>
+40871>>>            Object oColEntNombre is a cWebColumn
+40873>>>                Set psCaption to "Nombre"
+40874>>>                Set piWidth to 200
+40875>>>            End_Object
+40876>>>
+40876>>>            Object oColEntNac is a cWebColumn
+40878>>>                Set psCaption to "Nacionalidad"
+40879>>>                Set piWidth to 140
+40880>>>            End_Object
+40881>>>
+40881>>>            Object oColEntEquipo is a cWebColumn
+40883>>>                Set psCaption to "Equipo"
+40884>>>                Set piWidth to 160
+40885>>>            End_Object
+40886>>>
+40886>>>            Object oColEntLiga is a cWebColumn
+40888>>>                Set psCaption to "Liga"
+40889>>>                Set piWidth to 140
+40890>>>            End_Object
+40891>>>
+40891>>>            Procedure OnManualLoadData tWebRow[] ByRef aRows String ByRef sCurrentRowID tWebGroupConfig[] ByRef aGroups tWebGroupHeader[] ByRef aGroupHeaders
+40894>>>                Handle hDbc hStmt
+40894>>>                String sLigaId sEquipoId sNac sSql sWhere
+40894>>>                String[][] aRes
+40895>>>                Integer iCount iIdx
+40895>>>
+40895>>>                WebGet psValue of oFiltroLiga to sLigaId
+40896>>>                WebGet psValue of oFiltroEquipo to sEquipoId
+40897>>>                WebGet psValue of oFiltroNacionalidad to sNac
+40898>>>
+40898>>>                Move (Trim(sLigaId)) to sLigaId
+40899>>>                Move (Trim(sEquipoId)) to sEquipoId
+40900>>>                Move (Trim(sNac)) to sNac
+40901>>>                Move "" to sCurrentRowID
 40902>>>
-40902>>>        Object oposicionID is a cWebForm
-40904>>>            Entry_Item posicion.ID
-40905>>>            Set piColumnSpan to 3
-40906>>>            Set piColumnIndex to 0
-40907>>>            Set peLabelPosition to lpTop
-40908>>>            Set psLabel to "ID"
-40909>>>        End_Object 
-40910>>>
-40910>>>        Object oBuscarBtn is a cWebButton
-40912>>>            Set piColumnSpan to 2
-40913>>>            Set piColumnIndex to 3
-40914>>>            Set psCaption to "Buscar"
-40915>>>
-40915>>>            Procedure OnClick
-40918>>>                String sId
-40918>>>                Integer iId
-40918>>>
-40918>>>                WebGet psValue of oposicionID to sId
-40919>>>                Move (Trim(sId)) to sId
-40920>>>
-40920>>>                If (sId <> "") Begin
-40922>>>                    Move sId to iId
-40923>>>                    Send Request_Clear_All of oposicion_DD
-40924>>>                    Move iId to posicion.ID
-40925>>>                    Send Request_Find of oposicion_DD EQ posicion.File_Number 1
-40926>>>                End
-40926>>>>
-40926>>>            End_Procedure
-40927>>>        End_Object
-40928>>>
-40928>>>        Object oLimpiarBtn is a cWebButton
-40930>>>            Set piColumnSpan to 2
-40931>>>            Set piColumnIndex to 5
-40932>>>            Set psCaption to "Limpiar"
-40933>>>
-40933>>>            Procedure OnClick
-40936>>>                Send Request_Clear_All of oposicion_DD
-40937>>>            End_Procedure
-40938>>>        End_Object
-40939>>>
-40939>>>        Object oGuardarBtn is a cWebButton
-40941>>>            Set piColumnSpan to 2
-40942>>>            Set piColumnIndex to 7
-40943>>>            Set psCaption to "Guardar"
-40944>>>
-40944>>>            Procedure OnClick
-40947>>>                Send Request_Save of oposicion_DD
-40948>>>            End_Procedure
-40949>>>        End_Object
-40950>>>
-40950>>>        Object oEliminarBtn is a cWebButton
-40952>>>            Set piColumnSpan to 3
-40953>>>            Set piColumnIndex to 9
-40954>>>            Set psCaption to "Eliminar"
+40902>>>                Move " WHERE 1=1 " to sWhere
+40903>>>                If (sLigaId <> "") Begin
+40905>>>                    Move (sWhere + " AND eq.LigaID = " + sLigaId) to sWhere
+40906>>>                End
+40906>>>>
+40906>>>                If (sEquipoId <> "") Begin
+40908>>>                    Move (sWhere + " AND e.EquipoID = " + sEquipoId) to sWhere
+40909>>>                End
+40909>>>>
+40909>>>                If (sNac <> "") Begin
+40911>>>                    // Escapar comillas simples por seguridad
+40911>>>                    Move (Replaces("'", sNac, "''")) to sNac
+40912>>>                    Move (sWhere + " AND e.Nacionalidad = '" + sNac + "'") to sWhere
+40913>>>                End
+40913>>>>
+40913>>>
+40913>>>                Move ("SELECT e.ID, CONCAT(e.Nombre, ' ', e.Apellido), COALESCE(e.Nacionalidad, ''), " + ;                      "COALESCE(eq.Nombre, 'Sin asignar'), COALESCE(l.Nombre, '-') " + ;                      "FROM entrenador e " + ;                      "LEFT JOIN equipo eq ON e.EquipoID = eq.ID " + ;                      "LEFT JOIN liga l ON eq.LigaID = l.ID " + ;                      sWhere + " ORDER BY e.ID") to sSql
+40914>>>
+40914>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+40915>>>                If (hDbc <> 0) Begin
+40917>>>                    Get SQLOpen of hDbc to hStmt
+40918>>>                    If (hStmt <> 0) Begin
+40920>>>                        Send SQLExecDirect of hStmt sSql
+40921>>>                        Get SQLFetchResultsetValues of hStmt to aRes
+40922>>>                        Send SQLClose of hStmt
+40923>>>
+40923>>>                        Move (SizeOfArray(aRes)) to iCount
+40924>>>                        For iIdx from 0 to (iCount - 1)
+40930>>>>
+40930>>>                            Move (Trim(aRes[iIdx][0])) to aRows[iIdx].sRowId
+40931>>>                            Move (Trim(aRes[iIdx][0])) to aRows[iIdx].aCells[0].sValue
+40932>>>                            Move (Trim(aRes[iIdx][1])) to aRows[iIdx].aCells[1].sValue
+40933>>>                            Move (Trim(aRes[iIdx][2])) to aRows[iIdx].aCells[2].sValue
+40934>>>                            Move (Trim(aRes[iIdx][3])) to aRows[iIdx].aCells[3].sValue
+40935>>>                            Move (Trim(aRes[iIdx][4])) to aRows[iIdx].aCells[4].sValue
+40936>>>
+40936>>>                            If (iIdx = 0) Begin
+40938>>>                                Move aRows[iIdx].sRowId to sCurrentRowID
+40939>>>                            End
+40939>>>>
+40939>>>                        Loop
+40940>>>>
+40940>>>                    End
+40940>>>>
+40940>>>                End
+40940>>>>
+40940>>>            End_Procedure
+40941>>>
+40941>>>            Procedure OnRowClick String sRowID
+40944>>>                Integer iId
+40944>>>                If (Trim(sRowID) <> "") Begin
+40946>>>                    Move sRowID to iId
+40947>>>                    Send Request_Clear_All of oentrenador_DD
+40948>>>                    Move iId to entrenador.ID
+40949>>>                    Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
+40950>>>                    Send RefrescarComboEquipos entrenador.EquipoID
+40951>>>                End
+40951>>>>
+40951>>>            End_Procedure
+40952>>>        End_Object
+40953>>>    End_Object 
+40954>>>
+40954>>>End_Object
+40955>    Use JugadorView.wo
+Including file: JugadorView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorView.wo)
+40955>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorView.wo
+40955>>>// Jugadores de Futboll
+40955>>>//
 40955>>>
-40955>>>            Procedure OnClick
-40958>>>                Send Request_Delete of oposicion_DD
-40959>>>            End_Procedure
-40960>>>        End_Object
-40961>>>
-40961>>>        Object oposicionNombre is a cWebForm
-40963>>>            Entry_Item posicion.Nombre
-40964>>>            Set piColumnSpan to 12
-40965>>>            Set piColumnIndex to 0
-40966>>>            Set peLabelPosition to lpTop
-40967>>>            Set psLabel to "Nombre"
-40968>>>        End_Object 
-40969>>>    End_Object 
-40970>>>
-40970>>>End_Object
-40971>    Use JugadorPosicionView.wo
-Including file: JugadorPosicionView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorPosicionView.wo)
-40971>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\JugadorPosicionView.wo
-40971>>>// Posicion de Jugador
-40971>>>//
-40971>>>
-40971>>>Use cWebView.pkg
-40971>>>Use cWebPanel.pkg
-40971>>>Use cWebForm.pkg
-40971>>>Use cWebButton.pkg
-40971>>>
-40971>>>Use cligaDataDictionary.dd
-40971>>>Use cequipoDataDictionary.dd
-40971>>>Use cjugadorDataDictionary.dd
-40971>>>Use cposicionDataDictionary.dd
-40971>>>Use cjugadorposicionDataDictionary.dd
+40955>>>Use cWebView.pkg
+40955>>>Use cWebPanel.pkg
+40955>>>Use cWebForm.pkg
+40955>>>Use cWebButton.pkg
+40955>>>Use cWebList.pkg
+40955>>>Use cWebColumn.pkg
+40955>>>Use cWebCombo.pkg
+40955>>>Use cWebGroup.pkg
+40955>>>
+40955>>>Use cligaDataDictionary.dd
+40955>>>Use cequipoDataDictionary.dd
+40955>>>Use cjugadorDataDictionary.dd
+Including file: cjugadorDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cjugadorDataDictionary.dd)
+40955>>>>>Use DataDict.pkg
+40955>>>>>
+40955>>>>>Open jugador
+40957>>>>>Open jugadorposicion
+Including file: jugadorposicion.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\jugadorposicion.fd)
+40959>>>>>Open equipo
+40961>>>>>
+40961>>>>>Class cjugadorDataDictionary is a DataDictionary
+40962>>>>>    
+40962>>>>>    Procedure Construct_Object
+40964>>>>>        Forward Send Construct_Object
+40966>>>>>        Set Main_File to jugador.File_Number
+40967>>>>>
+40967>>>>>        Set Add_Server_File to equipo.File_Number
+40968>>>>>
+40968>>>>>        Set Add_Client_File to jugadorposicion.File_Number
+40969>>>>>
+40969>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+40970>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+40971>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+40972>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+40973>>>>>
+40973>>>>>        // Clave primaria
+40973>>>>>        Set Key_Field_State Field jugador.ID to True
+40974>>>>>        Set Field_Option Field jugador.ID DD_NoPut to True
+40975>>>>>
+40975>>>>>        // Bloqueo de modificacion en Nombre si aplica segun tu regla del sprint
+40975>>>>>        Set Field_Option Field jugador.Nombre DD_NoPut to True
+40976>>>>>
+40976>>>>>        // Campos obligatorios (ajusta segun tu esquema NOT NULL en MySQL)
+40976>>>>>        Set Field_Option Field jugador.Nombre DD_Required to True
+40977>>>>>        Set Field_Option Field jugador.Apellido DD_Required to True
+40978>>>>>        Set Field_Option Field jugador.Nacionalidad DD_Required to True
+40979>>>>>        Set Field_Option Field jugador.EquipoID DD_Required to True
+40980>>>>>
+40980>>>>>    End_Procedure
+40981>>>>>
+40981>>>>>End_Class
+40982>>>Use cjugadorposicionDataDictionary.dd
 Including file: cjugadorposicionDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cjugadorposicionDataDictionary.dd)
-40971>>>>>Use DataDict.pkg
-40971>>>>>
-40971>>>>>Open jugadorposicion
-40973>>>>>Open jugador
-40975>>>>>Open posicion
-40977>>>>>
-40977>>>>>Class cjugadorposicionDataDictionary is a DataDictionary
-40978>>>>>    
-40978>>>>>    Procedure Construct_Object
-40980>>>>>        Forward Send Construct_Object
-40982>>>>>        Set Main_File to jugadorposicion.File_Number
-40983>>>>>
-40983>>>>>        Set Add_Server_File to jugador.File_Number
-40984>>>>>        Set Add_Server_File to posicion.File_Number
-40985>>>>>
-40985>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-40986>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
-40987>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
-40988>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
-40989>>>>>
-40989>>>>>        // Clave primaria
-40989>>>>>        Set Key_Field_State Field jugadorposicion.ID to True
-40990>>>>>        Set Field_Option Field jugadorposicion.ID DD_NoPut to True
-40991>>>>>
-40991>>>>>        // Claves foraneas requeridas
-40991>>>>>        Set Field_Option Field jugadorposicion.JugadorID DD_Required to True
-40992>>>>>        Set Field_Option Field jugadorposicion.PosicionID DD_Required to True
-40993>>>>>
-40993>>>>>    End_Procedure
+40982>>>>>Use DataDict.pkg
+40982>>>>>
+40982>>>>>Open jugadorposicion
+40984>>>>>Open jugador
+40986>>>>>Open posicion
+Including file: posicion.fd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\posicion.fd)
+40988>>>>>
+40988>>>>>Class cjugadorposicionDataDictionary is a DataDictionary
+40989>>>>>    
+40989>>>>>    Procedure Construct_Object
+40991>>>>>        Forward Send Construct_Object
+40993>>>>>        Set Main_File to jugadorposicion.File_Number
 40994>>>>>
-40994>>>>>End_Class
-40995>>>
-40995>>>Object oJugadorPosicionView is a cWebView
-40997>>>    Set piColumnCount to 12
-40998>>>    Set psCaption to "Posicion de Jugador"
-40999>>>    Set piWidth to 700
-41000>>>
-41000>>>    Object oliga_DD is a cligaDataDictionary
-41002>>>    End_Object 
-41003>>>
-41003>>>    Object oequipo_DD is a cequipoDataDictionary
-41005>>>        Set DDO_Server to oliga_DD
-41006>>>    End_Object 
-41007>>>
-41007>>>    Object ojugador_DD is a cjugadorDataDictionary
-41009>>>        Set DDO_Server to oequipo_DD
-41010>>>    End_Object 
-41011>>>
-41011>>>    Object oposicion_DD is a cposicionDataDictionary
-41013>>>    End_Object 
-41014>>>
-41014>>>    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
-41016>>>        Set DDO_Server to ojugador_DD
-41017>>>        Set DDO_Server to oposicion_DD
-41018>>>    End_Object 
-41019>>>
-41019>>>    Set Main_DD to ojugadorposicion_DD
-41020>>>    Set Server  to ojugadorposicion_DD
-41021>>>
-41021>>>    Object oWebMainPanel is a cWebPanel
-41023>>>        Set piColumnCount to 12
-41024>>>
-41024>>>        Object ojugadorposicionID is a cWebForm
-41026>>>            Entry_Item jugadorposicion.ID
-41027>>>            Set piColumnSpan to 3
-41028>>>            Set piColumnIndex to 0
-41029>>>            Set peLabelPosition to lpTop
-41030>>>            Set psLabel to "ID"
-41031>>>        End_Object 
+40994>>>>>        Set Add_Server_File to jugador.File_Number
+40995>>>>>        Set Add_Server_File to posicion.File_Number
+40996>>>>>
+40996>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+40997>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+40998>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+40999>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+41000>>>>>
+41000>>>>>        // Clave primaria
+41000>>>>>        Set Key_Field_State Field jugadorposicion.ID to True
+41001>>>>>        Set Field_Option Field jugadorposicion.ID DD_NoPut to True
+41002>>>>>
+41002>>>>>        // Claves foraneas requeridas
+41002>>>>>        Set Field_Option Field jugadorposicion.JugadorID DD_Required to True
+41003>>>>>        Set Field_Option Field jugadorposicion.PosicionID DD_Required to True
+41004>>>>>
+41004>>>>>    End_Procedure
+41005>>>>>
+41005>>>>>End_Class
+41006>>>Use cposicionDataDictionary.dd
+Including file: cposicionDataDictionary.dd    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\DDSrc\cposicionDataDictionary.dd)
+41006>>>>>Use DataDict.pkg
+41006>>>>>
+41006>>>>>Open posicion
+41008>>>>>Open jugadorposicion
+41010>>>>>
+41010>>>>>Class cposicionDataDictionary is a DataDictionary
+41011>>>>>    
+41011>>>>>    Procedure Construct_Object
+41013>>>>>        Forward Send Construct_Object
+41015>>>>>        Set Main_File to posicion.File_Number
+41016>>>>>
+41016>>>>>        Set Add_Client_File to jugadorposicion.File_Number
+41017>>>>>
+41017>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
+41018>>>>>        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+41019>>>>>        Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
+41020>>>>>        Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+41021>>>>>
+41021>>>>>        // Clave primaria
+41021>>>>>        Set Key_Field_State Field posicion.ID to True
+41022>>>>>        Set Field_Option Field posicion.ID DD_NoPut to True
+41023>>>>>
+41023>>>>>        // Bloqueo de modificacion en Nombre si aplica segun tu regla del sprint
+41023>>>>>        Set Field_Option Field posicion.Nombre DD_NoPut to True
+41024>>>>>
+41024>>>>>        // Campo obligatorio
+41024>>>>>        Set Field_Option Field posicion.Nombre DD_Required to True
+41025>>>>>
+41025>>>>>    End_Procedure
+41026>>>>>
+41026>>>>>End_Class
+41027>>>
+41027>>>Object oJugadorView is a cWebView
+41029>>>    Set piColumnCount to 12
+41030>>>    Set psCaption to "Jugadores de Futboll"
+41031>>>    Set piWidth to 780
 41032>>>
-41032>>>        Object oBuscarBtn is a cWebButton
-41034>>>            Set piColumnSpan to 2
-41035>>>            Set piColumnIndex to 3
-41036>>>            Set psCaption to "Buscar"
-41037>>>
-41037>>>            Procedure OnClick
-41040>>>                String sId
-41040>>>                Integer iId
-41040>>>
-41040>>>                WebGet psValue of ojugadorposicionID to sId
-41041>>>                Move (Trim(sId)) to sId
-41042>>>
-41042>>>                If (sId <> "") Begin
-41044>>>                    Move sId to iId
-41045>>>                    Send Request_Clear_All of ojugadorposicion_DD
-41046>>>                    Move iId to jugadorposicion.ID
-41047>>>                    Send Request_Find of ojugadorposicion_DD EQ jugadorposicion.File_Number 1
-41048>>>                End
-41048>>>>
-41048>>>            End_Procedure
-41049>>>        End_Object
-41050>>>
-41050>>>        Object oLimpiarBtn is a cWebButton
-41052>>>            Set piColumnSpan to 2
-41053>>>            Set piColumnIndex to 5
-41054>>>            Set psCaption to "Limpiar"
+41032>>>    Property Integer piJugadorActual 0
+41034>>>    Property Boolean pbRefrescarAlMostrar False
+41036>>>
+41036>>>    Object oliga_DD is a cligaDataDictionary
+41038>>>    End_Object 
+41039>>>
+41039>>>    Object oequipo_DD is a cequipoDataDictionary
+41041>>>        Set DDO_Server to oliga_DD
+41042>>>    End_Object 
+41043>>>
+41043>>>    Object ojugador_DD is a cjugadorDataDictionary
+41045>>>        Set DDO_Server to oequipo_DD
+41046>>>    End_Object 
+41047>>>
+41047>>>    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+41049>>>        Set DDO_Server to ojugador_DD
+41050>>>    End_Object
+41051>>>
+41051>>>    Object oposicion_DD is a cposicionDataDictionary
+41053>>>        Set DDO_Server to ojugadorposicion_DD
+41054>>>    End_Object
 41055>>>
-41055>>>            Procedure OnClick
-41058>>>                Send Request_Clear_All of ojugadorposicion_DD
-41059>>>            End_Procedure
-41060>>>        End_Object
-41061>>>
-41061>>>        Object oGuardarBtn is a cWebButton
-41063>>>            Set piColumnSpan to 2
-41064>>>            Set piColumnIndex to 7
-41065>>>            Set psCaption to "Guardar"
-41066>>>
-41066>>>            Procedure OnClick
-41069>>>                Send Request_Save of ojugadorposicion_DD
-41070>>>            End_Procedure
-41071>>>        End_Object
-41072>>>
-41072>>>        Object oEliminarBtn is a cWebButton
-41074>>>            Set piColumnSpan to 3
-41075>>>            Set piColumnIndex to 9
-41076>>>            Set psCaption to "Eliminar"
-41077>>>
-41077>>>            Procedure OnClick
-41080>>>                Send Request_Delete of ojugadorposicion_DD
-41081>>>            End_Procedure
-41082>>>        End_Object
-41083>>>
-41083>>>        Object ojugadorID is a cWebForm
-41085>>>            Entry_Item jugador.ID
-41086>>>            Set piColumnSpan to 3
-41087>>>            Set piColumnIndex to 0
-41088>>>            Set peLabelPosition to lpTop
-41089>>>            Set psLabel to "JugadorID"
-41090>>>        End_Object 
-41091>>>
-41091>>>        Object oposicionID is a cWebForm
-41093>>>            Entry_Item posicion.ID
-41094>>>            Set piColumnSpan to 3
-41095>>>            Set piColumnIndex to 0
-41096>>>            Set peLabelPosition to lpTop
-41097>>>            Set psLabel to "PosicionID"
-41098>>>        End_Object 
-41099>>>    End_Object 
-41100>>>
-41100>>>End_Object
-41101>    Set phoDefaultView to oDashboard
-41102>    
-41102>    // Hide the header panel for users that are not logged in.
-41102>    Procedure OnChangeRights
-41105>        Boolean bIsLoggedIn
-41105>        
-41105>        Forward Send OnChangeRights
-41107>        
-41107>        Get IsLoggedIn of (SessionManager(Self)) to bIsLoggedIn
-41108>        
-41108>        WebSet pbRender of oHeaderPanel to bIsLoggedIn
-41109>    End_Procedure
-41110>End_Object
-41111>
-41111>Send StartWebApp of oWebApp
-41112>
+41055>>>    Set Main_DD to ojugador_DD
+41056>>>    Set Server  to ojugador_DD
+41057>>>
+41057>>>    Procedure PrepararRefrescoPosiciones Integer iJugadorId
+41060>>>        If (iJugadorId > 0) Begin
+41062>>>            Set piJugadorActual to iJugadorId
+41063>>>            Set pbRefrescarAlMostrar to True
+41064>>>        End
+41064>>>>
+41064>>>    End_Procedure
+41065>>>
+41065>>>    Procedure OnShow
+41068>>>        Integer iId
+41068>>>        Boolean bRefrescar
+41068>>>
+41068>>>        Forward Send OnShow
+41070>>>
+41070>>>        Get pbRefrescarAlMostrar to bRefrescar
+41071>>>        If bRefrescar Begin
+41073>>>            Set pbRefrescarAlMostrar to False
+41074>>>            Get piJugadorActual to iId
+41075>>>            If (iId > 0) Begin
+41077>>>                Send Request_Clear_All of ojugador_DD
+41078>>>                Move iId to jugador.ID
+41079>>>                Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+41080>>>                Send GridRefresh of oPosicionesJugadorList
+41081>>>            End
+41081>>>>
+41081>>>        End
+41081>>>>
+41081>>>    End_Procedure
+41082>>>    
+41082>>>    Procedure OnLoad
+41085>>>        Integer iId
+41085>>>        Boolean bRefrescar
+41085>>>
+41085>>>        Forward Send OnLoad
+41087>>>
+41087>>>        Get pbRefrescarAlMostrar to bRefrescar
+41088>>>        If bRefrescar Begin
+41090>>>            Set pbRefrescarAlMostrar to False
+41091>>>            Get piJugadorActual to iId
+41092>>>            If (iId > 0) Begin
+41094>>>                Send Request_Clear_All of ojugador_DD
+41095>>>                Move iId to jugador.ID
+41096>>>                Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+41097>>>                Send GridRefresh of oPosicionesJugadorList
+41098>>>            End
+41098>>>>
+41098>>>        End
+41098>>>>
+41098>>>    End_Procedure
+41099>>>
+41099>>>    Object oWebMainPanel is a cWebPanel
+41101>>>        Set piColumnCount to 12
+41102>>>
+41102>>>        // --- FILA 1: ID + ACCIONES PRINCIPALES ---
+41102>>>        Object ojugadorID is a cWebForm
+41104>>>            Entry_Item jugador.ID
+41105>>>            Set piColumnSpan to 2
+41106>>>            Set piColumnIndex to 0
+41107>>>            Set peLabelPosition to lpTop
+41108>>>            Set psLabel to "ID"
+41109>>>        End_Object 
+41110>>>
+41110>>>        Object oBuscarBtn is a cWebButton
+41112>>>            Set piColumnSpan to 2
+41113>>>            Set piColumnIndex to 2
+41114>>>            Set psCaption to "Buscar"
+41115>>>
+41115>>>            Procedure OnClick
+41118>>>                String sId
+41118>>>                Integer iId
+41118>>>
+41118>>>                WebGet psValue of ojugadorID to sId
+41119>>>                Move (Trim(sId)) to sId
+41120>>>
+41120>>>                If (sId <> "") Begin
+41122>>>                    Move sId to iId
+41123>>>                    Set piJugadorActual to iId
+41124>>>                    Send Request_Clear_All of ojugador_DD
+41125>>>                    Move iId to jugador.ID
+41126>>>                    Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+41127>>>                    Send GridRefresh of oPosicionesJugadorList
+41128>>>                End
+41128>>>>
+41128>>>            End_Procedure
+41129>>>        End_Object
+41130>>>
+41130>>>        Object oLimpiarBtn is a cWebButton
+41132>>>            Set piColumnSpan to 2
+41133>>>            Set piColumnIndex to 4
+41134>>>            Set psCaption to "Limpiar"
+41135>>>
+41135>>>            Procedure OnClick
+41138>>>                Set piJugadorActual to 0
+41139>>>                Set pbRefrescarAlMostrar to False
+41140>>>                WebSet pbRender of oEdicionPosicionesGrp to False
+41141>>>                Send Request_Clear_All of ojugador_DD
+41142>>>                Send EmptyGridRefresh of oPosicionesJugadorList
+41143>>>            End_Procedure
+41144>>>        End_Object
+41145>>>
+41145>>>        Object oGuardarBtn is a cWebButton
+41147>>>            Set piColumnSpan to 3
+41148>>>            Set piColumnIndex to 6
+41149>>>            Set psCaption to "Guardar"
+41150>>>
+41150>>>            Procedure OnClick
+41153>>>                Send Request_Save of ojugador_DD
+41154>>>            End_Procedure
+41155>>>        End_Object
+41156>>>
+41156>>>        Object oEliminarBtn is a cWebButton
+41158>>>            Set piColumnSpan to 3
+41159>>>            Set piColumnIndex to 9
+41160>>>            Set psCaption to "Eliminar"
+41161>>>
+41161>>>            Procedure OnClick
+41164>>>                Send Request_Delete of ojugador_DD
+41165>>>            End_Procedure
+41166>>>        End_Object
+41167>>>
+41167>>>        // --- FILA 2: NOMBRE + APELLIDO ---
+41167>>>        Object ojugadorNombre is a cWebForm
+41169>>>            Entry_Item jugador.Nombre
+41170>>>            Set piColumnSpan to 6
+41171>>>            Set piColumnIndex to 0
+41172>>>            Set peLabelPosition to lpTop
+41173>>>            Set psLabel to "Nombre"
+41174>>>        End_Object 
+41175>>>
+41175>>>        Object ojugadorApellido is a cWebForm
+41177>>>            Entry_Item jugador.Apellido
+41178>>>            Set piColumnSpan to 6
+41179>>>            Set piColumnIndex to 6
+41180>>>            Set peLabelPosition to lpTop
+41181>>>            Set psLabel to "Apellido"
+41182>>>        End_Object 
+41183>>>
+41183>>>        // --- FILA 3: NACIONALIDAD + EQUIPOID ---
+41183>>>        Object ojugadorNacionalidad is a cWebForm
+41185>>>            Entry_Item jugador.Nacionalidad
+41186>>>            Set piColumnSpan to 8
+41187>>>            Set piColumnIndex to 0
+41188>>>            Set peLabelPosition to lpTop
+41189>>>            Set psLabel to "Nacionalidad"
+41190>>>        End_Object 
+41191>>>
+41191>>>        Object oequipoID is a cWebForm
+41193>>>            Entry_Item equipo.ID
+41194>>>            Set piColumnSpan to 4
+41195>>>            Set piColumnIndex to 8
+41196>>>            Set peLabelPosition to lpTop
+41197>>>            Set psLabel to "EquipoID"
+41198>>>        End_Object 
+41199>>>
+41199>>>        // --- POSICIONES DEL JUGADOR ---
+41199>>>        Object oPosicionesJugadorList is a cWebList
+41201>>>            Set piColumnSpan to 12
+41202>>>            Set piColumnIndex to 0
+41203>>>            Set piHeight to 150
+41204>>>            Set pbDataAware to False
+41205>>>            Set peDbGridType to gtManual
+41206>>>            Set psCaption to "Posiciones del jugador"
+41207>>>
+41207>>>            Object oPosicionNombreCol is a cWebColumn
+41209>>>                Set psCaption to "Posición"
+41210>>>                Set piWidth to 300
+41211>>>            End_Object
+41212>>>
+41212>>>            Procedure OnManualLoadData tWebRow[] ByRef aRows String ByRef sCurrentRowID tWebGroupConfig[] ByRef aGroups tWebGroupHeader[] ByRef aGroupHeaders
+41215>>>                Integer iRow
+41215>>>                Boolean bFoundJp bFoundPos
+41215>>>                RowID riJp
+41215>>>                String sNombrePos
+41215>>>
+41215>>>                Move 0 to iRow
+41216>>>                Move "" to sCurrentRowID
+41217>>>
+41217>>>                If (jugador.ID > 0) Begin
+41219>>>                    Clear jugadorposicion
+41220>>>                    Move jugador.ID to jugadorposicion.JugadorID
+41221>>>                    Find GE jugadorposicion by Index.2
+41222>>>>
+41222>>>                    Move (Found) to bFoundJp
+41223>>>
+41223>>>                    While (bFoundJp and jugadorposicion.JugadorID = jugador.ID)
+41227>>>                        Clear posicion
+41228>>>                        Move jugadorposicion.PosicionID to posicion.ID
+41229>>>                        Find EQ posicion by Index.1
+41230>>>>
+41230>>>                        Move (Found) to bFoundPos
+41231>>>
+41231>>>                        Move (Trim(posicion.Nombre)) to sNombrePos
+41232>>>                        If (not(bFoundPos) or sNombrePos = "") Begin
+41234>>>                            Move ("Posición ID " + String(jugadorposicion.PosicionID)) to sNombrePos
+41235>>>                        End
+41235>>>>
+41235>>>
+41235>>>                        Move sNombrePos to aRows[iRow].aCells[0].sValue
+41236>>>
+41236>>>                        Move (GetRowID(jugadorposicion.File_Number)) to riJp
+41237>>>                        Move (SerializeRowID(riJp)) to aRows[iRow].sRowId
+41238>>>
+41238>>>                        If (iRow = 0) Begin
+41240>>>                            Move aRows[iRow].sRowId to sCurrentRowID
+41241>>>                        End
+41241>>>>
+41241>>>
+41241>>>                        Increment iRow
+41242>>>                        Find GT jugadorposicion by Index.2
+41243>>>>
+41243>>>                        Move (Found) to bFoundJp
+41244>>>                    Loop
+41245>>>>
+41245>>>                End
+41245>>>>
+41245>>>            End_Procedure
+41246>>>        End_Object
+41247>>>
+41247>>>        Object oEditarPosicionesBtn is a cWebButton
+41249>>>            Set piColumnSpan to 4
+41250>>>            Set piColumnIndex to 0
+41251>>>            Set psCaption to "Editar Posiciones"
+41252>>>
+41252>>>            Procedure OnClick
+41255>>>                Boolean bVisible
+41255>>>                If (jugador.ID > 0) Begin
+41257>>>                    WebGet pbRender of oEdicionPosicionesGrp to bVisible
+41258>>>                    WebSet pbRender of oEdicionPosicionesGrp to (not(bVisible))
+41259>>>                    If (not(bVisible)) Begin
+41261>>>                        Send Refill of oComboPosicion
+41262>>>                    End
+41262>>>>
+41262>>>                End
+41262>>>>
+41262>>>            End_Procedure
+41263>>>        End_Object
+41264>>>
+41264>>>        Object oEdicionPosicionesGrp is a cWebGroup
+41266>>>            Set piColumnSpan to 12
+41267>>>            Set piColumnIndex to 0
+41268>>>            Set piColumnCount to 12
+41269>>>            Set psCaption to "Asignar / Quitar Posición"
+41270>>>            Set pbRender to False
+41271>>>
+41271>>>            Object oComboPosicion is a cWebCombo
+41273>>>                Set piColumnSpan to 6
+41274>>>                Set piColumnIndex to 0
+41275>>>                Set peLabelPosition to lpTop
+41276>>>                Set psLabel to "Posición"
+41277>>>
+41277>>>                Procedure OnFill
+41280>>>                    Boolean bFound
+41280>>>                    Send AddComboItem "" "-- Selecciona --"
+41281>>>                    Clear posicion
+41282>>>                    Find GE posicion by Index.1
+41283>>>>
+41283>>>                    Move (Found) to bFound
+41284>>>                    While bFound
+41288>>>                        Send AddComboItem (String(posicion.ID)) (Trim(posicion.Nombre))
+41289>>>                        Find GT posicion by Index.1
+41290>>>>
+41290>>>                        Move (Found) to bFound
+41291>>>                    Loop
+41292>>>>
+41292>>>                End_Procedure
+41293>>>            End_Object
+41294>>>
+41294>>>            Object oAddPosicionBtn is a cWebButton
+41296>>>                Set piColumnSpan to 3
+41297>>>                Set piColumnIndex to 6
+41298>>>                Set psCaption to "Añadir"
+41299>>>
+41299>>>                Procedure OnClick
+41302>>>                    String sPosId sSql
+41302>>>                    Integer iPosId iJugId
+41302>>>                    Boolean bExists
+41302>>>                    Handle hDbc hStmt
+41302>>>
+41302>>>                    Move jugador.ID to iJugId
+41303>>>                    If (iJugId <= 0) Begin
+41305>>>                        Procedure_Return
+41306>>>                    End
+41306>>>>
+41306>>>
+41306>>>                    WebGet psValue of oComboPosicion to sPosId
+41307>>>                    Move (Trim(sPosId)) to sPosId
+41308>>>                    If (sPosId = "") Begin
+41310>>>                        Procedure_Return
+41311>>>                    End
+41311>>>>
+41311>>>
+41311>>>                    Move sPosId to iPosId
+41312>>>                    Move False to bExists
+41313>>>
+41313>>>                    Clear jugadorposicion
+41314>>>                    Move iJugId to jugadorposicion.JugadorID
+41315>>>                    Find GE jugadorposicion by Index.2
+41316>>>>
+41316>>>                    While ((Found) and jugadorposicion.JugadorID = iJugId)
+41320>>>                        If (jugadorposicion.PosicionID = iPosId) Begin
+41322>>>                            Move True to bExists
+41323>>>                        End
+41323>>>>
+41323>>>                        Find GT jugadorposicion by Index.2
+41324>>>>
+41324>>>                    Loop
+41325>>>>
+41325>>>
+41325>>>                    If (not(bExists)) Begin
+41327>>>                        Move ("INSERT INTO jugadorposicion (JugadorID, PosicionID) VALUES (" + ;                              String(iJugId) + ", " + String(iPosId) + ")") to sSql
+41328>>>                        Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+41329>>>                        If (hDbc <> 0) Begin
+41331>>>                            Get SQLOpen of hDbc to hStmt
+41332>>>                            If (hStmt <> 0) Begin
+41334>>>                                Send SQLExecDirect of hStmt sSql
+41335>>>                                Send SQLClose of hStmt
+41336>>>                                Send GridRefresh of oPosicionesJugadorList
+41337>>>                            End
+41337>>>>
+41337>>>                        End
+41337>>>>
+41337>>>                    End
+41337>>>>
+41337>>>                End_Procedure
+41338>>>            End_Object
+41339>>>
+41339>>>            Object oDelPosicionBtn is a cWebButton
+41341>>>                Set piColumnSpan to 3
+41342>>>                Set piColumnIndex to 9
+41343>>>                Set psCaption to "Quitar"
+41344>>>
+41344>>>                Procedure OnClick
+41347>>>                    String sPosId sSql
+41347>>>                    Integer iPosId iJugId
+41347>>>                    Handle hDbc hStmt
+41347>>>
+41347>>>                    Move jugador.ID to iJugId
+41348>>>                    If (iJugId <= 0) Begin
+41350>>>                        Procedure_Return
+41351>>>                    End
+41351>>>>
+41351>>>
+41351>>>                    WebGet psValue of oComboPosicion to sPosId
+41352>>>                    Move (Trim(sPosId)) to sPosId
+41353>>>                    If (sPosId = "") Begin
+41355>>>                        Procedure_Return
+41356>>>                    End
+41356>>>>
+41356>>>
+41356>>>                    Move sPosId to iPosId
+41357>>>                    Move ("DELETE FROM jugadorposicion WHERE JugadorID = " + ;                          String(iJugId) + " AND PosicionID = " + String(iPosId)) to sSql
+41358>>>
+41358>>>                    Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+41359>>>                    If (hDbc <> 0) Begin
+41361>>>                        Get SQLOpen of hDbc to hStmt
+41362>>>                        If (hStmt <> 0) Begin
+41364>>>                            Send SQLExecDirect of hStmt sSql
+41365>>>                            Send SQLClose of hStmt
+41366>>>                            Send GridRefresh of oPosicionesJugadorList
+41367>>>                        End
+41367>>>>
+41367>>>                    End
+41367>>>>
+41367>>>                End_Procedure
+41368>>>            End_Object
+41369>>>        End_Object
+41370>>>        
+41370>>>     // --- FILTROS DE BÚSQUEDA (JUGADOR) ---
+41370>>>        Object oFiltroLiga is a cWebCombo
+41372>>>            Set piColumnSpan to 4
+41373>>>            Set piColumnIndex to 0
+41374>>>            Set peLabelPosition to lpTop
+41375>>>            Set psLabel to "Filtrar por Liga"
+41376>>>            Set pbServerOnChange to True
+41377>>>
+41377>>>            Procedure OnFill
+41380>>>                Handle hDbc hStmt
+41380>>>                String sSql sId sNombre
+41380>>>                String[][] aRows
+41381>>>                Integer iCount iIdx
+41381>>>
+41381>>>                Send AddComboItem "" "-- Todas --"
+41382>>>                Move "SELECT ID, Nombre FROM liga ORDER BY ID" to sSql
+41383>>>
+41383>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+41384>>>                If (hDbc <> 0) Begin
+41386>>>                    Get SQLOpen of hDbc to hStmt
+41387>>>                    If (hStmt <> 0) Begin
+41389>>>                        Send SQLExecDirect of hStmt sSql
+41390>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+41391>>>                        Send SQLClose of hStmt
+41392>>>
+41392>>>                        Move (SizeOfArray(aRows)) to iCount
+41393>>>                        For iIdx from 0 to (iCount - 1)
+41399>>>>
+41399>>>                            Move (Trim(aRows[iIdx][0])) to sId
+41400>>>                            Move (Trim(aRows[iIdx][1])) to sNombre
+41401>>>                            Send AddComboItem sId (sId + " - " + sNombre)
+41402>>>                        Loop
+41403>>>>
+41403>>>                    End
+41403>>>>
+41403>>>                End
+41403>>>>
+41403>>>            End_Procedure
+41404>>>
+41404>>>            Procedure OnChange String sNewValue String sOldValue
+41407>>>                Forward Send OnChange sNewValue sOldValue
+41409>>>                Send Refill of oFiltroEquipo
+41410>>>                WebSet psValue of oFiltroEquipo to ""
+41411>>>                Send Refill of oFiltroNacionalidad
+41412>>>                WebSet psValue of oFiltroNacionalidad to ""
+41413>>>            End_Procedure
+41414>>>        End_Object
+41415>>>
+41415>>>        Object oFiltroEquipo is a cWebCombo
+41417>>>            Set piColumnSpan to 4
+41418>>>            Set piColumnIndex to 4
+41419>>>            Set peLabelPosition to lpTop
+41420>>>            Set psLabel to "Filtrar por Equipo"
+41421>>>
+41421>>>            Procedure OnFill
+41424>>>                Handle hDbc hStmt
+41424>>>                String sSql sLigaId sId sNombre
+41424>>>                String[][] aRows
+41425>>>                Integer iCount iIdx
+41425>>>
+41425>>>                WebGet psValue of oFiltroLiga to sLigaId
+41426>>>                Move (Trim(sLigaId)) to sLigaId
+41427>>>
+41427>>>                Send AddComboItem "" "-- Todos --"
+41428>>>                If (sLigaId <> "") Begin
+41430>>>                    Move ("SELECT ID, Nombre FROM equipo WHERE LigaID = " + sLigaId + " ORDER BY ID") to sSql
+41431>>>                End
+41431>>>>
+41431>>>                Else Begin
+41432>>>                    Move "SELECT ID, Nombre FROM equipo ORDER BY ID" to sSql
+41433>>>                End
+41433>>>>
+41433>>>
+41433>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+41434>>>                If (hDbc <> 0) Begin
+41436>>>                    Get SQLOpen of hDbc to hStmt
+41437>>>                    If (hStmt <> 0) Begin
+41439>>>                        Send SQLExecDirect of hStmt sSql
+41440>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+41441>>>                        Send SQLClose of hStmt
+41442>>>
+41442>>>                        Move (SizeOfArray(aRows)) to iCount
+41443>>>                        For iIdx from 0 to (iCount - 1)
+41449>>>>
+41449>>>                            Move (Trim(aRows[iIdx][0])) to sId
+41450>>>                            Move (Trim(aRows[iIdx][1])) to sNombre
+41451>>>                            Send AddComboItem sId (sId + " - " + sNombre)
+41452>>>                        Loop
+41453>>>>
+41453>>>                    End
+41453>>>>
+41453>>>                End
+41453>>>>
+41453>>>            End_Procedure
+41454>>>        End_Object
+41455>>>
+41455>>>        Object oFiltroNacionalidad is a cWebCombo
+41457>>>            Set piColumnSpan to 4
+41458>>>            Set piColumnIndex to 8
+41459>>>            Set peLabelPosition to lpTop
+41460>>>            Set psLabel to "Filtrar por Nacionalidad"
+41461>>>
+41461>>>            Procedure OnFill
+41464>>>                Handle hDbc hStmt
+41464>>>                String sSql sLigaId sNac
+41464>>>                String[][] aRows
+41465>>>                Integer iCount iIdx
+41465>>>
+41465>>>                WebGet psValue of oFiltroLiga to sLigaId
+41466>>>                Move (Trim(sLigaId)) to sLigaId
+41467>>>
+41467>>>                Send AddComboItem "" "-- Todas --"
+41468>>>                If (sLigaId <> "") Begin
+41470>>>                    Move ("SELECT DISTINCT j.Nacionalidad " + ;                          "FROM jugador j " + ;                          "INNER JOIN equipo eq ON j.EquipoID = eq.ID " + ;                          "WHERE eq.LigaID = " + sLigaId + " " + ;                          "AND j.Nacionalidad IS NOT NULL AND TRIM(j.Nacionalidad) <> '' " + ;                          "ORDER BY j.Nacionalidad") to sSql
+41471>>>                End
+41471>>>>
+41471>>>                Else Begin
+41472>>>                    Move "SELECT DISTINCT Nacionalidad FROM jugador WHERE Nacionalidad IS NOT NULL AND TRIM(Nacionalidad) <> '' ORDER BY Nacionalidad" to sSql
+41473>>>                End
+41473>>>>
+41473>>>
+41473>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+41474>>>                If (hDbc <> 0) Begin
+41476>>>                    Get SQLOpen of hDbc to hStmt
+41477>>>                    If (hStmt <> 0) Begin
+41479>>>                        Send SQLExecDirect of hStmt sSql
+41480>>>                        Get SQLFetchResultsetValues of hStmt to aRows
+41481>>>                        Send SQLClose of hStmt
+41482>>>
+41482>>>                        Move (SizeOfArray(aRows)) to iCount
+41483>>>                        For iIdx from 0 to (iCount - 1)
+41489>>>>
+41489>>>                            Move (Trim(aRows[iIdx][0])) to sNac
+41490>>>                            Send AddComboItem sNac sNac
+41491>>>                        Loop
+41492>>>>
+41492>>>                    End
+41492>>>>
+41492>>>                End
+41492>>>>
+41492>>>            End_Procedure
+41493>>>        End_Object
+41494>>>
+41494>>>        Object oFiltrarJugBtn is a cWebButton
+41496>>>            Set piColumnSpan to 3
+41497>>>            Set piColumnIndex to 0
+41498>>>            Set psCaption to "Filtrar"
+41499>>>
+41499>>>            Procedure OnClick
+41502>>>                Send GridRefresh of oResultadosJugadorList
+41503>>>            End_Procedure
+41504>>>        End_Object
+41505>>>
+41505>>>        Object oResultadosJugadorList is a cWebList
+41507>>>            Set piColumnSpan to 12
+41508>>>            Set piColumnIndex to 0
+41509>>>            Set piHeight to 170
+41510>>>            Set pbDataAware to False
+41511>>>            Set peDbGridType to gtManual
+41512>>>            Set psCaption to "Jugadores de Fotball"
+41513>>>            Set pbServerOnRowClick to True
+41514>>>
+41514>>>            Object oColJugId is a cWebColumn
+41516>>>                Set psCaption to "ID"
+41517>>>                Set piWidth to 60
+41518>>>            End_Object
+41519>>>
+41519>>>            Object oColJugNombre is a cWebColumn
+41521>>>                Set psCaption to "Nombre"
+41522>>>                Set piWidth to 200
+41523>>>            End_Object
+41524>>>
+41524>>>            Object oColJugNac is a cWebColumn
+41526>>>                Set psCaption to "Nacionalidad"
+41527>>>                Set piWidth to 140
+41528>>>            End_Object
+41529>>>
+41529>>>            Object oColJugEquipo is a cWebColumn
+41531>>>                Set psCaption to "Equipo"
+41532>>>                Set piWidth to 160
+41533>>>            End_Object
+41534>>>
+41534>>>            Object oColJugLiga is a cWebColumn
+41536>>>                Set psCaption to "Liga"
+41537>>>                Set piWidth to 140
+41538>>>            End_Object
+41539>>>
+41539>>>            Procedure OnManualLoadData tWebRow[] ByRef aRows String ByRef sCurrentRowID tWebGroupConfig[] ByRef aGroups tWebGroupHeader[] ByRef aGroupHeaders
+41542>>>                Handle hDbc hStmt
+41542>>>                String sLigaId sEquipoId sNac sSql sWhere
+41542>>>                String[][] aRes
+41543>>>                Integer iCount iIdx
+41543>>>
+41543>>>                WebGet psValue of oFiltroLiga to sLigaId
+41544>>>                WebGet psValue of oFiltroEquipo to sEquipoId
+41545>>>                WebGet psValue of oFiltroNacionalidad to sNac
+41546>>>
+41546>>>                Move (Trim(sLigaId)) to sLigaId
+41547>>>                Move (Trim(sEquipoId)) to sEquipoId
+41548>>>                Move (Trim(sNac)) to sNac
+41549>>>                Move "" to sCurrentRowID
+41550>>>
+41550>>>                Move " WHERE 1=1 " to sWhere
+41551>>>                If (sLigaId <> "") Begin
+41553>>>                    Move (sWhere + " AND eq.LigaID = " + sLigaId) to sWhere
+41554>>>                End
+41554>>>>
+41554>>>                If (sEquipoId <> "") Begin
+41556>>>                    Move (sWhere + " AND j.EquipoID = " + sEquipoId) to sWhere
+41557>>>                End
+41557>>>>
+41557>>>                If (sNac <> "") Begin
+41559>>>                    Move (Replaces("'", sNac, "''")) to sNac
+41560>>>                    Move (sWhere + " AND j.Nacionalidad = '" + sNac + "'") to sWhere
+41561>>>                End
+41561>>>>
+41561>>>
+41561>>>                Move ("SELECT j.ID, CONCAT(j.Nombre, ' ', j.Apellido), COALESCE(j.Nacionalidad, ''), " + ;                      "COALESCE(eq.Nombre, 'Sin asignar'), COALESCE(l.Nombre, '-') " + ;                      "FROM jugador j " + ;                      "LEFT JOIN equipo eq ON j.EquipoID = eq.ID " + ;                      "LEFT JOIN liga l ON eq.LigaID = l.ID " + ;                      sWhere + " ORDER BY j.ID") to sSql
+41562>>>
+41562>>>                Get SQLConnectionId of ghoConnection "FOOTBALL" to hDbc
+41563>>>                If (hDbc <> 0) Begin
+41565>>>                    Get SQLOpen of hDbc to hStmt
+41566>>>                    If (hStmt <> 0) Begin
+41568>>>                        Send SQLExecDirect of hStmt sSql
+41569>>>                        Get SQLFetchResultsetValues of hStmt to aRes
+41570>>>                        Send SQLClose of hStmt
+41571>>>
+41571>>>                        Move (SizeOfArray(aRes)) to iCount
+41572>>>                        For iIdx from 0 to (iCount - 1)
+41578>>>>
+41578>>>                            Move (Trim(aRes[iIdx][0])) to aRows[iIdx].sRowId
+41579>>>                            Move (Trim(aRes[iIdx][0])) to aRows[iIdx].aCells[0].sValue
+41580>>>                            Move (Trim(aRes[iIdx][1])) to aRows[iIdx].aCells[1].sValue
+41581>>>                            Move (Trim(aRes[iIdx][2])) to aRows[iIdx].aCells[2].sValue
+41582>>>                            Move (Trim(aRes[iIdx][3])) to aRows[iIdx].aCells[3].sValue
+41583>>>                            Move (Trim(aRes[iIdx][4])) to aRows[iIdx].aCells[4].sValue
+41584>>>
+41584>>>                            If (iIdx = 0) Begin
+41586>>>                                Move aRows[iIdx].sRowId to sCurrentRowID
+41587>>>                            End
+41587>>>>
+41587>>>                        Loop
+41588>>>>
+41588>>>                    End
+41588>>>>
+41588>>>                End
+41588>>>>
+41588>>>            End_Procedure
+41589>>>
+41589>>>            Procedure OnRowClick String sRowID
+41592>>>                Integer iId
+41592>>>                If (Trim(sRowID) <> "") Begin
+41594>>>                    Move sRowID to iId
+41595>>>                    Set piJugadorActual to iId
+41596>>>                    Send Request_Clear_All of ojugador_DD
+41597>>>                    Move iId to jugador.ID
+41598>>>                    Send Request_Find of ojugador_DD EQ jugador.File_Number 1
+41599>>>                    Send GridRefresh of oPosicionesJugadorList
+41600>>>                End
+41600>>>>
+41600>>>            End_Procedure
+41601>>>        End_Object
+41602>>>
+41602>>>    End_Object 
+41603>>>
+41603>>>End_Object
+41604>    Use PosicionView.wo
+Including file: PosicionView.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\PosicionView.wo)
+41604>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\PosicionView.wo
+41604>>>// Posicion
+41604>>>//
+41604>>>
+41604>>>Use cWebView.pkg
+41604>>>Use cWebPanel.pkg
+41604>>>Use cWebForm.pkg
+41604>>>Use cWebButton.pkg
+41604>>>
+41604>>>Use cposicionDataDictionary.dd
+41604>>>
+41604>>>Object oPosicionView is a cWebView
+41606>>>    Set piColumnCount to 12
+41607>>>    Set psCaption to "Posicion"
+41608>>>    Set piWidth to 700
+41609>>>
+41609>>>    Object oposicion_DD is a cposicionDataDictionary
+41611>>>    End_Object 
+41612>>>
+41612>>>    Set Main_DD to oposicion_DD
+41613>>>    Set Server  to oposicion_DD
+41614>>>
+41614>>>    Object oWebMainPanel is a cWebPanel
+41616>>>        Set piColumnCount to 12
+41617>>>
+41617>>>        Object oposicionID is a cWebForm
+41619>>>            Entry_Item posicion.ID
+41620>>>            Set piColumnSpan to 3
+41621>>>            Set piColumnIndex to 0
+41622>>>            Set peLabelPosition to lpTop
+41623>>>            Set psLabel to "ID"
+41624>>>        End_Object 
+41625>>>
+41625>>>        Object oBuscarBtn is a cWebButton
+41627>>>            Set piColumnSpan to 2
+41628>>>            Set piColumnIndex to 3
+41629>>>            Set psCaption to "Buscar"
+41630>>>
+41630>>>            Procedure OnClick
+41633>>>                String sId
+41633>>>                Integer iId
+41633>>>
+41633>>>                WebGet psValue of oposicionID to sId
+41634>>>                Move (Trim(sId)) to sId
+41635>>>
+41635>>>                If (sId <> "") Begin
+41637>>>                    Move sId to iId
+41638>>>                    Send Request_Clear_All of oposicion_DD
+41639>>>                    Move iId to posicion.ID
+41640>>>                    Send Request_Find of oposicion_DD EQ posicion.File_Number 1
+41641>>>                End
+41641>>>>
+41641>>>            End_Procedure
+41642>>>        End_Object
+41643>>>
+41643>>>        Object oLimpiarBtn is a cWebButton
+41645>>>            Set piColumnSpan to 2
+41646>>>            Set piColumnIndex to 5
+41647>>>            Set psCaption to "Limpiar"
+41648>>>
+41648>>>            Procedure OnClick
+41651>>>                Send Request_Clear_All of oposicion_DD
+41652>>>            End_Procedure
+41653>>>        End_Object
+41654>>>
+41654>>>        Object oGuardarBtn is a cWebButton
+41656>>>            Set piColumnSpan to 2
+41657>>>            Set piColumnIndex to 7
+41658>>>            Set psCaption to "Guardar"
+41659>>>
+41659>>>            Procedure OnClick
+41662>>>                Send Request_Save of oposicion_DD
+41663>>>            End_Procedure
+41664>>>        End_Object
+41665>>>
+41665>>>        Object oEliminarBtn is a cWebButton
+41667>>>            Set piColumnSpan to 3
+41668>>>            Set piColumnIndex to 9
+41669>>>            Set psCaption to "Eliminar"
+41670>>>
+41670>>>            Procedure OnClick
+41673>>>                Send Request_Delete of oposicion_DD
+41674>>>            End_Procedure
+41675>>>        End_Object
+41676>>>
+41676>>>        Object oposicionNombre is a cWebForm
+41678>>>            Entry_Item posicion.Nombre
+41679>>>            Set piColumnSpan to 12
+41680>>>            Set piColumnIndex to 0
+41681>>>            Set peLabelPosition to lpTop
+41682>>>            Set psLabel to "Nombre"
+41683>>>        End_Object 
+41684>>>    End_Object 
+41685>>>
+41685>>>End_Object
+41686>    Use SubirFiles.wo
+Including file: SubirFiles.wo    (D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\SubirFiles.wo)
+41686>>>// D:\SamuelBobbio\Escritorio\FutbolWebApp_Sprint\AppSrc\SubirFiles.wo
+41686>>>// Subida de archivos PDF a carpetas Blanco y Negro
+41686>>>//
+41686>>>
+41686>>>Use cWebView.pkg
+41686>>>Use cWebPanel.pkg
+41686>>>Use cWebGroup.pkg
+41686>>>Use cWebFileUploadButton.pkg
+41686>>>
+41686>>>Object oSubirFiles is a cWebView
+41688>>>    Set piColumnCount to 12
+41689>>>    Set psCaption to "Subir PDFs"
+41690>>>    Set piWidth to 700
+41691>>>
+41691>>>    Function RutaDestino String sCarpeta Returns String
+41694>>>        String sPath
+41694>>>        Get psDataPath of (phoWorkspace(ghoApplication)) to sPath
+41695>>>        If (Right(sPath, 1) <> "\") Begin
+41697>>>            Move (sPath + "\") to sPath
+41698>>>        End
+41698>>>>
+41698>>>        Function_Return (sPath + sCarpeta + "\")
+41699>>>    End_Function
+41700>>>
+41700>>>    Procedure RegistrarCarpetasUpload
+41703>>>        String sBlanco sNegro
+41703>>>        If (ghoWebResourceManager <> 0) Begin
+41705>>>            Get RutaDestino "Blanco" to sBlanco
+41706>>>            Get RutaDestino "Negro" to sNegro
+41707>>>            Send RegisterUploadFolder of ghoWebResourceManager sBlanco
+41708>>>            Send RegisterUploadFolder of ghoWebResourceManager sNegro
+41709>>>        End
+41709>>>>
+41709>>>    End_Procedure
+41710>>>
+41710>>>    Procedure OnShow
+41713>>>        Forward Send OnShow
+41715>>>        Send RegistrarCarpetasUpload
+41716>>>    End_Procedure
+41717>>>
+41717>>>    Function EsPdf String sFileName Returns Boolean
+41720>>>        String sLower
+41720>>>        Move (Lowercase(Trim(sFileName))) to sLower
+41721>>>        Function_Return (Right(sLower, 4) = ".pdf")
+41722>>>    End_Function
+41723>>>
+41723>>>    Function PrepararGuardadoPdf String sFileName String sCarpeta String sMime Returns String
+41726>>>        Boolean bPdf bExiste
+41726>>>        String sDestino sRuta sMimeClean
+41726>>>
+41726>>>        Send RegistrarCarpetasUpload
+41727>>>
+41727>>>        Get EsPdf sFileName to bPdf
+41728>>>        Move (Lowercase(Trim(sMime))) to sMimeClean
+41729>>>        If (not(bPdf) or ((sMimeClean <> "") and (sMimeClean <> "application/pdf"))) Begin
+41731>>>            Send ShowInfoBox ("Archivo no válido: '" + sFileName + "'. Solo se permiten archivos PDF.") "Formato no permitido"
+41732>>>            Function_Return ""
+41733>>>        End
+41733>>>>
+41733>>>
+41733>>>        Get RutaDestino sCarpeta to sDestino
+41734>>>        Move (sDestino + sFileName) to sRuta
+41735>>>
+41735>>>        File_Exist sRuta bExiste
+41736>>>        If (bExiste) Begin
+41738>>>            EraseFile sRuta
+41739>>>>
+41739>>>        End
+41739>>>>
+41739>>>
+41739>>>        Function_Return sRuta
+41740>>>    End_Function
+41741>>>
+41741>>>    Object oWebMainPanel is a cWebPanel
+41743>>>        Set piColumnCount to 12
+41744>>>
+41744>>>        // --- BOTÓN PARA SUBIR PDFs A 'Blanco' ---
+41744>>>        Object oUploadBlancoBtn is a cWebFileUploadButton
+41746>>>            Set piColumnSpan to 5
+41747>>>            Set piColumnIndex to 0
+41748>>>            Set psCaption to "Subir PDF a 'Blanco'"
+41749>>>            Set psAccept to ".pdf"
+41750>>>
+41750>>>            Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+41753>>>                String sRuta
+41753>>>                Get PrepararGuardadoPdf sFileName "Blanco" sMime to sRuta
+41754>>>                Function_Return sRuta
+41755>>>            End_Function
+41756>>>
+41756>>>            Procedure OnUploadFinished
+41759>>>                Send ShowInfoBox "Subida a la carpeta 'Blanco' finalizada." "OK"
+41760>>>            End_Procedure
+41761>>>        End_Object
+41762>>>
+41762>>>        // --- WEBGROUP 1: CARPETA 'Blanco' ---
+41762>>>        Object oGroupBlanco is a cWebGroup
+41764>>>            Set piColumnSpan to 6
+41765>>>            Set piColumnIndex to 0
+41766>>>            Set psCaption to "Carpeta: Blanco"
+41767>>>            Set piHeight to 200
+41768>>>
+41768>>>            Object oSubirGrupoBlanco is a cWebFileUploadButton
+41770>>>                Set piColumnSpan to 10
+41771>>>                Set piColumnIndex to 1
+41772>>>                Set psCaption to "Seleccionar PDF para 'Blanco'"
+41773>>>                Set psAccept to ".pdf"
+41774>>>
+41774>>>                Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+41777>>>                    String sRuta
+41777>>>                    Get PrepararGuardadoPdf sFileName "Blanco" sMime to sRuta
+41778>>>                    Function_Return sRuta
+41779>>>                End_Function
+41780>>>
+41780>>>                Procedure OnUploadFinished
+41783>>>                    Send ShowInfoBox "PDF(s) subido(s) a 'Blanco'." "OK"
+41784>>>                End_Procedure
+41785>>>            End_Object
+41786>>>        End_Object
+41787>>>
+41787>>>        // --- WEBGROUP 2: CARPETA 'Negro' ---
+41787>>>        Object oGroupNegro is a cWebGroup
+41789>>>            Set piColumnSpan to 6
+41790>>>            Set piColumnIndex to 6
+41791>>>            Set psCaption to "Carpeta: Negro"
+41792>>>            Set piHeight to 200
+41793>>>
+41793>>>            Object oSubirGrupoNegro is a cWebFileUploadButton
+41795>>>                Set piColumnSpan to 10
+41796>>>                Set piColumnIndex to 1
+41797>>>                Set psCaption to "Seleccionar PDF para 'Negro'"
+41798>>>                Set psAccept to ".pdf"
+41799>>>
+41799>>>                Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+41802>>>                    String sRuta
+41802>>>                    Get PrepararGuardadoPdf sFileName "Negro" sMime to sRuta
+41803>>>                    Function_Return sRuta
+41804>>>                End_Function
+41805>>>
+41805>>>                Procedure OnUploadFinished
+41808>>>                    Send ShowInfoBox "PDF(s) subido(s) a 'Negro'." "OK"
+41809>>>                End_Procedure
+41810>>>            End_Object
+41811>>>        End_Object
+41812>>>
+41812>>>    End_Object
+41813>>>
+41813>>>End_Object
+41814>
+41814>    Set phoDefaultView to oDashboard
+41815>
+41815>    // Hide the header panel for users that are not logged in.
+41815>    Procedure OnChangeRights
+41818>        Boolean bIsLoggedIn
+41818>
+41818>        Forward Send OnChangeRights
+41820>
+41820>        Get IsLoggedIn of (SessionManager(Self)) to bIsLoggedIn
+41821>
+41821>        WebSet pbRender of oHeaderPanel to bIsLoggedIn
+41822>    End_Procedure
+41823>End_Object
+41824>
+41824>Send StartWebApp of oWebApp
+41825>
 Summary
-Memory Available: 92407930880
+Memory Available: 89074372608
 Total Warnings : 0
 Total Errors   : 0
-Total Symbols  : 26405
+Total Symbols  : 26655
 Total Resources: 0
-Total Commands : 41111
+Total Commands : 41824
 Total Windows  : 0
 Total Pages    : 0
-Static Data    : 506919
-Message area   : 277177
-Total Blocks   : 18072
+Static Data    : 518387
+Message area   : 281889
+Total Blocks   : 18341
